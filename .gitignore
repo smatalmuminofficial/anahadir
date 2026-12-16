@@ -1,6 +1,7 @@
 node_modules/
 dist/
 .vercel/
+visual-anahadir/
 .env
 .env.*
 !.env.example

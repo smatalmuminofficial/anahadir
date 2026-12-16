@@ -4,37 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AnaHadir - Sistem Presensi &amp; Monitoring Kehadiran Sekolah</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230D5FD6' d='M12 2 4 5.5v6.2c0 4.6 3.4 8.9 8 10.3 4.6-1.4 8-5.7 8-10.3V5.5L12 2z'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
-      --bg-app: #F3F5F9;
+      --bg-app: #F4F7FB;
       --bg-surface: #FFFFFF;
       --bg-subtle: #F8FAFC;
-      --primary: #0A58CA;
-      --primary-dark: #07429C;
-      --primary-soft: #EBF3FE;
-      --primary-border: #C5DCFC;
+      --primary: #0D5FD6;
+      --primary-dark: #0A4CB0;
+      --primary-soft: #E9F2FE;
+      --primary-border: #C9DEFB;
       --text-primary: #111827;
       --text-secondary: #4B5563;
-      --text-muted: #6B7280;
-      --border: #E5E7EB;
-      --success: #10B981;
-      --success-soft: #ECFDF5;
+      --text-muted: #7A8699;
+      --border: #E4E9F2;
+      --success: #16A34A;
+      --success-soft: #E9F9EF;
       --warning: #F59E0B;
-      --warning-soft: #FFFBEB;
+      --warning-soft: #FFF7E6;
       --danger: #EF4444;
-      --danger-soft: #FEF2F2;
+      --danger-soft: #FEECEC;
       --purple: #7C3AED;
       --crimson: #C2185B;
-      --radius-sm: 8px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-      --sidebar-w: 256px;
+      --radius-sm: 4px;
+      --radius-md: 6px;
+      --radius-lg: 10px;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.04);
+      --shadow-md: 0 18px 45px rgba(16, 42, 80, 0.10);
+      --sidebar-w: 238px;
     }
 
     *, *::before, *::after {
@@ -43,10 +44,13 @@
       padding: 0;
     }
 
+    html { -webkit-text-size-adjust: 100%; }
+
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
       background: var(--bg-app);
       color: var(--text-primary);
+      font-size: 13px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
@@ -54,106 +58,34 @@
 
     button, input, select, textarea {
       font-family: inherit;
-      font-size: 0.925rem;
+      font-size: 0.82rem;
     }
 
     button {
       cursor: pointer;
       border: none;
       background: none;
+      color: inherit;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
+    a { color: var(--primary); }
+
+    svg { display: block; }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      border-radius: 3px;
     }
 
-    /* ================= TOP MODE BAR ================= */
-    .mode-switcher-bar {
-      position: sticky;
-      top: 0;
-      z-index: 90;
-      background: #0F172A;
-      color: #F8FAFC;
-      padding: 8px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      font-size: 0.82rem;
-      border-bottom: 1px solid rgba(255,255,255,0.08);
-      flex-wrap: wrap;
-    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    .hidden { display: none !important; }
 
-    .brand-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-pill span.badge {
-      background: var(--primary);
-      color: #fff;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 600;
-    }
-
-    .mode-tabs {
-      display: flex;
-      background: rgba(255,255,255,0.08);
-      padding: 3px;
-      border-radius: 999px;
-      gap: 4px;
-    }
-
-    .mode-tab-btn {
-      color: #CBD5E1;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 0.8rem;
-      transition: all 0.15s ease;
-      min-height: 32px;
-    }
-
-    .mode-tab-btn.active {
-      background: #FFFFFF;
-      color: #0F172A;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
-    }
-
-    .conn-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      color: #E2E8F0;
-      font-weight: 600;
-      font-size: 0.78rem;
-      min-height: 32px;
-    }
-
-    .conn-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--warning);
-    }
-
-    .conn-dot.online {
-      background: var(--success);
-      box-shadow: 0 0 8px var(--success);
-    }
-
-    /* ================= DESKTOP / TABLET ADMIN LAYOUT ================= */
+    /* ================= DESKTOP ADMIN SHELL ================= */
     .admin-shell {
       display: flex;
-      min-height: calc(100dvh - 49px);
+      min-height: 100dvh;
+      align-items: stretch;
     }
 
     .sidebar {
@@ -162,10 +94,10 @@
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
-      padding: 20px 14px;
+      padding: 22px 16px 16px;
       position: sticky;
-      top: 49px;
-      height: calc(100dvh - 49px);
+      top: 0;
+      height: 100dvh;
       overflow-y: auto;
       flex-shrink: 0;
     }
@@ -173,41 +105,43 @@
     .school-brand {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 4px 8px 20px;
-      border-bottom: 1px solid var(--border);
-      margin-bottom: 16px;
+      gap: 11px;
+      padding: 0 6px 18px;
+      border-bottom: 1px solid #EEF2F7;
+      margin-bottom: 14px;
     }
 
     .school-shield {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: #fff;
+      width: 34px;
+      height: 34px;
+      background: none;
+      color: var(--primary);
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
+    .school-brand-text { min-width: 0; }
+
     .school-brand-text h1 {
-      font-size: 0.95rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1.2;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1F2937;
+      line-height: 1.3;
     }
 
     .school-brand-text p {
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      font-weight: 600;
-      line-height: 1.25;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 500;
+      line-height: 1.3;
+      margin-top: 1px;
     }
 
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
       flex: 1;
     }
 
@@ -215,71 +149,181 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      color: var(--text-secondary);
-      font-weight: 600;
-      font-size: 0.88rem;
-      transition: all 0.15s ease;
-      min-height: 44px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      color: #374151;
+      font-weight: 500;
+      font-size: 12.5px;
+      transition: background 0.15s ease, color 0.15s ease;
+      min-height: 38px;
       text-align: left;
     }
 
     .nav-item:hover {
-      background: var(--bg-subtle);
+      background: #F3F7FC;
       color: var(--primary);
     }
 
     .nav-item.active {
       background: var(--primary);
       color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(10, 88, 202, 0.25);
     }
+
+    .nav-item.group-active { color: var(--primary); }
 
     .nav-item-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
+      min-width: 0;
     }
+
+    .nav-item-left span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .nav-item svg { flex-shrink: 0; }
+
+    .nav-caret {
+      color: #9AA6B8;
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .nav-item.open .nav-caret { transform: rotate(180deg); }
 
     .nav-badge {
       background: var(--danger);
       color: #fff;
-      font-size: 0.7rem;
-      padding: 1px 7px;
+      font-size: 9.5px;
+      padding: 1px 6px;
       border-radius: 999px;
-      font-weight: 700;
+      font-weight: 600;
+      line-height: 1.4;
     }
 
-    .nav-sublist {
+    .nav-item.active .nav-badge {
+      background: #FFFFFF;
+      color: var(--primary);
+    }
+
+    .nav-subgroup {
       display: flex;
       flex-direction: column;
       gap: 2px;
       padding-left: 34px;
-      margin: 2px 0 6px;
+      margin: 2px 0 4px;
     }
+
+    .nav-subgroup.collapsed { display: none; }
 
     .nav-subitem {
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: #6B7280;
       text-align: left;
-      min-height: 36px;
+      min-height: 32px;
+      transition: color 0.15s ease, background 0.15s ease;
     }
 
-    .nav-subitem:hover, .nav-subitem.active {
+    .nav-subitem:hover { color: var(--primary); background: #F6F9FD; }
+
+    .nav-subitem.active {
       color: var(--primary);
-      background: var(--primary-soft);
+      font-weight: 600;
+      background: transparent;
     }
+
+    .sidebar-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #EEF2F7;
+      display: grid;
+      gap: 6px;
+    }
+
+    .sidebar-user {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 6px 10px;
+      min-width: 0;
+    }
+
+    .user-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .sidebar-user-meta { min-width: 0; flex: 1; }
+
+    .sidebar-user-meta strong {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sidebar-user-meta small {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .conn-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--warning);
+      flex-shrink: 0;
+    }
+
+    .conn-dot.online {
+      background: var(--success);
+    }
+
+    .btn-sidebar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      min-height: 34px;
+      text-align: left;
+    }
+
+    .btn-sidebar:hover { background: #F3F7FC; color: var(--primary); }
+    .btn-sidebar.danger:hover { background: var(--danger-soft); color: #B91C1C; }
 
     .admin-main {
       flex: 1;
       min-width: 0;
       padding: 24px 28px 40px;
-      max-width: 1380px;
+      max-width: 1440px;
     }
 
     .mobile-admin-nav {
@@ -289,75 +333,106 @@
       padding: 10px 14px;
       background: #FFFFFF;
       border-bottom: 1px solid var(--border);
+      align-items: center;
     }
 
     .mobile-admin-chip {
-      padding: 7px 14px;
-      border-radius: 999px;
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-size: 0.8rem;
-      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      background: #F3F7FC;
+      color: #4B5563;
+      font-size: 11px;
+      font-weight: 500;
       white-space: nowrap;
-      border: 1px solid var(--border);
+      border: 1px solid transparent;
+      min-height: 34px;
     }
 
     .mobile-admin-chip.active {
       background: var(--primary);
       color: #FFFFFF;
-      border-color: var(--primary);
     }
 
+    .mobile-admin-actions {
+      display: flex;
+      gap: 6px;
+      margin-left: auto;
+      padding-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .mobile-admin-actions .btn {
+      min-height: 32px;
+      padding: 5px 11px;
+      font-size: 10.5px;
+      white-space: nowrap;
+    }
+
+    /* ================= PAGE HEADERS ================= */
     .page-header {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-start;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 22px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     .page-title h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--text-primary);
+      line-height: 1.25;
     }
 
     .page-title p {
-      font-size: 0.85rem;
+      font-size: 11.5px;
       color: var(--text-muted);
+      margin-top: 2px;
+      max-width: 560px;
+    }
+
+    .page-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
     }
 
     .breadcrumb {
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 11px;
+      font-weight: 500;
       color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .breadcrumb span {
       color: var(--primary);
+      font-weight: 600;
     }
 
-    /* KPI Cards */
+    /* ================= KPI ================= */
     .kpi-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .kpi-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px 20px;
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       box-shadow: var(--shadow-sm);
       position: relative;
       overflow: hidden;
+      min-height: 98px;
     }
 
     .kpi-card::after {
@@ -366,35 +441,37 @@
       left: 0;
       right: 0;
       bottom: 0;
-      height: 3px;
+      height: 2px;
       background: var(--kpi-color, var(--primary));
     }
 
     .kpi-meta span.label {
       display: block;
-      font-size: 0.82rem;
+      font-size: 11px;
       font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 4px;
+      color: #374151;
+      margin-bottom: 2px;
     }
 
     .kpi-meta strong {
-      font-size: 1.85rem;
-      font-weight: 800;
+      font-size: 27px;
+      font-weight: 600;
       line-height: 1.1;
       display: block;
       color: var(--text-primary);
     }
 
     .kpi-meta small {
-      font-size: 0.76rem;
+      font-size: 10px;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 500;
+      display: block;
+      margin-top: 2px;
     }
 
     .kpi-icon {
-      width: 48px;
-      height: 48px;
+      width: 46px;
+      height: 46px;
       border-radius: 50%;
       background: var(--kpi-color, var(--primary));
       color: #fff;
@@ -403,19 +480,19 @@
       flex-shrink: 0;
     }
 
-    /* Bento Charts & Cards */
+    /* ================= CARDS & CHARTS ================= */
     .bento-2col {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
       box-shadow: var(--shadow-sm);
       min-width: 0;
     }
@@ -425,184 +502,183 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
 
     .card-header h3 {
-      font-size: 1rem;
-      font-weight: 700;
+      font-size: 13.5px;
+      font-weight: 600;
       color: var(--text-primary);
+    }
+
+    .chart-box { width: 100%; min-height: 220px; }
+    .chart-box svg { width: 100%; height: auto; }
+
+    .chart-empty {
+      display: grid;
+      place-items: center;
+      min-height: 200px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding: 20px;
     }
 
     .donut-layout {
       display: flex;
       align-items: center;
       justify-content: space-around;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
     }
 
     .donut-legend {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
 
     .legend-item {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 9px;
     }
 
     .legend-swatch {
-      width: 12px;
-      height: 12px;
-      border-radius: 4px;
+      width: 11px;
+      height: 11px;
+      border-radius: 2px;
       margin-top: 4px;
       flex-shrink: 0;
     }
 
     .legend-item small {
       display: block;
-      font-size: 0.78rem;
+      font-size: 10.5px;
       color: var(--text-muted);
+      line-height: 1.3;
     }
 
     .legend-item strong {
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    /* Buttons & Inputs */
+    /* ================= BUTTONS & INPUTS ================= */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 9px 16px;
-      border-radius: 9px;
-      font-weight: 600;
-      font-size: 0.85rem;
-      min-height: 40px;
-      transition: all 0.15s ease;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      font-size: 11.5px;
+      min-height: 36px;
+      transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      white-space: nowrap;
     }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #FFFFFF;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-dark);
-    }
-
-    .btn-dark {
-      background: #1E293B;
-      color: #FFFFFF;
-    }
-
-    .btn-outline {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      color: var(--text-primary);
-    }
-
-    .btn-outline:hover {
-      background: var(--bg-subtle);
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #FFFFFF; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-dark { background: #1F2937; color: #FFFFFF; }
+    .btn-dark:hover { background: #111827; }
+    .btn-outline { background: #FFFFFF; border: 1px solid var(--border); color: var(--text-primary); }
+    .btn-outline:hover { background: var(--bg-subtle); border-color: #D4DCE8; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); border: 1px solid var(--primary-border); }
 
     .btn-icon {
-      width: 36px;
-      height: 36px;
+      width: 32px;
+      height: 32px;
       padding: 0;
-      border-radius: 8px;
+      border-radius: var(--radius-sm);
+      color: var(--text-muted);
+      display: grid;
+      place-items: center;
     }
+
+    .btn-icon:hover { background: var(--bg-subtle); color: var(--text-primary); }
 
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
 
     .toolbar-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
-    .input, .select {
+    .input, .select, textarea.input {
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      padding: 8px 11px;
       color: var(--text-primary);
-      min-height: 40px;
+      min-height: 36px;
+      font-size: 11.5px;
       outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
-    .input:focus, .select:focus {
+    .input:focus, .select:focus, textarea.input:focus {
       border-color: var(--primary);
       box-shadow: 0 0 0 3px var(--primary-soft);
     }
 
-    /* Tables */
+    .input::placeholder { color: #A2ACBC; }
+
+    /* ================= TABLES ================= */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
       text-align: left;
-      font-size: 0.86rem;
+      font-size: 11.5px;
     }
 
     th {
-      background: var(--bg-subtle);
-      color: var(--text-secondary);
-      font-weight: 700;
-      padding: 12px 14px;
+      background: #F8FAFC;
+      color: #6B7280;
+      font-weight: 600;
+      padding: 10px 12px;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
+      font-size: 10.5px;
+      letter-spacing: 0.02em;
     }
 
     td {
-      padding: 12px 14px;
-      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      border-bottom: 1px solid #EEF2F7;
       vertical-align: middle;
     }
 
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    tr:hover td {
-      background: #FAFCFF;
-    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #FAFCFF; }
 
     .pill {
       display: inline-flex;
       align-items: center;
-      padding: 3px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-size: 10px;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
     .pill-success { background: var(--success-soft); color: #047857; }
@@ -610,125 +686,144 @@
     .pill-danger { background: var(--danger-soft); color: #B91C1C; }
     .pill-primary { background: var(--primary-soft); color: var(--primary); }
 
-    /* Presensi Harian 3-Column Class Grid */
+    #gpsStatus {
+      display: block;
+      white-space: normal;
+      padding: 5px 11px;
+      font-size: 10.5px;
+      line-height: 1.5;
+      background: #FFFFFF;
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+      border-radius: 999px;
+    }
+
+    /* ================= PRESENSI HARIAN ================= */
     .class-columns {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
 
     .class-col-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 9px;
       color: var(--text-primary);
     }
 
     .class-row-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 8px;
+      gap: 10px;
+      margin-bottom: 6px;
       transition: border-color 0.15s;
       cursor: pointer;
+      font-size: 11.5px;
     }
 
-    .class-row-card:hover {
-      border-color: var(--primary);
-    }
+    .class-row-card:hover { border-color: var(--primary); }
+    .class-row-card strong { font-weight: 500; }
 
     .class-counts {
       display: flex;
-      gap: 14px;
-      font-weight: 700;
-      font-size: 0.84rem;
+      gap: 13px;
+      font-weight: 600;
+      font-size: 11.5px;
+      color: #1F2937;
     }
 
-    /* Schedule & Calendar */
+    /* ================= CALENDAR ================= */
     .schedule-top-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .sched-time-card {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      box-shadow: var(--shadow-sm);
     }
 
     .sched-time-card small {
       display: block;
       color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.8rem;
-      margin-bottom: 4px;
+      font-weight: 500;
+      font-size: 10.5px;
+      margin-bottom: 3px;
     }
 
     .sched-time-card strong {
-      font-size: 1.25rem;
-      font-weight: 800;
+      font-size: 17px;
+      font-weight: 600;
       color: var(--primary);
     }
 
     .cal-months-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
     }
 
     .mini-month {
       background: var(--bg-surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
     }
 
     .mini-month h4 {
       color: var(--primary);
-      font-weight: 800;
-      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 12px;
+      margin-bottom: 9px;
     }
 
     .cal-days-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
+      gap: 3px;
       text-align: center;
-      font-size: 0.76rem;
+      font-size: 9.5px;
     }
 
     .cal-days-grid span.dow {
-      font-weight: 700;
+      font-weight: 500;
       color: var(--text-muted);
-      padding-bottom: 4px;
+      padding-bottom: 3px;
     }
 
     .cal-day {
-      padding: 6px 2px;
-      border-radius: 6px;
-      font-weight: 600;
-      color: var(--text-primary);
+      padding: 5px 1px;
+      border-radius: 3px;
+      font-weight: 400;
+      color: #374151;
+      font-variant-numeric: tabular-nums;
     }
 
     .cal-day.weekend { color: var(--primary); }
+
     .cal-day.event {
       background: var(--primary);
       color: #fff;
-      font-weight: 800;
+      font-weight: 600;
     }
 
-    /* ================= MOBILE STUDENT PORTAL (ANAHADIR APP) ================= */
+    /* ================= MOBILE STUDENT APP ================= */
     .mobile-stage {
       display: flex;
       justify-content: center;
@@ -738,11 +833,11 @@
     .phone-frame {
       width: 100%;
       max-width: 412px;
-      min-height: 780px;
-      background: #F4F7FB;
-      border-radius: 32px;
-      border: 1px solid #DCE3EE;
-      box-shadow: 0 20px 50px rgba(10, 40, 90, 0.14);
+      min-height: 820px;
+      background: #F1F5FA;
+      border-radius: 28px;
+      border: 1px solid #DCE5F1;
+      box-shadow: 0 22px 55px rgba(13, 42, 90, 0.14);
       overflow: hidden;
       display: flex;
       flex-direction: column;
@@ -750,24 +845,33 @@
     }
 
     .m-hero-header {
-      background: linear-gradient(145deg, #0D5FD6 0%, #0747A6 100%);
+      background: linear-gradient(135deg, #1467D6 0%, #0B54B3 100%);
       color: #FFFFFF;
-      padding: 20px 20px 64px;
+      padding: 16px 18px 68px;
       position: relative;
       overflow: hidden;
+      flex-shrink: 0;
     }
 
-    .m-hero-header::after {
-      content: '';
+    .m-batik {
       position: absolute;
-      right: -24px;
-      top: -18px;
+      right: -32px;
+      top: -28px;
+      width: 190px;
+      height: 190px;
+      color: #FFFFFF;
+      opacity: 0.26;
+      pointer-events: none;
+    }
+
+    .m-batik.left {
+      left: -42px;
+      right: auto;
+      top: auto;
+      bottom: -46px;
       width: 150px;
       height: 150px;
-      border-radius: 50%;
-      border: 2px dashed rgba(255,255,255,0.22);
-      box-shadow: inset 0 0 0 18px rgba(255,255,255,0.06), 0 0 0 22px rgba(255,255,255,0.05);
-      pointer-events: none;
+      opacity: 0.14;
     }
 
     .m-topbar {
@@ -782,17 +886,24 @@
     .m-school-tag {
       display: flex;
       align-items: center;
-      gap: 9px;
-      font-weight: 700;
-      font-size: 0.9rem;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 12px;
+      min-width: 0;
+    }
+
+    .m-school-tag span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
     }
 
     .m-student-card {
       background: #FFFFFF;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin: -46px 18px 16px;
-      box-shadow: 0 10px 25px rgba(13, 60, 130, 0.08);
+      border-radius: 8px;
+      padding: 15px 16px;
+      margin: -52px 16px 14px;
+      box-shadow: 0 8px 20px rgba(13, 60, 130, 0.10);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -802,59 +913,63 @@
     }
 
     .m-student-card h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: 16px;
+      font-weight: 600;
       color: var(--text-primary);
+      line-height: 1.25;
     }
 
     .m-student-card p {
-      font-size: 0.78rem;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 6px;
+      font-size: 10.5px;
+      color: var(--text-secondary);
+      font-weight: 400;
+      margin: 2px 0 6px;
     }
 
+    .m-student-card .pill { font-size: 10px; }
+
     .m-avatar {
-      width: 54px;
-      height: 54px;
+      width: 62px;
+      height: 62px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #DBEAFE, #93C5FD);
+      background: linear-gradient(135deg, #E8F1FD, #BFD9FA);
       color: var(--primary-dark);
-      font-weight: 800;
-      font-size: 1.1rem;
+      font-weight: 600;
+      font-size: 18px;
       display: grid;
       place-items: center;
-      border: 3px solid #EFF6FF;
+      border: 2px solid #DCE8F8;
       flex-shrink: 0;
     }
 
     .m-body {
-      padding: 0 18px 96px;
+      padding: 0 16px 104px;
       flex: 1;
     }
 
     .m-section-center {
       text-align: center;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .m-section-center h4 {
-      font-size: 0.95rem;
-      font-weight: 800;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1F2937;
     }
 
     .m-section-center span {
-      font-size: 0.76rem;
+      font-size: 10.5px;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 400;
     }
 
     .m-shift-card {
       background: #FFFFFF;
-      border-radius: 16px;
-      padding: 16px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 18px;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.05);
+      margin-bottom: 16px;
       text-align: center;
     }
 
@@ -862,35 +977,38 @@
       display: flex;
       align-items: center;
       justify-content: space-around;
-      padding-bottom: 12px;
-      border-bottom: 1px dashed var(--border);
-      margin-bottom: 10px;
+      gap: 8px;
+      padding-bottom: 9px;
+      margin-bottom: 8px;
+      border-bottom: 1px dashed #E6ECF4;
     }
 
     .m-shift-times small {
       display: block;
-      font-size: 0.76rem;
+      font-size: 10.5px;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 500;
     }
 
     .m-shift-times strong {
-      font-size: 1.12rem;
-      font-weight: 800;
+      font-size: 19px;
+      font-weight: 600;
       color: var(--primary);
+      line-height: 1.3;
     }
 
     .m-shift-status {
-      font-size: 0.76rem;
+      font-size: 10.5px;
       color: var(--text-secondary);
-      font-weight: 600;
+      font-weight: 400;
+      line-height: 1.5;
     }
 
     .m-quick-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .m-quick-btn {
@@ -898,22 +1016,22 @@
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-primary);
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #1F2937;
     }
 
     .m-quick-icon {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
+      width: 58px;
+      height: 58px;
+      border-radius: 8px;
       background: #FFFFFF;
       color: var(--primary);
       display: grid;
       place-items: center;
-      box-shadow: var(--shadow-sm);
-      border: 1px solid #EEF2F7;
-      transition: transform 0.15s;
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.05);
+      border: 1px solid #EDF1F7;
+      transition: transform 0.15s, border-color 0.15s;
     }
 
     .m-quick-btn:hover .m-quick-icon {
@@ -923,65 +1041,78 @@
 
     .m-feature-banner {
       background: #FFFFFF;
-      border-radius: 16px;
-      padding: 16px 18px;
-      margin-bottom: 12px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid #EDF1F7;
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.04);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       text-align: left;
       width: 100%;
+      min-height: 92px;
     }
 
     .m-feature-banner h5 {
-      font-size: 0.92rem;
-      font-weight: 800;
+      font-size: 12.5px;
+      font-weight: 600;
       color: var(--primary);
       margin-bottom: 3px;
+      line-height: 1.35;
     }
 
     .m-feature-banner p {
-      font-size: 0.76rem;
-      color: var(--text-muted);
+      font-size: 10px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+      max-width: 150px;
     }
 
-    .m-feature-illus {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
-      background: var(--primary-soft);
-      color: var(--primary);
+    .m-illus {
+      width: 104px;
+      height: 74px;
+      flex-shrink: 0;
       display: grid;
       place-items: center;
+    }
+
+    .m-illus svg { width: 100%; height: 100%; }
+
+    .m-sub-header {
+      background: linear-gradient(135deg, #1467D6 0%, #0B54B3 100%);
+      color: #fff;
+      padding: 16px 18px 18px;
+      font-weight: 600;
+      font-size: 14px;
+      position: relative;
+      overflow: hidden;
       flex-shrink: 0;
     }
 
-    .m-sub-header {
-      background: linear-gradient(145deg, #0D5FD6 0%, #0747A6 100%);
-      color: #fff;
-      padding: 18px 20px 22px;
-      font-weight: 800;
-      font-size: 1.05rem;
-    }
+    .m-sub-header span { position: relative; z-index: 2; }
 
     .m-day-pills {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       margin: 14px 0;
-      padding-bottom: 4px;
+      padding-bottom: 2px;
+      scrollbar-width: none;
     }
 
+    .m-day-pills::-webkit-scrollbar { display: none; }
+
     .m-day-pill {
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: #DBEAFE;
+      padding: 5px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--primary-soft);
       color: var(--primary);
-      font-weight: 700;
-      font-size: 0.76rem;
+      font-weight: 500;
+      font-size: 10.5px;
       flex-shrink: 0;
+      transition: background 0.15s, color 0.15s;
     }
 
     .m-day-pill.active {
@@ -989,50 +1120,88 @@
       color: #fff;
     }
 
+    .m-timeline {
+      position: relative;
+      padding-left: 0;
+    }
+
+    .m-timeline::before {
+      content: '';
+      position: absolute;
+      left: 4px;
+      top: 10px;
+      bottom: 10px;
+      width: 1px;
+      background: #D8E3F2;
+    }
+
     .m-timeline-item {
       display: flex;
       gap: 12px;
       margin-bottom: 12px;
+      position: relative;
     }
 
     .m-timeline-dot {
-      width: 12px;
-      height: 12px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: var(--primary);
       margin-top: 6px;
       flex-shrink: 0;
+      box-shadow: 0 0 0 3px #E9F2FE;
+      position: relative;
+      z-index: 1;
     }
 
     .m-timeline-card {
       background: #fff;
-      border-radius: 12px;
-      padding: 12px 14px;
+      border: 1px solid #EDF1F7;
+      border-radius: 5px;
+      padding: 10px 12px;
       flex: 1;
-      box-shadow: var(--shadow-sm);
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.04);
     }
 
     .m-notif-card {
       background: #fff;
-      border-radius: 12px;
-      padding: 14px;
-      margin-bottom: 10px;
-      box-shadow: var(--shadow-sm);
+      border: 1px solid #EDF1F7;
+      border-radius: 5px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.04);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
     }
 
+    .m-notif-icon {
+      width: 30px;
+      height: 30px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
     .m-profile-row {
       background: #fff;
-      border-radius: 10px;
-      padding: 12px 14px;
-      margin-bottom: 8px;
+      border: 1px solid #EDF1F7;
+      border-radius: 4px;
+      padding: 9px 12px;
+      margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
-      font-size: 0.82rem;
+      gap: 12px;
+      font-size: 11px;
+      box-shadow: 0 1px 2px rgba(16, 42, 80, 0.03);
     }
+
+    .m-profile-row span { color: var(--text-muted); flex-shrink: 0; }
+    .m-profile-row strong { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
 
     .m-bottom-nav {
       position: absolute;
@@ -1040,12 +1209,13 @@
       left: 0;
       right: 0;
       background: #FFFFFF;
-      border-top: 1px solid var(--border);
+      border-top: 1px solid #CFE0F7;
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
-      padding: 6px 4px 10px;
+      padding: 6px 4px 8px;
       z-index: 10;
+      min-height: 62px;
     }
 
     .m-nav-btn {
@@ -1053,40 +1223,190 @@
       flex-direction: column;
       align-items: center;
       gap: 3px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      min-height: 44px;
+      font-size: 9px;
+      font-weight: 500;
+      color: #6B7280;
+      min-height: 46px;
       justify-content: center;
     }
 
-    .m-nav-btn.active {
-      color: var(--primary);
-    }
+    .m-nav-btn.active { color: var(--primary); }
+    .m-nav-btn.active span { font-weight: 600; }
+
+    .m-nav-scan { overflow: visible; position: relative; }
 
     .m-scan-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      margin-top: -26px;
+      gap: 3px;
+      margin-top: -30px;
     }
 
     .m-scan-hex {
-      width: 54px;
-      height: 54px;
-      background: linear-gradient(145deg, #0D5FD6, #063E91);
+      width: 74px;
+      height: 48px;
+      background: linear-gradient(180deg, #1467D6 0%, #0B54B3 100%);
       color: #fff;
-      border-radius: 16px;
-      transform: rotate(45deg);
+      clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
       display: grid;
       place-items: center;
-      box-shadow: 0 8px 20px rgba(10, 88, 202, 0.38);
-      border: 3px solid #FFFFFF;
-      margin-bottom: 6px;
+      filter: drop-shadow(0 6px 10px rgba(10, 70, 160, 0.30));
     }
 
-    .m-scan-hex svg {
-      transform: rotate(-45deg);
+    .m-scan-wrap span {
+      color: #374151;
+      font-weight: 500;
+      font-size: 9px;
+      line-height: 1.2;
+    }
+
+    /* ================= AUTH ================= */
+    .auth-screen {
+      min-height: 100dvh;
+      display: flex;
+      background: #FFFFFF;
+    }
+
+    .auth-visual {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 30px;
+      background: linear-gradient(150deg, #1467D6 0%, #0A4BAA 100%);
+      color: #FFFFFF;
+      padding: 44px 48px;
+      position: relative;
+      overflow: hidden;
+      min-height: 100dvh;
+    }
+
+    .auth-visual .m-batik {
+      right: -60px;
+      top: -70px;
+      width: 430px;
+      height: 430px;
+      opacity: 0.22;
+    }
+
+    .auth-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      position: relative;
+      z-index: 2;
+    }
+
+    .auth-visual-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 440px;
+    }
+
+    .auth-visual-copy h1 {
+      font-size: 32px;
+      font-weight: 600;
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-visual-copy p {
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 14px;
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 390px;
+    }
+
+    .auth-visual-foot {
+      font-size: 10.5px;
+      color: rgba(255, 255, 255, 0.62);
+      position: relative;
+      z-index: 2;
+    }
+
+    .auth-panel {
+      width: 46%;
+      max-width: 560px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 28px;
+      background: #FFFFFF;
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid #E9EEF6;
+    }
+
+    .auth-brand {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: var(--primary);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+
+    .auth-card h1 {
+      font-size: 20px;
+      font-weight: 600;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .auth-card > p {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin: 4px 0 18px;
+    }
+
+    .auth-error {
+      background: var(--danger-soft);
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      border-radius: var(--radius-sm);
+      padding: 9px 11px;
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    .auth-error.auth-ok {
+      background: var(--success-soft);
+      color: #047857;
+      border-color: #A7F3D0;
+    }
+
+    .auth-switch {
+      font-size: 11px;
+      text-align: center;
+      margin-top: 14px;
+      margin-bottom: 0 !important;
+    }
+
+    .auth-switch button {
+      color: var(--primary);
+      font-weight: 600;
+      min-height: 40px;
+      padding: 0 5px;
+    }
+
+    .auth-note {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 12px !important;
+      line-height: 1.6;
     }
 
     /* ================= MODALS & TOAST ================= */
@@ -1102,18 +1422,16 @@
       z-index: 120;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: #FFFFFF;
-      border-radius: 18px;
+      border-radius: var(--radius-lg);
       width: 100%;
       max-width: 480px;
       max-height: 90dvh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 20px;
       box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
     }
 
@@ -1121,164 +1439,47 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 11px;
       border-bottom: 1px solid var(--border);
     }
 
-    .form-grid {
-      display: grid;
-      gap: 12px;
-    }
+    .modal-header h3 { font-size: 14px; font-weight: 600; }
+
+    .form-grid { display: grid; gap: 11px; }
 
     .form-field label {
       display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 10.5px;
+      font-weight: 500;
       color: var(--text-secondary);
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .form-field .input,
     .form-field .select,
-    .form-field textarea {
-      width: 100%;
-    }
+    .form-field textarea { width: 100%; }
 
     .toast {
       position: fixed;
       right: 18px;
       bottom: 20px;
-      background: #0F172A;
+      background: #1F2937;
       color: #fff;
-      padding: 12px 18px;
-      border-radius: 12px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      padding: 11px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 11.5px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
       z-index: 200;
       transform: translateY(120%);
       opacity: 0;
       transition: all 0.25s ease;
+      max-width: 360px;
     }
 
-    .toast.show {
-      transform: translateY(0);
-      opacity: 1;
-    }
-
-    .hidden { display: none !important; }
-
-    @media (max-width: 1024px) {
-      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
-      .bento-2col, .class-columns, .schedule-top-grid, .cal-months-grid { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 767px) {
-      .sidebar { display: none; }
-      .admin-shell { flex-direction: column; }
-      .mobile-admin-nav { display: flex; }
-      .admin-main { padding: 16px; }
-      .mobile-stage { padding: 0; }
-      .phone-frame {
-        max-width: 100%;
-        min-height: calc(100dvh - 49px);
-        border-radius: 0;
-        border: none;
-      }
-    }
-
-    @media print {
-      .mode-switcher-bar, .sidebar, .mobile-admin-nav, .toolbar, .btn, .m-bottom-nav { display: none !important; }
-      .admin-main { padding: 0; }
-      .card { box-shadow: none; border: 1px solid #ccc; }
-    }
-    /* ================= AUTH & HEADER USER ================= */
-    .auth-screen {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      background: var(--bg-app);
-    }
-
-    .auth-card {
-      width: 100%;
-      max-width: 420px;
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 28px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .auth-brand {
-      font-weight: 800;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 18px;
-    }
-
-    .auth-card h1 {
-      font-size: 1.25rem;
-      margin-bottom: 6px;
-    }
-
-    .auth-card > p {
-      font-size: 0.85rem;
-      color: var(--text-secondary);
-      margin-bottom: 18px;
-    }
-
-    .auth-error {
-      background: var(--danger-soft);
-      color: #B91C1C;
-      border: 1px solid #FECACA;
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .auth-error.auth-ok {
-      background: var(--success-soft);
-      color: #047857;
-      border-color: #A7F3D0;
-    }
-
-    .auth-switch {
-      font-size: 0.82rem;
-      text-align: center;
-      margin-top: 14px;
-      margin-bottom: 0 !important;
-    }
-
-    .auth-switch button {
-      color: var(--primary);
-      font-weight: 700;
-      min-height: 44px;
-      padding: 0 6px;
-    }
-
-    .header-user {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.8rem;
-      flex-wrap: wrap;
-    }
-
-    .role-pill {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.18);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
+    .toast.show { transform: translateY(0); opacity: 1; }
 
     .boot-screen {
       position: fixed;
@@ -1289,100 +1490,194 @@
       justify-content: center;
       background: var(--bg-app);
       color: var(--text-secondary);
-      font-weight: 700;
-      font-size: 0.9rem;
+      font-weight: 500;
+      font-size: 12px;
+      padding: 24px;
+      text-align: center;
     }
 
-    @media (max-width: 640px) {
-      .mode-switcher-bar {
-        padding: 8px 12px;
-        gap: 8px;
-      }
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1200px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento-2col { grid-template-columns: 1fr; }
+      .cal-months-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .schedule-top-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .class-columns { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
 
-      .mode-switcher-bar .brand-pill span.badge {
+    @media (max-width: 900px) {
+      .sidebar { display: none; }
+      .admin-shell { flex-direction: column; }
+      .mobile-admin-nav { display: flex; position: sticky; top: 0; z-index: 40; }
+      .admin-main { padding: 18px 16px 34px; max-width: 100%; }
+      .auth-visual {
         display: none;
       }
-
-      .conn-pill #connLabel {
-        display: none;
+      .auth-screen {
+        display: block;
+        background: var(--bg-app);
       }
-
-      .header-user {
-        font-size: 0.76rem;
+      .auth-panel {
+        width: 100%;
+        max-width: 100%;
+        padding: 20px 16px 32px;
+        background: transparent;
       }
+      .auth-brand { display: flex; }
+      .auth-card {
+        max-width: 440px;
+        margin: 0 auto;
+        padding: 24px;
+        border-radius: var(--radius-lg);
+      }
+      .auth-card h1 { font-size: 19px; }
+    }
 
+    @media (max-width: 767px) {
+      .mobile-stage { padding: 0; }
+      .phone-frame {
+        max-width: 100%;
+        min-height: 100dvh;
+        border-radius: 0;
+        border: none;
+        box-shadow: none;
+      }
+      .m-bottom-nav {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding-bottom: calc(8px + env(safe-area-inset-bottom));
+      }
+      .m-body { padding-bottom: 110px; }
       .toast {
         left: 16px;
         right: 16px;
-        bottom: 88px;
+        bottom: 84px;
+        max-width: none;
         z-index: 500;
         text-align: center;
       }
+      .kpi-grid { gap: 10px; }
+      .bento-2col { gap: 12px; }
+      .class-columns { grid-template-columns: 1fr; }
+      .cal-months-grid { grid-template-columns: 1fr; }
+      .schedule-top-grid { grid-template-columns: 1fr; }
+      .admin-main { padding: 16px 12px 30px; }
+      .page-title h2 { font-size: 19px; }
+      .breadcrumb { font-size: 10px; }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+        min-height: 0;
+      }
+      .kpi-icon {
+        width: 34px;
+        height: 34px;
+        position: absolute;
+        right: 12px;
+        top: 14px;
+      }
+      .kpi-meta strong { font-size: 23px; }
+      .auth-card { padding: 20px; }
+    }
+
+    @media print {
+      .sidebar, .mobile-admin-nav, .toolbar, .btn, .m-bottom-nav, .toast { display: none !important; }
+      .admin-main { padding: 0; }
+      .card, .kpi-card { box-shadow: none; border: 1px solid #ccc; }
+      body { background: #fff; }
     }
 
   </style>
 </head>
 <body>
 
-  <!-- APP HEADER (hanya tampil setelah login) -->
-  <header class="mode-switcher-bar hidden" id="appHeader">
-    <div class="brand-pill">
-      <span>AnaHadir</span>
-      <span class="badge">v2.1</span>
-    </div>
+  <!-- Ornamen batik dipakai ulang di header biru -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="batikMotif" viewBox="0 0 200 200">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="100" cy="100" r="13"/>
+          <path d="M100 87c-7-15 0-30 0-30s11 15 4 30"/>
+          <path d="M113 100c15-7 30 0 30 0s-15 11-30 4"/>
+          <path d="M100 113c7 15 0 30 0 30s-11-15-4-30"/>
+          <path d="M87 100c-15 7-30 0-30 0s15-11 30-4"/>
+          <path d="M70 70c8-19 31-26 48-17 19 10 23 32 12 47-9 13-25 19-40 12"/>
+          <path d="M130 130c-8 19-31 26-48 17-19-10-23-32-12-47 9-13 25-19 40-12"/>
+          <circle cx="54" cy="122" r="4"/>
+          <circle cx="146" cy="78" r="4"/>
+          <path d="M40 40c15 2 24 11 26 26"/>
+          <path d="M160 160c-15-2-24-11-26-26"/>
+          <path d="M128 58c8 3 13 8 16 16"/>
+          <path d="M72 142c-8-3-13-8-16-16"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
 
-    <div class="header-user">
-      <span id="headerUserName">-</span>
-      <span class="role-pill" id="headerUserRole">-</span>
-    </div>
-
-    <div style="display:flex; align-items:center; gap:8px;">
-      <span class="conn-pill" title="Status koneksi database">
-        <span class="conn-dot" id="connDot"></span>
-        <span id="connLabel">Menghubungkan...</span>
-      </span>
-      <button class="btn btn-primary hidden" id="btnStaffAttendance" style="min-height:34px; padding:5px 12px;" onclick="openCheckInModal()">Presensi Saya</button>
-      <button class="btn btn-outline" style="min-height:34px; padding:5px 12px;" onclick="signOutApp()">Keluar</button>
-    </div>
-  </header>
-
-  <!-- LAYAR LOGIN -->
+  <!-- LAYAR LOGIN & DAFTAR -->
   <div id="authScreen" class="auth-screen hidden">
-    <div class="auth-card">
-      <div class="auth-brand">AnaHadir</div>
-      <h1 id="authTitle">Masuk ke AnaHadir</h1>
-      <p id="authSubtitle">Gunakan email dan kata sandi yang diberikan admin sekolah.</p>
-      <form class="form-grid" id="authForm" onsubmit="handleAuthSubmit(event)">
-        <div class="form-field">
-          <label for="authEmail">Email</label>
-          <input class="input" id="authEmail" type="email" autocomplete="username" required />
+    <div class="auth-visual">
+      <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
+      <div class="auth-logo">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5.5v6.2c0 4.6 3.4 8.9 8 10.3 4.6-1.4 8-5.7 8-10.3V5.5L12 2z"/></svg>
+        <span>AnaHadir</span>
+      </div>
+      <div class="auth-visual-copy">
+        <h1>Kehadiran sekolah, rapi dalam satu aplikasi.</h1>
+        <p>Presensi masuk dan pulang, pengajuan izin, jadwal harian, dan rekap kehadiran untuk siswa, guru, dan karyawan.</p>
+      </div>
+      <div class="auth-visual-foot">Sistem presensi digital sekolah</div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5.5v6.2c0 4.6 3.4 8.9 8 10.3 4.6-1.4 8-5.7 8-10.3V5.5L12 2z"/></svg>
+          <span>AnaHadir</span>
         </div>
-        <div class="form-field">
-          <label for="authPassword">Kata sandi</label>
-          <input class="input" id="authPassword" type="password" autocomplete="current-password" minlength="6" required />
-        </div>
-        <div id="authError" class="auth-error hidden" role="alert"></div>
-        <button type="submit" class="btn btn-primary" id="authSubmit" style="width:100%; min-height:46px;">
-          Masuk
-        </button>
-      </form>
-      <p class="auth-switch">
-        <span id="authSwitchText">Belum punya akun?</span>
-        <button type="button" onclick="toggleAuthMode()" id="authSwitchBtn">Daftar</button>
-      </p>
-      <p style="font-size:0.76rem; color:var(--text-muted); margin-top:10px;">
-        Akun siswa dan staf dibuat oleh admin sekolah. Jika email Anda sudah terdaftar tetapi belum bisa masuk, hubungi admin.
-      </p>
+        <h1 id="authTitle">Masuk ke AnaHadir</h1>
+        <p id="authSubtitle">Gunakan email dan kata sandi yang diberikan admin sekolah.</p>
+        <form class="form-grid" id="authForm" onsubmit="handleAuthSubmit(event)">
+          <div class="form-field">
+            <label for="authEmail">Email</label>
+            <input class="input" id="authEmail" type="email" autocomplete="username" required />
+          </div>
+          <div class="form-field">
+            <label for="authPassword">Kata sandi</label>
+            <input class="input" id="authPassword" type="password" autocomplete="current-password" minlength="6" required />
+          </div>
+          <div id="authError" class="auth-error hidden" role="alert"></div>
+          <button type="submit" class="btn btn-primary" id="authSubmit" style="width:100%; min-height:44px; font-size:12px;">
+            Masuk
+          </button>
+        </form>
+        <p class="auth-switch">
+          <span id="authSwitchText">Belum punya akun?</span>
+          <button type="button" onclick="toggleAuthMode()" id="authSwitchBtn">Daftar</button>
+        </p>
+        <p class="auth-note">
+          Akun siswa dan staf dibuat oleh admin sekolah. Jika email Anda sudah terdaftar tetapi belum bisa masuk, hubungi admin.
+        </p>
+      </div>
     </div>
   </div>
 
   <!-- LAYAR AKUN BELUM TERHUBUNG -->
-  <div id="noMemberScreen" class="auth-screen hidden">
-    <div class="auth-card">
-      <div class="auth-brand">AnaHadir</div>
+  <div id="noMemberScreen" class="auth-screen hidden" style="align-items:center; justify-content:center; background:var(--bg-app); padding:24px;">
+    <div class="auth-card" style="max-width:420px;">
+      <div class="auth-brand" style="display:flex;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5.5v6.2c0 4.6 3.4 8.9 8 10.3 4.6-1.4 8-5.7 8-10.3V5.5L12 2z"/></svg>
+        <span>AnaHadir</span>
+      </div>
       <h1>Akun belum terdaftar</h1>
       <p id="noMemberText">Email ini belum terdaftar sebagai anggota sekolah. Hubungi admin untuk didaftarkan.</p>
-      <button class="btn btn-outline" style="width:100%; min-height:44px;" onclick="signOutApp()">Keluar</button>
+      <button class="btn btn-outline" style="width:100%; min-height:42px;" onclick="signOutApp()">Keluar</button>
     </div>
   </div>
 
@@ -1390,85 +1685,111 @@
     <span id="bootText">Memuat AnaHadir...</span>
   </div>
 
-
   <!-- =====================================================================
-       MODE 1: DESKTOP / TABLET SCHOOL ATTENDANCE MONITORING (ADMIN & GURU)
+       KONSOL SEKOLAH (ADMIN, GURU, KARYAWAN)
        ===================================================================== -->
   <div id="adminPortal" class="admin-shell hidden">
-    <!-- Mobile/Tablet compact nav for Admin -->
     <div class="mobile-admin-nav" id="mobileAdminNav">
       <button class="mobile-admin-chip active" data-view="dashboard" onclick="showAdminView('dashboard')">Dashboard</button>
-      <button class="mobile-admin-chip" data-view="manajemen" onclick="showAdminView('manajemen')" data-admin-only>Manajemen Akun</button>
-      <button class="mobile-admin-chip" data-view="presensi" onclick="showAdminView('presensi')">Presensi Harian</button>
-      <button class="mobile-admin-chip" data-view="verifikasi" onclick="showAdminView('verifikasi')">Verifikasi Izin</button>
-      <button class="mobile-admin-chip" data-view="kalender" onclick="showAdminView('kalender')">Kalender</button>
+      <button class="mobile-admin-chip" data-view="manajemen" onclick="showAdminView('manajemen')" data-admin-only>Manajemen</button>
+      <button class="mobile-admin-chip" data-view="presensi" onclick="showAdminView('presensi')">Presensi</button>
+      <button class="mobile-admin-chip" data-view="verifikasi" onclick="showAdminView('verifikasi')">Izin</button>
+      <button class="mobile-admin-chip" data-view="kalender" onclick="openCalendarSection()">Kalender</button>
       <button class="mobile-admin-chip" data-view="sekolah" onclick="showAdminView('sekolah')">Sekolah</button>
+      <div class="mobile-admin-actions">
+        <button class="btn btn-soft hidden" data-staff-attendance onclick="openCheckInModal()">Presensi Saya</button>
+        <button class="btn btn-outline" onclick="signOutApp()">Keluar</button>
+      </div>
     </div>
 
     <aside class="sidebar">
       <div class="school-brand">
         <div class="school-shield">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5.5v6.2c0 4.6 3.4 8.9 8 10.3 4.6-1.4 8-5.7 8-10.3V5.5L12 2z"/></svg>
         </div>
         <div class="school-brand-text">
-          <h1>AnaHadir</h1>
-          <p id="sidebarSchoolName">AnaHadir</p>
+          <h1 id="sidebarSchoolName">Sekolah</h1>
+          <p>AnaHadir</p>
         </div>
       </div>
 
-      <nav class="nav-list">
+      <nav class="nav-list" aria-label="Navigasi konsol sekolah">
         <button class="nav-item active" data-view="dashboard" onclick="showAdminView('dashboard')">
           <span class="nav-item-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            Dashboard
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
+            <span>Dashboard</span>
           </span>
         </button>
 
-        <button class="nav-item" data-view="manajemen" onclick="showAdminView('manajemen')" data-admin-only>
+        <button class="nav-item" id="navGroupManajemen" onclick="toggleNavGroup('manajemen')" data-admin-only>
           <span class="nav-item-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-            Manajemen Akun
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <span>Manajemen</span>
           </span>
+          <svg class="nav-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
-        <div class="nav-sublist">
+        <div class="nav-subgroup collapsed" id="groupManajemen" data-admin-only>
           <button class="nav-subitem active" id="subRoleSiswa" onclick="filterMemberRole('siswa')">Manajemen Siswa</button>
           <button class="nav-subitem" id="subRoleGuru" onclick="filterMemberRole('guru')">Manajemen Guru</button>
           <button class="nav-subitem" id="subRoleKaryawan" onclick="filterMemberRole('karyawan')">Manajemen Karyawan</button>
         </div>
 
-        <button class="nav-item" data-view="presensi" onclick="showAdminView('presensi')">
+        <button class="nav-item" data-view="jadwal" onclick="openScheduleSection()">
           <span class="nav-item-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-            Presensi Harian
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18"/><path d="M8 13h3"/><path d="M8 17h3"/><path d="M14 13h2"/><path d="M14 17h2"/></svg>
+            <span>Jadwal</span>
           </span>
         </button>
 
-        <button class="nav-item" data-view="verifikasi" onclick="showAdminView('verifikasi')">
+        <button class="nav-item" id="navGroupPresensi" onclick="toggleNavGroup('presensi')">
           <span class="nav-item-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            Verifikasi Izin
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            <span>Presensi</span>
           </span>
-          <span class="nav-badge" id="pendingLeaveBadge">1</span>
+          <span style="display:flex; align-items:center; gap:6px;">
+            <span class="nav-badge" id="pendingLeaveBadge">0</span>
+            <svg class="nav-caret" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+          </span>
         </button>
+        <div class="nav-subgroup collapsed" id="groupPresensi">
+          <button class="nav-subitem" data-view="presensi" onclick="showAdminView('presensi')">Presensi Harian</button>
+          <button class="nav-subitem" data-view="verifikasi" onclick="showAdminView('verifikasi')">Verifikasi Izin</button>
+        </div>
 
-        <button class="nav-item" data-view="kalender" onclick="showAdminView('kalender')">
+        <button class="nav-item" data-view="kalender" onclick="openCalendarSection()">
           <span class="nav-item-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-            Kalender &amp; Jadwal
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/></svg>
+            <span>Kalender</span>
           </span>
         </button>
 
         <button class="nav-item" data-view="sekolah" onclick="showAdminView('sekolah')">
           <span class="nav-item-left">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
-            Informasi Sekolah
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg>
+            <span>Informasi Sekolah</span>
           </span>
         </button>
       </nav>
 
-      <div style="border-top:1px solid var(--border); padding-top:12px; display:grid; gap:8px;">
-        <button class="btn btn-outline" onclick="signOutApp()" style="width:100%; justify-content:flex-start;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      <div class="sidebar-footer">
+        <div class="sidebar-user">
+          <div class="user-avatar" id="sidebarUserAvatar">-</div>
+          <div class="sidebar-user-meta">
+            <strong id="headerUserName">-</strong>
+            <small>
+              <span class="conn-dot" id="connDot"></span>
+              <span id="headerUserRole">-</span>
+              <span aria-hidden="true">•</span>
+              <span id="connLabel">Menghubungkan...</span>
+            </small>
+          </div>
+        </div>
+        <button class="btn-sidebar hidden" data-staff-attendance onclick="openCheckInModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+          Presensi Saya
+        </button>
+        <button class="btn-sidebar danger" onclick="signOutApp()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
           Keluar
         </button>
       </div>
@@ -1479,24 +1800,27 @@
       <section id="view-dashboard">
         <div class="page-header">
           <div class="page-title">
-            <h2>Dashboard Kehadiran</h2>
-            <p id="adminDateSubtitle">Pemantauan kehadiran real-time seluruh warga sekolah</p>
+            <h2>Dashboard</h2>
+            <p id="adminDateSubtitle">Pemantauan kehadiran seluruh warga sekolah</p>
           </div>
-          <div class="toolbar-group">
-            <button class="btn btn-outline" onclick="exportAttendanceCSV()">Export CSV</button>
-            <button class="btn btn-primary" onclick="window.print()">Cetak Laporan</button>
+          <div class="page-side">
+            <div class="breadcrumb"><span>AnaHadir</span> / Dashboard</div>
+            <div class="toolbar-group">
+              <button class="btn btn-outline" onclick="exportAttendanceCSV()">Export CSV</button>
+              <button class="btn btn-primary" onclick="window.print()">Cetak Laporan</button>
+            </div>
           </div>
         </div>
 
         <div class="kpi-grid">
-          <div class="kpi-card" style="--kpi-color:#0A58CA;">
+          <div class="kpi-card" style="--kpi-color:#0D5FD6;">
             <div class="kpi-meta">
               <span class="label">Kehadiran Siswa</span>
               <strong class="tabular" id="kpiSiswa">0</strong>
               <small>User Hadir Hari Ini</small>
             </div>
             <div class="kpi-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
             </div>
           </div>
 
@@ -1507,18 +1831,18 @@
               <small>User Hadir Hari Ini</small>
             </div>
             <div class="kpi-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
             </div>
           </div>
 
-          <div class="kpi-card" style="--kpi-color:#10B981;">
+          <div class="kpi-card" style="--kpi-color:#16A34A;">
             <div class="kpi-meta">
               <span class="label">Kehadiran Karyawan</span>
               <strong class="tabular" id="kpiKaryawan">0</strong>
               <small>User Hadir Hari Ini</small>
             </div>
             <div class="kpi-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M12 14c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/></svg>
             </div>
           </div>
 
@@ -1529,7 +1853,7 @@
               <small>Total Presensi Tercatat</small>
             </div>
             <div class="kpi-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><circle cx="17" cy="9" r="2.8"/><path d="M9 13c-3.9 0-7 2-7 4.5V19h14v-1.5C16 15 12.9 13 9 13z"/><path d="M17 14c2.8 0 5 1.6 5 3.7V19h-4v-1.5c0-1.4-.5-2.6-1.3-3.5.1 0 .2 0 .3 0z"/></svg>
             </div>
           </div>
         </div>
@@ -1541,17 +1865,18 @@
               <span class="pill pill-primary">Hari Ini</span>
             </div>
             <div class="donut-layout">
-              <svg width="168" height="168" viewBox="0 0 36 36" id="donutSvg">
-                <circle cx="18" cy="18" r="14" fill="none" stroke="#E5E7EB" stroke-width="4.2"/>
-                <circle cx="18" cy="18" r="14" fill="none" stroke="#0A58CA" stroke-width="4.2" stroke-dasharray="66 100" stroke-dashoffset="25"/>
-                <circle cx="18" cy="18" r="14" fill="none" stroke="#60A5FA" stroke-width="4.2" stroke-dasharray="14 100" stroke-dashoffset="-41"/>
-                <circle cx="18" cy="18" r="14" fill="none" stroke="#FBBF24" stroke-width="4.2" stroke-dasharray="13 100" stroke-dashoffset="-55"/>
-                <circle cx="18" cy="18" r="14" fill="none" stroke="#EF4444" stroke-width="4.2" stroke-dasharray="7 100" stroke-dashoffset="-68"/>
-                <text x="18" y="19.5" text-anchor="middle" font-size="4.4" font-weight="800" fill="#111827" id="donutCenterLabel">0%</text>
+              <svg width="168" height="168" viewBox="0 0 36 36" id="donutSvg" role="img" aria-label="Distribusi status kehadiran hari ini">
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#E9EEF5" stroke-width="4.4"/>
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#0D5FD6" stroke-width="4.4" stroke-dasharray="0 100" stroke-dashoffset="25"/>
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#60A5FA" stroke-width="4.4" stroke-dasharray="0 100" stroke-dashoffset="25"/>
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#FBBF24" stroke-width="4.4" stroke-dasharray="0 100" stroke-dashoffset="25"/>
+                <circle cx="18" cy="18" r="14" fill="none" stroke="#EF4444" stroke-width="4.4" stroke-dasharray="0 100" stroke-dashoffset="25"/>
+                <g id="donutLabels"></g>
+                <text x="18" y="19.6" text-anchor="middle" font-size="4.6" font-weight="700" fill="#111827" id="donutCenterLabel">0%</text>
               </svg>
               <div class="donut-legend">
                 <div class="legend-item">
-                  <span class="legend-swatch" style="background:#0A58CA;"></span>
+                  <span class="legend-swatch" style="background:#0D5FD6;"></span>
                   <div><small>Hadir Tepat Waktu</small><strong class="tabular" id="statOnTime">0 User</strong></div>
                 </div>
                 <div class="legend-item">
@@ -1572,28 +1897,25 @@
 
           <div class="card">
             <div class="card-header">
-              <h3>Grafik Kehadiran Bulanan</h3>
+              <h3>Grafik Kehadiran</h3>
+              <span style="font-size:10.5px; color:var(--text-muted); font-weight:500;">7 Hari Terakhir</span>
             </div>
-            <div style="padding:28px 12px; text-align:center; color:var(--text-muted); font-size:0.86rem;">
-              Grafik bulanan akan tampil setelah data presensi terkumpul. Data tidak ditampilkan selama belum ada catatan.
-            </div>
+            <div class="chart-box" id="attendanceLineChart"></div>
           </div>
         </div>
 
         <div class="bento-2col">
           <div class="card">
             <div class="card-header">
-              <h3>Perbandingan Kehadiran Per Tingkat</h3>
-              <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Tahun Ajaran Aktif</span>
+              <h3>Kehadiran Per Tingkat</h3>
+              <span style="font-size:10.5px; color:var(--text-muted); font-weight:500;">Hari Ini</span>
             </div>
-            <div style="padding:28px 12px; text-align:center; color:var(--text-muted); font-size:0.86rem;">
-              Perbandingan per tingkat akan tampil setelah ada data presensi dan data anggota.
-            </div>
+            <div class="chart-box" id="gradeBarChart"></div>
           </div>
 
           <div class="card">
             <div class="card-header">
-              <h3>Rank Kedisiplinan Siswa Tertinggi</h3>
+              <h3>Rank Kedisiplinan Siswa</h3>
               <span class="pill pill-primary">Top 5</span>
             </div>
             <div class="table-wrap">
@@ -1614,12 +1936,12 @@
         </div>
       </section>
 
-      <!-- VIEW: MANAJEMEN AKUN (SISWA / GURU / KARYAWAN) -->
+      <!-- VIEW: MANAJEMEN AKUN -->
       <section id="view-manajemen" class="hidden">
         <div class="page-header">
           <div class="page-title">
             <h2 id="manajemenTitle">Data Akun Siswa</h2>
-            <p>Kelola data induk siswa, guru, dan karyawan yang terhubung ke AnaHadir Mobile</p>
+            <p>Kelola data induk siswa, guru, dan karyawan yang terhubung ke AnaHadir</p>
           </div>
           <div class="breadcrumb">Manajemen / <span id="manajemenCrumb">Manajemen Siswa</span></div>
         </div>
@@ -1632,7 +1954,7 @@
             </div>
 
             <div class="toolbar-group">
-              <input type="search" class="input" id="memberSearchInput" placeholder="Cari Nama, NIK, atau NISN..." oninput="renderMembersTable()" />
+              <input type="search" class="input" id="memberSearchInput" placeholder="Cari Nama, NIK, atau NISN..." oninput="renderMembersTable()" style="min-width:220px;" />
               <select class="select" id="memberClassFilter" onchange="renderMembersTable()">
                 <option value="">Semua Kelas</option>
               </select>
@@ -1658,22 +1980,25 @@
         </div>
       </section>
 
-      <!-- VIEW: PRESENSI HARIAN PER KELAS -->
+      <!-- VIEW: PRESENSI HARIAN -->
       <section id="view-presensi" class="hidden">
         <div class="page-header">
           <div class="page-title">
             <h2>Presensi Harian</h2>
-            <p>Rekapitulasi kehadiran per kelas (Hadir • Izin/Sakit • Terlambat/Alpa). Klik kelas untuk detail.</p>
+            <p>Rekapitulasi kehadiran per kelas. Klik kelas untuk melihat detail.</p>
           </div>
-          <input type="search" class="input" id="classSearchInput" placeholder="Cari Kelas atau Jurusan..." oninput="renderDailyClassGrid()" />
+          <div class="page-side">
+            <div class="breadcrumb"><span>Presensi</span> / Presensi Harian</div>
+            <input type="search" class="input" id="classSearchInput" placeholder="Cari Kelas atau Jurusan..." oninput="renderDailyClassGrid()" style="min-width:220px;" />
+          </div>
         </div>
 
         <div class="class-columns" id="dailyClassColumns"></div>
 
-        <div class="card" style="margin-top:18px;">
+        <div class="card" style="margin-top:16px;">
           <div class="card-header">
             <h3>Catatan Presensi Hari Ini</h3>
-            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;" id="attendanceTodayLabel">-</span>
+            <span style="font-size:10.5px; color:var(--text-muted); font-weight:500;" id="attendanceTodayLabel">-</span>
           </div>
           <div class="table-wrap">
             <table>
@@ -1690,9 +2015,10 @@
       <section id="view-verifikasi" class="hidden">
         <div class="page-header">
           <div class="page-title">
-            <h2>Verifikasi Pengajuan Izin &amp; Sakit</h2>
-            <p>Pengajuan dari aplikasi mobile siswa langsung masuk ke antrean validasi wali kelas / piket</p>
+            <h2>Verifikasi Izin &amp; Sakit</h2>
+            <p>Pengajuan dari aplikasi siswa masuk ke antrean validasi wali kelas atau petugas piket</p>
           </div>
+          <div class="breadcrumb"><span>Presensi</span> / Verifikasi Izin</div>
         </div>
 
         <div class="card">
@@ -1719,42 +2045,45 @@
       <section id="view-kalender" class="hidden">
         <div class="page-header">
           <div class="page-title">
-            <h2>Kalender Jadwal &amp; Jam Masuk</h2>
-            <p>Atur jam masuk/keluar otomatis yang tampil di aplikasi mobile siswa &amp; guru</p>
+            <h2>Kalender Jadwal</h2>
+            <p>Atur jam masuk, jam pulang, jadwal kegiatan harian, dan agenda sekolah</p>
           </div>
-          <button class="btn btn-primary" id="btnAddEvent" onclick="openEventModal()" data-admin-only>+ Tambah Agenda Sekolah</button>
+          <div class="page-side">
+            <div class="breadcrumb"><span>Akademik</span> / Kalender</div>
+            <button class="btn btn-primary" id="btnAddEvent" onclick="openEventModal()" data-admin-only>+ Tambah Agenda</button>
+          </div>
         </div>
 
         <div class="schedule-top-grid">
           <div class="sched-time-card">
             <div>
               <small>Jadwal masuk Siswa</small>
-              <strong class="tabular" id="dispStudentShift">07:00 &bull;&bull;&bull; 15:00</strong>
+              <strong class="tabular" id="dispStudentShift">07:00 ••• 15:00</strong>
             </div>
-            <button class="btn btn-primary" onclick="openShiftModal('student')" data-shift-edit="1" data-admin-only>Edit</button>
+            <button class="btn btn-primary" onclick="openShiftModal('student')" data-admin-only style="min-height:31px; padding:5px 12px; font-size:10.5px;">Edit</button>
           </div>
 
           <div class="sched-time-card">
             <div>
               <small>Jadwal masuk Guru</small>
-              <strong class="tabular" id="dispTeacherShift">06:45 &bull;&bull;&bull; 16:00</strong>
+              <strong class="tabular" id="dispTeacherShift">06:45 ••• 16:00</strong>
             </div>
-            <button class="btn btn-primary" onclick="openShiftModal('teacher')" data-shift-edit="1" data-admin-only>Edit</button>
+            <button class="btn btn-primary" onclick="openShiftModal('teacher')" data-admin-only style="min-height:31px; padding:5px 12px; font-size:10.5px;">Edit</button>
           </div>
 
           <div class="sched-time-card">
             <div>
               <small>Jadwal masuk Karyawan</small>
-              <strong class="tabular" id="dispStaffShift">06:45 &bull;&bull;&bull; 16:00</strong>
+              <strong class="tabular" id="dispStaffShift">06:45 ••• 16:00</strong>
             </div>
-            <button class="btn btn-primary" onclick="openShiftModal('staff')" data-shift-edit="1" data-admin-only>Edit</button>
+            <button class="btn btn-primary" onclick="openShiftModal('staff')" data-admin-only style="min-height:31px; padding:5px 12px; font-size:10.5px;">Edit</button>
           </div>
         </div>
 
-        <div class="card" style="margin-bottom:18px;">
+        <div class="card" id="sectionSchedule" style="margin-bottom:16px;">
           <div class="card-header">
             <h3>Jadwal Kegiatan Harian</h3>
-            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Tampil di menu Aktivitas siswa</span>
+            <span style="font-size:10.5px; color:var(--text-muted); font-weight:500;">Tampil di menu Aktivitas siswa</span>
           </div>
           <form class="form-grid" onsubmit="addSchedule(event)" data-admin-only style="margin-bottom:14px;">
             <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
@@ -1797,12 +2126,13 @@
         <div class="page-header">
           <div class="page-title">
             <h2>Informasi &amp; Geofence Sekolah</h2>
-            <p>Identitas satuan pendidikan dan radius validasi GPS presensi mobile</p>
+            <p>Identitas satuan pendidikan dan radius validasi GPS presensi</p>
           </div>
+          <div class="breadcrumb"><span>Pengaturan</span> / Informasi Sekolah</div>
         </div>
 
         <div class="card" style="max-width:640px;">
-          <p id="readOnlyNote" class="hidden" style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:14px;">
+          <p id="readOnlyNote" class="hidden" style="font-size:11.5px; color:var(--text-secondary); margin-bottom:14px;">
             Hanya administrator sekolah yang dapat mengubah informasi sekolah dan pengaturan geofence.
           </p>
           <form class="form-grid" onsubmit="saveSchoolInfo(event)" data-admin-only>
@@ -1823,7 +2153,7 @@
               <textarea class="input" id="cfgAddress" rows="2" required></textarea>
             </div>
             <div class="form-field">
-              <label>Radius Geofence Presensi Mobile (Meter)</label>
+              <label>Radius Geofence Presensi (Meter)</label>
               <input type="number" class="input" id="cfgRadius" min="20" max="2000" required />
             </div>
             <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
@@ -1836,7 +2166,7 @@
                 <input type="number" step="any" class="input" id="cfgLng" placeholder="106.123456" />
               </div>
             </div>
-            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:-4px;">
+            <p style="font-size:10.5px; color:var(--text-muted); margin-top:-2px;">
               Kosongkan latitude/longitude jika belum ingin mengaktifkan validasi lokasi. Presensi tetap memakai waktu server.
             </p>
             <div>
@@ -1849,7 +2179,7 @@
   </div>
 
   <!-- =====================================================================
-       MODE 2: MOBILE SCHOOL ATTENDANCE APP (PORTAL SISWA ANAHADIR)
+       APLIKASI SISWA (MOBILE)
        ===================================================================== -->
   <div id="mobilePortal" class="mobile-stage hidden">
     <div class="phone-frame">
@@ -1857,9 +2187,10 @@
       <!-- TAB 1: BERANDA -->
       <div id="m-tab-beranda">
         <div class="m-hero-header">
+          <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
           <div class="m-topbar">
             <div class="m-school-tag">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5.5v6.2c0 4.6 3.4 8.9 8 10.3 4.6-1.4 8-5.7 8-10.3V5.5L12 2z"/></svg>
               <span id="mSchoolName">Sekolah</span>
             </div>
           </div>
@@ -1877,7 +2208,7 @@
         <div class="m-body">
           <div class="m-section-center">
             <h4>Jadwal Masuk Hari Ini</h4>
-            <span id="mTodayDate">Rabu, 16 Desember 2026</span>
+            <span id="mTodayDate">-</span>
           </div>
 
           <div class="m-shift-card">
@@ -1886,7 +2217,7 @@
                 <small>Masuk</small>
                 <strong class="tabular" id="mShiftIn">07:00 WIB</strong>
               </div>
-              <span style="color:#CBD5E1; font-weight:800;">&bull;&bull;&bull;</span>
+              <span style="color:#B9C6D8; font-weight:600; letter-spacing:1px;">•••</span>
               <div>
                 <small>Keluar</small>
                 <strong class="tabular" id="mShiftOut">15:00 WIB</strong>
@@ -1900,50 +2231,80 @@
           <div class="m-quick-grid">
             <button class="m-quick-btn" onclick="openLeaveModal()">
               <div class="m-quick-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
               </div>
               <span>Izin</span>
             </button>
 
             <button class="m-quick-btn" onclick="switchMobileTab('aktivitas')">
               <div class="m-quick-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
               </div>
               <span>Jadwal</span>
             </button>
 
             <button class="m-quick-btn" onclick="openMobileCalendarModal()">
               <div class="m-quick-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </div>
               <span>Kalender</span>
             </button>
 
-            <button class="m-quick-btn" onclick="openMobileHistoryModal()">
+            <button class="m-quick-btn" onclick="openMobileClassModal()">
               <div class="m-quick-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
               </div>
-              <span>Riwayat</span>
+              <span>Kelas</span>
             </button>
           </div>
 
           <button class="m-feature-banner" onclick="openMobileHistoryModal()">
             <div>
               <h5>Riwayat Kehadiran Anda</h5>
-              <p>Periksa catatan presensi masuk &amp; pulang setiap bulan</p>
+              <p>Periksa catatan presensi masuk dan pulang setiap bulan</p>
             </div>
-            <div class="m-feature-illus">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <div class="m-illus" aria-hidden="true">
+              <svg viewBox="0 0 120 90">
+                <rect x="34" y="12" width="58" height="38" rx="2" fill="#334155"/>
+                <rect x="37" y="15" width="52" height="32" rx="1" fill="#3F4E63"/>
+                <path d="M42 24h24M42 31h18" stroke="#94A3B8" stroke-width="1.4" stroke-linecap="round"/>
+                <circle cx="47" cy="55" r="5" fill="#E8B08C"/>
+                <path d="M37 74c0-7 4.5-12 10-12s10 5 10 12z" fill="#2563EB"/>
+                <circle cx="95" cy="43" r="5" fill="#D9A078"/>
+                <path d="M86 74c0-8 4-14 9-14s9 6 9 14z" fill="#1D4ED8"/>
+                <path d="M92 50l7-6" stroke="#D9A078" stroke-width="3" stroke-linecap="round"/>
+                <rect x="36" y="66" width="52" height="3" rx="1.5" fill="#CBD5E1"/>
+                <rect x="42" y="69" width="3" height="10" fill="#CBD5E1"/>
+                <rect x="80" y="69" width="3" height="10" fill="#CBD5E1"/>
+                <path d="M102 62h5v8h-5z" fill="#94A3B8"/>
+                <path d="M103 62c-1-3 1-5 2-5s3 2 2 5" stroke="#16A34A" stroke-width="1.6" fill="none"/>
+              </svg>
             </div>
           </button>
 
           <button class="m-feature-banner" onclick="openMobileChartModal()">
-            <div class="m-feature-illus">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <div class="m-illus" aria-hidden="true">
+              <svg viewBox="0 0 120 90">
+                <g opacity=".45" fill="#CBD5E1">
+                  <rect x="18" y="18" width="4" height="18" rx="1"/>
+                  <rect x="26" y="12" width="4" height="24" rx="1"/>
+                  <rect x="86" y="16" width="4" height="20" rx="1"/>
+                  <rect x="94" y="22" width="4" height="14" rx="1"/>
+                </g>
+                <ellipse cx="36" cy="64" rx="18" ry="7" fill="#DCE8F8"/>
+                <ellipse cx="82" cy="40" rx="17" ry="7" fill="#DCE8F8"/>
+                <ellipse cx="68" cy="70" rx="15" ry="6" fill="#DCE8F8"/>
+                <circle cx="36" cy="58" r="16" fill="#1E3A8A"/>
+                <path d="M36 42a16 16 0 0 1 14 8l-14 8z" fill="#60A5FA"/>
+                <circle cx="82" cy="34" r="15" fill="#2563EB"/>
+                <path d="M82 19a15 15 0 0 1 11 5l-11 10z" fill="#93C5FD"/>
+                <circle cx="68" cy="64" r="14" fill="#0EA5E9"/>
+                <path d="M68 50a14 14 0 0 1 10 4l-10 10z" fill="#BAE6FD"/>
+              </svg>
             </div>
             <div>
               <h5>Grafik Kehadiran Anda</h5>
-              <p>Lihat persentase disiplin &amp; kehadiran dalam bentuk grafik</p>
+              <p>Lihat persentase disiplin dan kehadiran dalam bentuk grafik</p>
             </div>
           </button>
         </div>
@@ -1951,7 +2312,10 @@
 
       <!-- TAB 2: AKTIVITAS -->
       <div id="m-tab-aktivitas" class="hidden">
-        <div class="m-sub-header">Aktivitas &amp; Jadwal KBM</div>
+        <div class="m-sub-header">
+          <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
+          <span>Aktivitas</span>
+        </div>
         <div class="m-body">
           <div class="m-day-pills" id="mDayPills">
             <button class="m-day-pill" onclick="selectScheduleDay('Senin')">Senin</button>
@@ -1961,22 +2325,25 @@
             <button class="m-day-pill active" onclick="selectScheduleDay('Jumat')">Jumat</button>
           </div>
 
-          <div class="m-shift-card" style="padding:12px;">
-            <strong id="mSelectedDayLabel">Jadwal Jumat</strong>
+          <div class="m-shift-card" style="padding:12px; margin-bottom:14px;">
+            <strong id="mSelectedDayLabel" style="font-size:13px; font-weight:600;">Jadwal Jumat</strong>
             <div class="m-shift-times" style="border:none; margin:6px 0 0; padding:0;">
               <div><small>Masuk</small><strong class="tabular" id="mActIn">07:00 WIB</strong></div>
-              <span style="color:#CBD5E1;">-------</span>
+              <span style="color:#B9C6D8;">-------</span>
               <div><small>Keluar</small><strong class="tabular" id="mActOut">15:00 WIB</strong></div>
             </div>
           </div>
 
-          <div id="mScheduleTimeline"></div>
+          <div id="mScheduleTimeline" class="m-timeline"></div>
         </div>
       </div>
 
       <!-- TAB 3: NOTIFIKASI -->
       <div id="m-tab-notifikasi" class="hidden">
-        <div class="m-sub-header">Notifikasi</div>
+        <div class="m-sub-header">
+          <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
+          <span>Notifikasi</span>
+        </div>
         <div class="m-body">
           <div class="m-day-pills" id="mNotifFilters">
             <button class="m-day-pill active" onclick="filterMobileNotifs('Semua', this)">Semua</button>
@@ -1989,22 +2356,24 @@
 
       <!-- TAB 4: PROFIL SISWA -->
       <div id="m-tab-profil" class="hidden">
-        <div class="m-hero-header" style="padding-bottom:54px;">
-          <div style="font-weight:800; font-size:1.05rem;">Profil Siswa</div>
+        <div class="m-hero-header" style="padding-bottom:64px;">
+          <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
+          <div style="font-weight:600; font-size:14px; position:relative; z-index:2;">Profil Siswa</div>
         </div>
-        <div style="text-align:center; margin:-38px 18px 16px; position:relative; z-index:2;">
-          <div class="m-avatar" id="mProfAvatar" style="width:74px; height:74px; margin:0 auto 8px; font-size:1.35rem; box-shadow:var(--shadow-md);">-</div>
-          <h3 id="mProfName" style="font-size:1.05rem; font-weight:800;">-</h3>
-          <p id="mProfSub" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">-</p>
+        <div style="text-align:center; margin:-40px 16px 16px; position:relative; z-index:2;">
+          <div class="m-avatar" id="mProfAvatar" style="width:76px; height:76px; margin:0 auto 8px; font-size:20px; border:3px solid #FFFFFF; box-shadow:var(--shadow-md);">-</div>
+          <h3 id="mProfName" style="font-size:16px; font-weight:600;">-</h3>
+          <p id="mProfSub" style="font-size:10.5px; color:var(--text-muted); font-weight:400; margin-top:2px;">-</p>
+          <button class="btn btn-soft" style="margin-top:10px; min-height:32px; padding:5px 16px; font-size:10.5px;" onclick="openLeaveModal()">Ajukan Izin</button>
         </div>
         <div class="m-body">
-          <div style="font-weight:800; font-size:0.86rem; margin-bottom:8px;">Profil Saya</div>
-          <div class="m-profile-row"><span style="color:var(--text-muted);">Email</span><strong id="mProfEmail">-</strong></div>
-          <div class="m-profile-row"><span style="color:var(--text-muted);">No Hp</span><strong class="tabular" id="mProfPhone">-</strong></div>
-          <div class="m-profile-row"><span style="color:var(--text-muted);">Agama</span><strong id="mProfReligion">-</strong></div>
-          <div class="m-profile-row"><span style="color:var(--text-muted);">NISN</span><strong class="tabular" id="mProfNisn">-</strong></div>
-          <div class="m-profile-row"><span style="color:var(--text-muted);">NIK</span><strong class="tabular" id="mProfNik">-</strong></div>
-          <div class="m-profile-row"><span style="color:var(--text-muted);">Alamat</span><strong id="mProfAddress" style="text-align:right; max-width:62%;">-</strong></div>
+          <div style="font-weight:600; font-size:12px; margin-bottom:8px;">Profil Saya</div>
+          <div class="m-profile-row"><span>Email</span><strong id="mProfEmail">-</strong></div>
+          <div class="m-profile-row"><span>No Hp</span><strong class="tabular" id="mProfPhone">-</strong></div>
+          <div class="m-profile-row"><span>Agama</span><strong id="mProfReligion">-</strong></div>
+          <div class="m-profile-row"><span>NISN</span><strong class="tabular" id="mProfNisn">-</strong></div>
+          <div class="m-profile-row"><span>NIK</span><strong class="tabular" id="mProfNik">-</strong></div>
+          <div class="m-profile-row"><span>Alamat</span><strong id="mProfAddress" style="max-width:62%;">-</strong></div>
 
           <button class="btn btn-outline" style="width:100%; margin-top:12px; color:var(--danger); border-color:#FECACA;" onclick="signOutApp()">
             Keluar dari Akun
@@ -2012,39 +2381,40 @@
         </div>
       </div>
 
-      <!-- BOTTOM NAVIGATION BAR -->
-      <nav class="m-bottom-nav" aria-label="Navigasi Aplikasi Siswa">
+      <!-- BOTTOM NAVIGATION -->
+      <nav class="m-bottom-nav" aria-label="Navigasi aplikasi siswa">
         <button class="m-nav-btn active" data-mtab="beranda" onclick="switchMobileTab('beranda')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9 21v-6h6v6"/></svg>
           <span>Beranda</span>
         </button>
 
         <button class="m-nav-btn" data-mtab="aktivitas" onclick="switchMobileTab('aktivitas')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>
           <span>Aktivitas</span>
         </button>
 
-        <button class="m-nav-btn" onclick="openCheckInModal()" aria-label="Presensi Masuk">
+        <button class="m-nav-btn m-nav-scan" onclick="openCheckInModal()" aria-label="Presensi Masuk">
           <div class="m-scan-wrap">
             <div class="m-scan-hex">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><circle cx="12" cy="10" r="3"/><path d="M7 18a5 5 0 0 1 10 0"/></svg>
+              <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3"/><path d="M16 3h3a2 2 0 0 1 2 2v3"/><path d="M21 16v3a2 2 0 0 1-2 2h-3"/><path d="M8 21H5a2 2 0 0 1-2-2v-3"/><circle cx="12" cy="9.5" r="2.6"/><path d="M7.5 16a4.5 4.5 0 0 1 9 0"/></svg>
             </div>
-            <span style="color:var(--primary); font-weight:800;">Presensi</span>
+            <span>Presensi Masuk</span>
           </div>
         </button>
 
         <button class="m-nav-btn" data-mtab="notifikasi" onclick="switchMobileTab('notifikasi')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 0 1-3.4 0"/></svg>
           <span>Notifikasi</span>
         </button>
 
         <button class="m-nav-btn" data-mtab="profil" onclick="switchMobileTab('profil')">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/></svg>
           <span>Profil</span>
         </button>
       </nav>
     </div>
   </div>
+
 
   <!-- =====================================================================
        MODALS (CHECK-IN, IZIN, CRUD MEMBER, SHIFT)
@@ -2057,12 +2427,12 @@
         <h3>Presensi Digital AnaHadir</h3>
         <button class="btn-icon" onclick="closeModal('checkInModal')">✕</button>
       </div>
-      <div style="background:var(--primary-soft); border-radius:14px; padding:16px; margin-bottom:14px;">
-        <div style="font-size:0.78rem; font-weight:700; color:var(--primary);">Waktu perangkat (pencatatan memakai waktu server)</div>
-        <div class="tabular" id="liveClockDisplay" style="font-size:1.85rem; font-weight:800; color:var(--text-primary); margin:4px 0;">--:--:--</div>
+      <div style="background:var(--primary-soft); border-radius:6px; padding:14px; margin-bottom:14px;">
+        <div style="font-size:11px; font-weight:600; color:var(--primary);">Waktu perangkat (pencatatan memakai waktu server)</div>
+        <div class="tabular" id="liveClockDisplay" style="font-size:24px; font-weight:600; color:var(--text-primary); margin:4px 0;">--:--:--</div>
         <span class="pill" id="gpsStatus">Mendeteksi lokasi...</span>
       </div>
-      <p id="checkInStudentLabel" style="font-size:0.86rem; font-weight:700; margin-bottom:14px;">-</p>
+      <p id="checkInStudentLabel" style="font-size:12px; font-weight:600; margin-bottom:14px;">-</p>
       <div style="display:grid; gap:10px;">
         <button class="btn btn-primary" id="btnCheckIn" style="width:100%; min-height:46px;" onclick="submitStudentAttendance('in')">Konfirmasi Presensi Masuk</button>
         <button class="btn btn-outline" id="btnCheckOut" style="width:100%; min-height:44px;" onclick="submitStudentAttendance('out')">Konfirmasi Presensi Pulang</button>
@@ -2342,7 +2712,6 @@
       document.getElementById('bootScreen').classList.toggle('hidden', name !== 'boot');
       document.getElementById('authScreen').classList.toggle('hidden', name !== 'auth');
       document.getElementById('noMemberScreen').classList.toggle('hidden', name !== 'noMember');
-      document.getElementById('appHeader').classList.toggle('hidden', name !== 'app');
       if (name !== 'app') {
         document.getElementById('adminPortal').classList.add('hidden');
         document.getElementById('mobilePortal').classList.add('hidden');
@@ -2438,6 +2807,8 @@
       currentMember = member;
       document.getElementById('headerUserName').textContent = member.full_name;
       document.getElementById('headerUserRole').textContent = ROLE_LABEL[member.role] || member.role;
+      const sidebarAvatar = document.getElementById('sidebarUserAvatar');
+      if (sidebarAvatar) sidebarAvatar.textContent = initialsOf(member.full_name);
 
       try {
         await loadAppData();
@@ -2565,8 +2936,9 @@
       document.querySelectorAll('[data-admin-only]').forEach(el => el.classList.toggle('hidden', !isAdmin));
       const note = document.getElementById('readOnlyNote');
       if (note) note.classList.toggle('hidden', isAdmin);
-      const staffBtn = document.getElementById('btnStaffAttendance');
-      if (staffBtn) staffBtn.classList.toggle('hidden', !role || role === 'siswa');
+      document.querySelectorAll('[data-staff-attendance]').forEach(el => {
+        el.classList.toggle('hidden', !role || role === 'siswa');
+      });
     }
 
     function renderAll() {
@@ -2603,6 +2975,9 @@
     }
 
     function renderDashboardStats() {
+      const subtitle = document.getElementById('adminDateSubtitle');
+      if (subtitle) subtitle.textContent = `Ringkasan kehadiran seluruh warga sekolah • ${formatDateID(todayJakarta())}`;
+
       const logs = todayLogs();
       const members = activeMembers();
       const countRole = (role, statuses) => {
@@ -2642,6 +3017,9 @@
       ];
       const circles = document.querySelectorAll('#donutSvg circle');
       let offset = 25;
+      let consumed = 0;
+      const labelLayer = document.getElementById('donutLabels');
+      if (labelLayer) labelLayer.innerHTML = '';
       segments.forEach((seg, idx) => {
         const circle = circles[idx + 1];
         if (!circle) return;
@@ -2649,7 +3027,90 @@
         circle.setAttribute('stroke-dasharray', `${pct} 100`);
         circle.setAttribute('stroke-dashoffset', String(offset));
         offset -= pct;
+        if (labelLayer && seg.value > 0 && pct >= 4) {
+          const mid = (-90 + (consumed + pct / 2) * 3.6) * Math.PI / 180;
+          const lx = 18 + 14 * Math.cos(mid);
+          const ly = 18 + 14 * Math.sin(mid);
+          labelLayer.insertAdjacentHTML('beforeend',
+            `<text x="${lx.toFixed(2)}" y="${ly.toFixed(2)}" text-anchor="middle" dominant-baseline="middle" font-size="2.7" font-weight="600" fill="#FFFFFF">${seg.value}</text>`);
+        }
+        consumed += pct;
       });
+
+      renderAttendanceLineChart();
+      renderGradeBarChart();
+    }
+
+    function renderAttendanceLineChart() {
+      const box = document.getElementById('attendanceLineChart');
+      if (!box) return;
+      const base = new Date(`${todayJakarta()}T00:00:00Z`);
+      const days = [];
+      for (let i = 6; i >= 0; i--) {
+        const d = new Date(base.getTime() - i * 86400000);
+        const iso = d.toISOString().slice(0, 10);
+        const count = appState.attendance.filter(a => a.attendance_date === iso && (a.status === 'Hadir' || a.status === 'Terlambat')).length;
+        days.push({ label: `${DAY_NAMES[d.getUTCDay()].slice(0, 3)} ${d.getUTCDate()}`, count });
+      }
+      const hasData = days.some(d => d.count > 0);
+      const rawMax = Math.max(1, ...days.map(d => d.count));
+      const step = Math.max(1, Math.ceil(rawMax / 4));
+      const ticks = [];
+      for (let v = 0; v <= rawMax; v += step) ticks.push(v);
+      if (ticks[ticks.length - 1] !== rawMax) ticks.push(rawMax);
+      const max = ticks[ticks.length - 1];
+      const W = 560, H = 220, L = 34, R = 14, T = 14, B = 30;
+      const iw = W - L - R, ih = H - T - B;
+      const x = i => L + (i / (days.length - 1)) * iw;
+      const y = v => T + ih - (v / max) * ih;
+      const grid = ticks.map(v => {
+        const gy = T + ih - (v / max) * ih;
+        return `<line x1="${L}" y1="${gy.toFixed(2)}" x2="${W - R}" y2="${gy.toFixed(2)}" stroke="#EDF1F7" stroke-width="1"/>`
+          + `<text x="${L - 7}" y="${(gy + 3).toFixed(2)}" text-anchor="end" font-size="9" fill="#9AA6B8">${v}</text>`;
+      }).join('');
+      const labels = days.map((d, i) => `<text x="${x(i).toFixed(2)}" y="${H - 9}" text-anchor="middle" font-size="9" fill="#9AA6B8">${d.label}</text>`).join('');
+      const line = hasData
+        ? `<polyline points="${days.map((d, i) => `${x(i).toFixed(2)},${y(d.count).toFixed(2)}`).join(' ')}" fill="none" stroke="#0D5FD6" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+          + days.map((d, i) => d.count > 0 ? `<circle cx="${x(i).toFixed(2)}" cy="${y(d.count).toFixed(2)}" r="3" fill="#0D5FD6"/>` : '').join('')
+        : '';
+      const empty = hasData ? '' : `<text x="${W / 2}" y="${T + ih / 2}" text-anchor="middle" font-size="11" fill="#9AA6B8">Belum ada data presensi</text>`;
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik kehadiran tujuh hari terakhir">${grid}${labels}${line}${empty}</svg>`;
+    }
+
+    function renderGradeBarChart() {
+      const box = document.getElementById('gradeBarChart');
+      if (!box) return;
+      const grades = ['10', '11', '12'];
+      const data = grades.map(g => {
+        const members = appState.members.filter(m => m.role === 'siswa' && m.is_active !== false && String(m.class_name || '').trim().startsWith(g));
+        const ids = new Set(members.map(m => m.id));
+        const present = todayLogs().filter(l => ids.has(l.member_id) && (l.status === 'Hadir' || l.status === 'Terlambat')).length;
+        return { g, total: members.length, present, pct: members.length ? Math.round((present / members.length) * 100) : 0 };
+      });
+      if (!data.some(d => d.total > 0)) {
+        box.innerHTML = '<div class="chart-empty">Belum ada data anggota per tingkat.</div>';
+        return;
+      }
+      const W = 560, H = 220, L = 36, R = 16, T = 18, B = 34;
+      const iw = W - L - R, ih = H - T - B;
+      const slot = iw / data.length;
+      const barW = Math.min(60, slot * 0.44);
+      const grid = [0, 0.25, 0.5, 0.75, 1].map(f => {
+        const gy = T + ih - f * ih;
+        return `<line x1="${L}" y1="${gy.toFixed(2)}" x2="${W - R}" y2="${gy.toFixed(2)}" stroke="#EDF1F7" stroke-width="1"/>`
+          + `<text x="${L - 7}" y="${(gy + 3).toFixed(2)}" text-anchor="end" font-size="9" fill="#9AA6B8">${Math.round(f * 100)}%</text>`;
+      }).join('');
+      const bars = data.map((d, i) => {
+        const cx = L + slot * (i + 0.5);
+        const bh = (d.pct / 100) * ih;
+        const by = T + ih - bh;
+        return `<rect x="${(cx - barW / 2).toFixed(2)}" y="${T}" width="${barW.toFixed(2)}" height="${ih}" rx="3" fill="#F1F5FA"/>`
+          + (d.pct > 0 ? `<rect x="${(cx - barW / 2).toFixed(2)}" y="${by.toFixed(2)}" width="${barW.toFixed(2)}" height="${bh.toFixed(2)}" rx="3" fill="#0D5FD6"/>` : '')
+          + `<text x="${cx.toFixed(2)}" y="${(by - 7).toFixed(2)}" text-anchor="middle" font-size="10" font-weight="600" fill="#1F2937">${d.total ? d.pct + '%' : '-'}</text>`
+          + `<text x="${cx.toFixed(2)}" y="${H - 16}" text-anchor="middle" font-size="10" fill="#4B5563">Kelas ${d.g}</text>`
+          + `<text x="${cx.toFixed(2)}" y="${H - 5}" text-anchor="middle" font-size="8.5" fill="#9AA6B8">${d.present}/${d.total} hadir</text>`;
+      }).join('');
+      box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Perbandingan kehadiran per tingkat">${grid}${bars}</svg>`;
     }
 
     function renderTopRank() {
@@ -3168,13 +3629,61 @@
     // =========================================================================
     // NAVIGASI
     // =========================================================================
-    function showAdminView(viewId) {
-      document.querySelectorAll('#adminPortal main > section').forEach(sec => sec.classList.add('hidden'));
-      document.getElementById(`view-${viewId}`).classList.remove('hidden');
+    function setNavGroup(group, open) {
+      const cap = group.charAt(0).toUpperCase() + group.slice(1);
+      const sub = document.getElementById(`group${cap}`);
+      const btn = document.getElementById(`navGroup${cap}`);
+      if (sub) sub.classList.toggle('collapsed', !open);
+      if (btn) btn.classList.toggle('open', open);
+    }
 
-      document.querySelectorAll('.sidebar .nav-item, .mobile-admin-chip').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.view === viewId);
+    function openNavGroup(group) {
+      setNavGroup(group, true);
+    }
+
+    function toggleNavGroup(group) {
+      const cap = group.charAt(0).toUpperCase() + group.slice(1);
+      const sub = document.getElementById(`group${cap}`);
+      if (!sub) return;
+      setNavGroup(group, sub.classList.contains('collapsed'));
+    }
+
+    function showAdminView(viewId, navKey) {
+      const sectionId = viewId === 'jadwal' ? 'kalender' : viewId;
+      const target = document.getElementById(`view-${sectionId}`);
+      if (!target) return;
+
+      document.querySelectorAll('#adminPortal main > section').forEach(sec => sec.classList.add('hidden'));
+      target.classList.remove('hidden');
+
+      const activeKey = navKey || viewId;
+      document.querySelectorAll('.sidebar .nav-item, .sidebar .nav-subitem, .mobile-admin-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === activeKey);
       });
+
+      document.querySelectorAll('.nav-item.group-active').forEach(el => el.classList.remove('group-active'));
+      if (sectionId === 'manajemen') {
+        openNavGroup('manajemen');
+        const groupBtn = document.getElementById('navGroupManajemen');
+        if (groupBtn) groupBtn.classList.add('group-active');
+      }
+      if (sectionId === 'presensi' || sectionId === 'verifikasi') {
+        openNavGroup('presensi');
+        const groupBtn = document.getElementById('navGroupPresensi');
+        if (groupBtn) groupBtn.classList.add('group-active');
+      }
+    }
+
+    function openScheduleSection() {
+      showAdminView('jadwal');
+      const el = document.getElementById('sectionSchedule');
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
+    }
+
+    function openCalendarSection() {
+      showAdminView('kalender');
+      const el = document.getElementById('calendarMonthsGrid');
+      if (el) setTimeout(() => el.scrollIntoView({ behavior: 'smooth', block: 'start' }), 30);
     }
 
     function filterMemberRole(role) {
@@ -3217,7 +3726,7 @@
       document.getElementById('mStudentNisn').textContent = `NISN : ${me.nisn || '-'}`;
       document.getElementById('mStudentClass').textContent = me.class_name || '-';
       document.getElementById('mStudentInitials').textContent = initialsOf(me.full_name);
-      document.getElementById('checkInStudentLabel').textContent = `${me.full_name} (${me.class_name || '-'})`;
+      document.getElementById('checkInStudentLabel').textContent = `${me.full_name} (${me.class_name || ROLE_LABEL[me.role] || '-'})`;
 
       document.getElementById('mShiftIn').textContent = timeLabel(s.student_in);
       document.getElementById('mShiftOut').textContent = timeLabel(s.student_out);
@@ -3302,11 +3811,14 @@
       }
       box.innerHTML = items.map(n => `
         <div class="m-notif-card">
-          <div>
-            <strong style="display:block; font-size:0.86rem; margin-bottom:2px;">${escapeHTML(n.title)}</strong>
-            <p style="font-size:0.78rem; color:var(--text-secondary);">${escapeHTML(n.message)}</p>
+          <div class="m-notif-icon">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
           </div>
-          <small style="font-size:0.68rem; color:var(--text-muted); white-space:nowrap;">${escapeHTML(formatDateID(String(n.created_at).slice(0, 10)))}</small>
+          <div style="flex:1; min-width:0;">
+            <strong style="display:block; font-size:11.5px; font-weight:600; margin-bottom:2px;">${escapeHTML(n.title)}</strong>
+            <p style="font-size:10px; color:var(--text-secondary); line-height:1.5;">${escapeHTML(n.message)}</p>
+          </div>
+          <small style="font-size:9px; color:var(--text-muted); white-space:nowrap;">${escapeHTML(formatDateID(String(n.created_at).slice(0, 10)))}</small>
         </div>
       `).join('');
     }
@@ -3437,7 +3949,7 @@
       const historyRows = mine.length
         ? mine.map(a => `
             <tr>
-              <td class="tabular">${escapeHTML(formatDateID(a.attendance_date))}</td>
+              <td class="tabular" style="white-space:nowrap;">${escapeHTML(formatDateID(a.attendance_date))}</td>
               <td class="tabular">${escapeHTML(timeLabel(a.check_in_time))}</td>
               <td class="tabular">${escapeHTML(timeLabel(a.check_out_time))}</td>
               <td><span class="pill ${a.status === 'Hadir' ? 'pill-success' : a.status === 'Terlambat' ? 'pill-warning' : a.status === 'Alpa' ? 'pill-danger' : 'pill-primary'}">${escapeHTML(a.status)}</span></td>
@@ -3481,6 +3993,30 @@
           <div style="background:var(--danger-soft); padding:10px; border-radius:12px;"><strong style="font-size:1.25rem; color:#B91C1C;">${pct(absent)}%</strong><div style="font-size:0.75rem;">Alpa</div></div>
         </div>
         <p style="font-size:0.82rem; color:var(--text-secondary);">Dihitung dari ${total} catatan presensi. Jam masuk sekolah ${escapeHTML(timeLabel(appState.school.student_in))}.</p>
+      `;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function openMobileClassModal() {
+      if (!currentMember) return;
+      const cls = currentMember.class_name || 'Tanpa Kelas';
+      const mates = appState.members.filter(m => m.role === 'siswa' && m.is_active !== false && (m.class_name || 'Tanpa Kelas') === cls);
+      const today = todayJakarta();
+      const present = mates.filter(m => appState.attendance.some(a =>
+        a.member_id === m.id && a.attendance_date === today && (a.status === 'Hadir' || a.status === 'Terlambat')
+      )).length;
+
+      document.getElementById('infoModalTitle').textContent = 'Kelas Anda';
+      document.getElementById('infoModalBody').innerHTML = `
+        <div style="text-align:center; padding:4px 0 16px;">
+          <div style="font-size:18px; font-weight:600;">${escapeHTML(cls)}</div>
+          <p style="font-size:11px; color:var(--text-muted); margin-top:3px;">${escapeHTML(appState.school.school_name || 'Sekolah')}</p>
+        </div>
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+          <div style="background:var(--primary-soft); padding:12px 8px; border-radius:4px;"><strong style="font-size:18px; color:var(--primary);">${mates.length}</strong><div style="font-size:10px; color:var(--text-secondary);">Siswa</div></div>
+          <div style="background:var(--success-soft); padding:12px 8px; border-radius:4px;"><strong style="font-size:18px; color:#047857;">${present}</strong><div style="font-size:10px; color:var(--text-secondary);">Hadir Hari Ini</div></div>
+          <div style="background:var(--warning-soft); padding:12px 8px; border-radius:4px;"><strong style="font-size:18px; color:#B45309;">${Math.max(0, mates.length - present)}</strong><div style="font-size:10px; color:var(--text-secondary);">Belum Tercatat</div></div>
+        </div>
       `;
       document.getElementById('infoModal').classList.add('open');
     }
