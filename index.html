@@ -2203,7 +2203,7 @@
     let currentMember = null;
     let authMode = 'login';
     let currentMemberRoleFilter = 'siswa';
-    let selectedScheduleDay = DAY_NAMES[new Date().getDay()];
+    let selectedScheduleDay = jakartaTodayDay();
     let selectedNotifFilter = 'Semua';
     let gpsState = { status: 'idle', lat: null, lng: null, accuracy: null, message: '' };
     let attendanceBusy = false;
@@ -2251,16 +2251,24 @@
 
     function formatDateID(iso) {
       if (!iso) return '-';
-      const d = new Date(`${String(iso).slice(0, 10)}T00:00:00+07:00`);
-      if (Number.isNaN(d.getTime())) return String(iso);
-      return `${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+      const parts = String(iso).slice(0, 10).split('-').map(Number);
+      if (parts.length !== 3 || parts.some(n => Number.isNaN(n))) return String(iso);
+      const [y, m, d] = parts;
+      return `${d} ${MONTH_NAMES[m - 1]} ${y}`;
     }
 
     function formatDayID(iso) {
       if (!iso) return '-';
-      const d = new Date(`${String(iso).slice(0, 10)}T00:00:00+07:00`);
-      if (Number.isNaN(d.getTime())) return String(iso);
-      return `${DAY_NAMES[d.getDay()]}, ${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+      const parts = String(iso).slice(0, 10).split('-').map(Number);
+      if (parts.length !== 3 || parts.some(n => Number.isNaN(n))) return String(iso);
+      const [y, m, d] = parts;
+      const dow = new Date(Date.UTC(y, m - 1, d)).getUTCDay();
+      return `${DAY_NAMES[dow]}, ${d} ${MONTH_NAMES[m - 1]} ${y}`;
+    }
+
+    function jakartaTodayDay() {
+      const parts = todayJakarta().split('-').map(Number);
+      return DAY_NAMES[new Date(Date.UTC(parts[0], parts[1] - 1, parts[2])).getUTCDay()];
     }
 
     function timeLabel(value) {
