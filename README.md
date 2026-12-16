@@ -56,6 +56,8 @@ where email = 'admin@sekolah.sch.id';
 
 Setelah admin pertama bisa masuk, akun siswa, guru, dan karyawan ditambahkan dari menu **Manajemen Akun**. Pengguna kemudian mendaftar sendiri dengan email yang sudah didaftarkan admin.
 
+Penting: siapa pun yang mendaftar dengan email anggota lebih dulu akan menautkan akun ke data anggota tersebut. Daftarkan hanya email orang yang tepat, atau buat akun auth langsung dari dashboard Supabase lalu tautkan dengan SQL di atas.
+
 ## Menjalankan lokal
 
 ```bash

@@ -1241,6 +1241,12 @@
       font-weight: 600;
     }
 
+    .auth-error.auth-ok {
+      background: var(--success-soft);
+      color: #047857;
+      border-color: #A7F3D0;
+    }
+
     .auth-switch {
       font-size: 0.82rem;
       text-align: center;
@@ -2343,10 +2349,11 @@
       }
     }
 
-    function setAuthError(message) {
+    function setAuthError(message, ok = false) {
       const box = document.getElementById('authError');
       box.textContent = message || '';
       box.classList.toggle('hidden', !message);
+      box.classList.toggle('auth-ok', Boolean(message) && ok);
     }
 
     function friendlyAuthError(err) {
@@ -2379,7 +2386,7 @@
           if (data.session) {
             await startSession(data.session);
           } else {
-            setAuthError('Pendaftaran berhasil. Cek email untuk konfirmasi, lalu masuk.');
+            setAuthError('Pendaftaran berhasil. Cek email untuk konfirmasi, lalu masuk.', true);
           }
         }
       } catch (err) {
