@@ -22,6 +22,8 @@ CREATE TABLE IF NOT EXISTS public.school_settings (
   staff_in TIME NOT NULL DEFAULT '06:45',
   staff_out TIME NOT NULL DEFAULT '16:00',
   geofence_radius_m INTEGER NOT NULL DEFAULT 100,
+  school_lat DOUBLE PRECISION,
+  school_lng DOUBLE PRECISION,
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
@@ -127,6 +129,7 @@ CREATE INDEX IF NOT EXISTS idx_attendance_date ON public.attendance_logs(attenda
 CREATE INDEX IF NOT EXISTS idx_attendance_member ON public.attendance_logs(member_id);
 CREATE INDEX IF NOT EXISTS idx_leave_status ON public.leave_requests(approval_status);
 CREATE INDEX IF NOT EXISTS idx_notifications_member ON public.notifications(member_id, created_at DESC);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_members_email_unique ON public.members (LOWER(email)) WHERE email IS NOT NULL;
 
 -- Pasang trigger updated_at
 DROP TRIGGER IF EXISTS trg_school_settings_updated ON public.school_settings;
@@ -161,16 +164,9 @@ ALTER TABLE public.leave_requests ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.academic_events ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
 
--- Kebijakan akses untuk klien aplikasi (anon & authenticated).
--- Catatan Produksi: Perketat kebijakan ini berdasarkan auth.uid() jika mewajibkan login wajib.
-CREATE POLICY "Allow full access school_settings" ON public.school_settings FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow full access classes" ON public.classes FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow full access members" ON public.members FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow full access daily_schedules" ON public.daily_schedules FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow full access attendance_logs" ON public.attendance_logs FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow full access leave_requests" ON public.leave_requests FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow full access academic_events" ON public.academic_events FOR ALL USING (true) WITH CHECK (true);
-CREATE POLICY "Allow full access notifications" ON public.notifications FOR ALL USING (true) WITH CHECK (true);
+-- Kebijakan RLS produksi ada di supabase/migrations/202612160001_phase1_auth_rls.sql
+-- (akses hanya untuk pengguna login sesuai peran). Jangan menambahkan policy
+-- "Allow full access" dengan USING (true), karena membuka seluruh data ke publik.
 
 -- Seed konfigurasi awal sekolah
 INSERT INTO public.school_settings (school_name, npsn, address, headmaster)

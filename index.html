@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AnaHadir — Sistem Presensi & Monitoring Kehadiran Sekolah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1193,36 +1193,206 @@
       .admin-main { padding: 0; }
       .card { box-shadow: none; border: 1px solid #ccc; }
     }
+    /* ================= AUTH & HEADER USER ================= */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: var(--bg-app);
+    }
+
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .auth-brand {
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    .auth-card h1 {
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
+
+    .auth-card > p {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .auth-error {
+      background: var(--danger-soft);
+      color: #B91C1C;
+      border: 1px solid #FECACA;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .auth-switch {
+      font-size: 0.82rem;
+      text-align: center;
+      margin-top: 14px;
+      margin-bottom: 0 !important;
+    }
+
+    .auth-switch button {
+      color: var(--primary);
+      font-weight: 700;
+      min-height: 44px;
+      padding: 0 6px;
+    }
+
+    .header-user {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .role-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .boot-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-app);
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 640px) {
+      .mode-switcher-bar {
+        padding: 8px 12px;
+        gap: 8px;
+      }
+
+      .mode-switcher-bar .brand-pill span.badge {
+        display: none;
+      }
+
+      .conn-pill #connLabel {
+        display: none;
+      }
+
+      .header-user {
+        font-size: 0.76rem;
+      }
+
+      .toast {
+        left: 16px;
+        right: 16px;
+        bottom: 88px;
+        z-index: 500;
+        text-align: center;
+      }
+    }
+
   </style>
 </head>
 <body>
 
-  <!-- TOP PORTAL & CONNECTION SWITCHER -->
-  <header class="mode-switcher-bar">
+  <!-- APP HEADER (hanya tampil setelah login) -->
+  <header class="mode-switcher-bar hidden" id="appHeader">
     <div class="brand-pill">
       <span>AnaHadir</span>
-      <span class="badge">v2.0</span>
+      <span class="badge">v2.1</span>
     </div>
 
-    <div class="mode-tabs" role="tablist" aria-label="Pilih Tampilan Aplikasi">
-      <button class="mode-tab-btn active" id="btnModeAdmin" onclick="switchAppMode('admin')">Desktop / Tablet Admin</button>
-      <button class="mode-tab-btn" id="btnModeMobile" onclick="switchAppMode('mobile')">Mobile Siswa</button>
+    <div class="header-user">
+      <span id="headerUserName">-</span>
+      <span class="role-pill" id="headerUserRole">-</span>
     </div>
 
-    <button class="conn-pill" onclick="openSettingsModal()" title="Konfigurasi Database Supabase">
-      <span class="conn-dot" id="connDot"></span>
-      <span id="connLabel">Offline: Local</span>
-    </button>
+    <div style="display:flex; align-items:center; gap:8px;">
+      <span class="conn-pill" title="Status koneksi database">
+        <span class="conn-dot" id="connDot"></span>
+        <span id="connLabel">Menghubungkan...</span>
+      </span>
+      <button class="btn btn-primary hidden" id="btnStaffAttendance" style="min-height:34px; padding:5px 12px;" onclick="openCheckInModal()">Presensi Saya</button>
+      <button class="btn btn-outline" style="min-height:34px; padding:5px 12px;" onclick="signOutApp()">Keluar</button>
+    </div>
   </header>
+
+  <!-- LAYAR LOGIN -->
+  <div id="authScreen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-brand">AnaHadir</div>
+      <h1 id="authTitle">Masuk ke AnaHadir</h1>
+      <p id="authSubtitle">Gunakan email dan kata sandi yang diberikan admin sekolah.</p>
+      <form class="form-grid" id="authForm" onsubmit="handleAuthSubmit(event)">
+        <div class="form-field">
+          <label for="authEmail">Email</label>
+          <input class="input" id="authEmail" type="email" autocomplete="username" required />
+        </div>
+        <div class="form-field">
+          <label for="authPassword">Kata sandi</label>
+          <input class="input" id="authPassword" type="password" autocomplete="current-password" minlength="6" required />
+        </div>
+        <div id="authError" class="auth-error hidden" role="alert"></div>
+        <button type="submit" class="btn btn-primary" id="authSubmit" style="width:100%; min-height:46px;">
+          Masuk
+        </button>
+      </form>
+      <p class="auth-switch">
+        <span id="authSwitchText">Belum punya akun?</span>
+        <button type="button" onclick="toggleAuthMode()" id="authSwitchBtn">Daftar</button>
+      </p>
+      <p style="font-size:0.76rem; color:var(--text-muted); margin-top:10px;">
+        Akun siswa dan staf dibuat oleh admin sekolah. Jika email Anda sudah terdaftar tetapi belum bisa masuk, hubungi admin.
+      </p>
+    </div>
+  </div>
+
+  <!-- LAYAR AKUN BELUM TERHUBUNG -->
+  <div id="noMemberScreen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="auth-brand">AnaHadir</div>
+      <h1>Akun belum terdaftar</h1>
+      <p id="noMemberText">Email ini belum terdaftar sebagai anggota sekolah. Hubungi admin untuk didaftarkan.</p>
+      <button class="btn btn-outline" style="width:100%; min-height:44px;" onclick="signOutApp()">Keluar</button>
+    </div>
+  </div>
+
+  <div id="bootScreen" class="boot-screen">
+    <span id="bootText">Memuat AnaHadir...</span>
+  </div>
+
 
   <!-- =====================================================================
        MODE 1: DESKTOP / TABLET SCHOOL ATTENDANCE MONITORING (ADMIN & GURU)
        ===================================================================== -->
-  <div id="adminPortal" class="admin-shell">
+  <div id="adminPortal" class="admin-shell hidden">
     <!-- Mobile/Tablet compact nav for Admin -->
     <div class="mobile-admin-nav" id="mobileAdminNav">
       <button class="mobile-admin-chip active" data-view="dashboard" onclick="showAdminView('dashboard')">Dashboard</button>
-      <button class="mobile-admin-chip" data-view="manajemen" onclick="showAdminView('manajemen')">Manajemen Akun</button>
+      <button class="mobile-admin-chip" data-view="manajemen" onclick="showAdminView('manajemen')" data-admin-only>Manajemen Akun</button>
       <button class="mobile-admin-chip" data-view="presensi" onclick="showAdminView('presensi')">Presensi Harian</button>
       <button class="mobile-admin-chip" data-view="verifikasi" onclick="showAdminView('verifikasi')">Verifikasi Izin</button>
       <button class="mobile-admin-chip" data-view="kalender" onclick="showAdminView('kalender')">Kalender</button>
@@ -1236,7 +1406,7 @@
         </div>
         <div class="school-brand-text">
           <h1>AnaHadir</h1>
-          <p id="sidebarSchoolName">SMK Negeri 1 Rangkasbitung</p>
+          <p id="sidebarSchoolName">AnaHadir</p>
         </div>
       </div>
 
@@ -1248,7 +1418,7 @@
           </span>
         </button>
 
-        <button class="nav-item" data-view="manajemen" onclick="showAdminView('manajemen')">
+        <button class="nav-item" data-view="manajemen" onclick="showAdminView('manajemen')" data-admin-only>
           <span class="nav-item-left">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
             Manajemen Akun
@@ -1291,9 +1461,9 @@
       </nav>
 
       <div style="border-top:1px solid var(--border); padding-top:12px; display:grid; gap:8px;">
-        <button class="btn btn-outline" onclick="openSettingsModal()" style="width:100%; justify-content:flex-start;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          Koneksi Supabase
+        <button class="btn btn-outline" onclick="signOutApp()" style="width:100%; justify-content:flex-start;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Keluar
         </button>
       </div>
     </aside>
@@ -1316,7 +1486,7 @@
           <div class="kpi-card" style="--kpi-color:#0A58CA;">
             <div class="kpi-meta">
               <span class="label">Kehadiran Siswa</span>
-              <strong class="tabular" id="kpiSiswa">892</strong>
+              <strong class="tabular" id="kpiSiswa">0</strong>
               <small>User Hadir Hari Ini</small>
             </div>
             <div class="kpi-icon">
@@ -1327,7 +1497,7 @@
           <div class="kpi-card" style="--kpi-color:#C2185B;">
             <div class="kpi-meta">
               <span class="label">Kehadiran Guru</span>
-              <strong class="tabular" id="kpiGuru">27</strong>
+              <strong class="tabular" id="kpiGuru">0</strong>
               <small>User Hadir Hari Ini</small>
             </div>
             <div class="kpi-icon">
@@ -1338,7 +1508,7 @@
           <div class="kpi-card" style="--kpi-color:#10B981;">
             <div class="kpi-meta">
               <span class="label">Kehadiran Karyawan</span>
-              <strong class="tabular" id="kpiKaryawan">18</strong>
+              <strong class="tabular" id="kpiKaryawan">0</strong>
               <small>User Hadir Hari Ini</small>
             </div>
             <div class="kpi-icon">
@@ -1349,7 +1519,7 @@
           <div class="kpi-card" style="--kpi-color:#7C3AED;">
             <div class="kpi-meta">
               <span class="label">Kehadiran Keseluruhan</span>
-              <strong class="tabular" id="kpiTotal">937</strong>
+              <strong class="tabular" id="kpiTotal">0</strong>
               <small>Total Presensi Tercatat</small>
             </div>
             <div class="kpi-icon">
@@ -1371,24 +1541,24 @@
                 <circle cx="18" cy="18" r="14" fill="none" stroke="#60A5FA" stroke-width="4.2" stroke-dasharray="14 100" stroke-dashoffset="-41"/>
                 <circle cx="18" cy="18" r="14" fill="none" stroke="#FBBF24" stroke-width="4.2" stroke-dasharray="13 100" stroke-dashoffset="-55"/>
                 <circle cx="18" cy="18" r="14" fill="none" stroke="#EF4444" stroke-width="4.2" stroke-dasharray="7 100" stroke-dashoffset="-68"/>
-                <text x="18" y="19.5" text-anchor="middle" font-size="4.4" font-weight="800" fill="#111827" id="donutCenterLabel">94.8%</text>
+                <text x="18" y="19.5" text-anchor="middle" font-size="4.4" font-weight="800" fill="#111827" id="donutCenterLabel">0%</text>
               </svg>
               <div class="donut-legend">
                 <div class="legend-item">
                   <span class="legend-swatch" style="background:#0A58CA;"></span>
-                  <div><small>Hadir Tepat Waktu</small><strong class="tabular" id="statOnTime">843 User</strong></div>
+                  <div><small>Hadir Tepat Waktu</small><strong class="tabular" id="statOnTime">0 User</strong></div>
                 </div>
                 <div class="legend-item">
                   <span class="legend-swatch" style="background:#60A5FA;"></span>
-                  <div><small>Hadir Terlambat</small><strong class="tabular" id="statLate">49 User</strong></div>
+                  <div><small>Hadir Terlambat</small><strong class="tabular" id="statLate">0 User</strong></div>
                 </div>
                 <div class="legend-item">
                   <span class="legend-swatch" style="background:#FBBF24;"></span>
-                  <div><small>Mengajukan Izin / Sakit</small><strong class="tabular" id="statLeave">35 User</strong></div>
+                  <div><small>Mengajukan Izin / Sakit</small><strong class="tabular" id="statLeave">0 User</strong></div>
                 </div>
                 <div class="legend-item">
                   <span class="legend-swatch" style="background:#EF4444;"></span>
-                  <div><small>Tanpa Keterangan (Alpa)</small><strong class="tabular" id="statAlpha">10 User</strong></div>
+                  <div><small>Tanpa Keterangan (Alpa)</small><strong class="tabular" id="statAlpha">0 User</strong></div>
                 </div>
               </div>
             </div>
@@ -1397,42 +1567,10 @@
           <div class="card">
             <div class="card-header">
               <h3>Grafik Kehadiran Bulanan</h3>
-              <span class="pill pill-success">+2.4% vs Bulan Lalu</span>
             </div>
-            <svg viewBox="0 0 420 175" width="100%" height="175">
-              <defs>
-                <linearGradient id="lineFill" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#0A58CA" stop-opacity="0.22"/>
-                  <stop offset="100%" stop-color="#0A58CA" stop-opacity="0"/>
-                </linearGradient>
-              </defs>
-              <g stroke="#E5E7EB" stroke-width="1">
-                <line x1="35" y1="20" x2="405" y2="20"/>
-                <line x1="35" y1="60" x2="405" y2="60"/>
-                <line x1="35" y1="100" x2="405" y2="100"/>
-                <line x1="35" y1="140" x2="405" y2="140"/>
-              </g>
-              <g fill="#6B7280" font-size="10" font-weight="600">
-                <text x="6" y="24">100%</text>
-                <text x="10" y="64">95%</text>
-                <text x="10" y="104">90%</text>
-                <text x="10" y="144">85%</text>
-                <text x="45" y="162">Jan</text>
-                <text x="115" y="162">Feb</text>
-                <text x="185" y="162">Mar</text>
-                <text x="255" y="162">Apr</text>
-                <text x="325" y="162">Mei</text>
-                <text x="385" y="162">Jun</text>
-              </g>
-              <path d="M50,95 Q85,78 120,84 T190,62 T260,55 T330,44 T395,30 L395,140 L50,140 Z" fill="url(#lineFill)"/>
-              <path d="M50,95 Q85,78 120,84 T190,62 T260,55 T330,44 T395,30" fill="none" stroke="#0A58CA" stroke-width="3" stroke-linecap="round"/>
-              <circle cx="50" cy="95" r="4" fill="#0A58CA"/>
-              <circle cx="120" cy="84" r="4" fill="#0A58CA"/>
-              <circle cx="190" cy="62" r="4" fill="#0A58CA"/>
-              <circle cx="260" cy="55" r="4" fill="#0A58CA"/>
-              <circle cx="330" cy="44" r="4" fill="#0A58CA"/>
-              <circle cx="395" cy="30" r="4.5" fill="#0A58CA"/>
-            </svg>
+            <div style="padding:28px 12px; text-align:center; color:var(--text-muted); font-size:0.86rem;">
+              Grafik bulanan akan tampil setelah data presensi terkumpul. Data tidak ditampilkan selama belum ada catatan.
+            </div>
           </div>
         </div>
 
@@ -1442,24 +1580,9 @@
               <h3>Perbandingan Kehadiran Per Tingkat</h3>
               <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Tahun Ajaran Aktif</span>
             </div>
-            <svg viewBox="0 0 420 175" width="100%" height="175">
-              <g stroke="#E5E7EB" stroke-width="1">
-                <line x1="30" y1="25" x2="405" y2="25"/>
-                <line x1="30" y1="80" x2="405" y2="80"/>
-                <line x1="30" y1="135" x2="405" y2="135"/>
-              </g>
-              <rect x="65" y="42" width="22" height="93" rx="4" fill="#0A58CA"/>
-              <rect x="92" y="54" width="22" height="81" rx="4" fill="#60A5FA"/>
-              <rect x="185" y="34" width="22" height="101" rx="4" fill="#0A58CA"/>
-              <rect x="212" y="48" width="22" height="87" rx="4" fill="#60A5FA"/>
-              <rect x="305" y="28" width="22" height="107" rx="4" fill="#0A58CA"/>
-              <rect x="332" y="40" width="22" height="95" rx="4" fill="#60A5FA"/>
-              <g fill="#4B5563" font-size="11" font-weight="700" text-anchor="middle">
-                <text x="90" y="156">Kelas 10</text>
-                <text x="210" y="156">Kelas 11</text>
-                <text x="330" y="156">Kelas 12</text>
-              </g>
-            </svg>
+            <div style="padding:28px 12px; text-align:center; color:var(--text-muted); font-size:0.86rem;">
+              Perbandingan per tingkat akan tampil setelah ada data presensi dan data anggota.
+            </div>
           </div>
 
           <div class="card">
@@ -1498,7 +1621,7 @@
         <div class="card">
           <div class="toolbar">
             <div class="toolbar-group">
-              <button class="btn btn-dark" onclick="openMemberModal()">+ Tambah Data</button>
+              <button class="btn btn-dark" id="btnAddMember" onclick="openMemberModal()" data-admin-only>+ Tambah Data</button>
               <button class="btn btn-outline" onclick="exportMembersCSV()">Export CSV</button>
             </div>
 
@@ -1540,6 +1663,21 @@
         </div>
 
         <div class="class-columns" id="dailyClassColumns"></div>
+
+        <div class="card" style="margin-top:18px;">
+          <div class="card-header">
+            <h3>Catatan Presensi Hari Ini</h3>
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;" id="attendanceTodayLabel">-</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Nama</th><th>Kelas / Unit</th><th>Masuk</th><th>Pulang</th><th>Status</th><th>Metode</th></tr>
+              </thead>
+              <tbody id="attendanceTodayBody"></tbody>
+            </table>
+          </div>
+        </div>
       </section>
 
       <!-- VIEW: VERIFIKASI IZIN -->
@@ -1578,7 +1716,7 @@
             <h2>Kalender Jadwal &amp; Jam Masuk</h2>
             <p>Atur jam masuk/keluar otomatis yang tampil di aplikasi mobile siswa &amp; guru</p>
           </div>
-          <button class="btn btn-primary" onclick="openEventModal()">+ Tambah Agenda Sekolah</button>
+          <button class="btn btn-primary" id="btnAddEvent" onclick="openEventModal()" data-admin-only>+ Tambah Agenda Sekolah</button>
         </div>
 
         <div class="schedule-top-grid">
@@ -1587,7 +1725,7 @@
               <small>Jadwal masuk Siswa</small>
               <strong class="tabular" id="dispStudentShift">07:00 &bull;&bull;&bull; 15:00</strong>
             </div>
-            <button class="btn btn-primary" onclick="openShiftModal('student')">Edit</button>
+            <button class="btn btn-primary" onclick="openShiftModal('student')" data-shift-edit="1" data-admin-only>Edit</button>
           </div>
 
           <div class="sched-time-card">
@@ -1595,7 +1733,7 @@
               <small>Jadwal masuk Guru</small>
               <strong class="tabular" id="dispTeacherShift">06:45 &bull;&bull;&bull; 16:00</strong>
             </div>
-            <button class="btn btn-primary" onclick="openShiftModal('teacher')">Edit</button>
+            <button class="btn btn-primary" onclick="openShiftModal('teacher')" data-shift-edit="1" data-admin-only>Edit</button>
           </div>
 
           <div class="sched-time-card">
@@ -1603,8 +1741,46 @@
               <small>Jadwal masuk Karyawan</small>
               <strong class="tabular" id="dispStaffShift">06:45 &bull;&bull;&bull; 16:00</strong>
             </div>
-            <button class="btn btn-primary" onclick="openShiftModal('staff')">Edit</button>
+            <button class="btn btn-primary" onclick="openShiftModal('staff')" data-shift-edit="1" data-admin-only>Edit</button>
           </div>
+        </div>
+
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-header">
+            <h3>Jadwal Kegiatan Harian</h3>
+            <span style="font-size:0.8rem; color:var(--text-muted); font-weight:600;">Tampil di menu Aktivitas siswa</span>
+          </div>
+          <form class="form-grid" onsubmit="addSchedule(event)" data-admin-only style="margin-bottom:14px;">
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(130px, 1fr)); gap:10px;">
+              <div class="form-field">
+                <label for="schDay">Hari</label>
+                <select class="select" id="schDay">
+                  <option>Senin</option><option>Selasa</option><option>Rabu</option>
+                  <option>Kamis</option><option>Jumat</option><option>Sabtu</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="schStart">Mulai</label>
+                <input type="time" class="input" id="schStart" required />
+              </div>
+              <div class="form-field">
+                <label for="schEnd">Selesai</label>
+                <input type="time" class="input" id="schEnd" />
+              </div>
+              <div class="form-field">
+                <label for="schTitle">Nama Kegiatan</label>
+                <input type="text" class="input" id="schTitle" placeholder="Upacara bendera" required />
+              </div>
+              <div class="form-field">
+                <label for="schAudience">Peserta</label>
+                <input type="text" class="input" id="schAudience" value="Seluruh Siswa" />
+              </div>
+            </div>
+            <div>
+              <button type="submit" class="btn btn-primary">+ Tambah Jadwal</button>
+            </div>
+          </form>
+          <div id="scheduleAdminList"></div>
         </div>
 
         <div class="cal-months-grid" id="calendarMonthsGrid"></div>
@@ -1620,7 +1796,10 @@
         </div>
 
         <div class="card" style="max-width:640px;">
-          <form class="form-grid" onsubmit="saveSchoolInfo(event)">
+          <p id="readOnlyNote" class="hidden" style="font-size:0.85rem; color:var(--text-secondary); margin-bottom:14px;">
+            Hanya administrator sekolah yang dapat mengubah informasi sekolah dan pengaturan geofence.
+          </p>
+          <form class="form-grid" onsubmit="saveSchoolInfo(event)" data-admin-only>
             <div class="form-field">
               <label>Nama Sekolah</label>
               <input type="text" class="input" id="cfgSchoolName" required />
@@ -1641,6 +1820,19 @@
               <label>Radius Geofence Presensi Mobile (Meter)</label>
               <input type="number" class="input" id="cfgRadius" min="20" max="2000" required />
             </div>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+              <div class="form-field">
+                <label for="cfgLat">Latitude Sekolah</label>
+                <input type="number" step="any" class="input" id="cfgLat" placeholder="-6.123456" />
+              </div>
+              <div class="form-field">
+                <label for="cfgLng">Longitude Sekolah</label>
+                <input type="number" step="any" class="input" id="cfgLng" placeholder="106.123456" />
+              </div>
+            </div>
+            <p style="font-size:0.78rem; color:var(--text-muted); margin-top:-4px;">
+              Kosongkan latitude/longitude jika belum ingin mengaktifkan validasi lokasi. Presensi tetap memakai waktu server.
+            </p>
             <div>
               <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
             </div>
@@ -1662,20 +1854,18 @@
           <div class="m-topbar">
             <div class="m-school-tag">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-              <span id="mSchoolName">SMK Negeri 1 Rangkasbitung</span>
+              <span id="mSchoolName">Sekolah</span>
             </div>
-            <select id="mActiveStudentSelect" onchange="switchActiveStudent(this.value)" style="background:rgba(255,255,255,0.16); color:#fff; border:1px solid rgba(255,255,255,0.28); border-radius:8px; padding:4px 8px; font-size:0.74rem; font-weight:700;">
-            </select>
           </div>
         </div>
 
         <div class="m-student-card">
           <div>
-            <h3 id="mStudentName">Radja Diningrat</h3>
-            <p class="tabular" id="mStudentNisn">NISN : 5764321</p>
-            <span class="pill pill-primary" id="mStudentClass">12 Multimedia 2</span>
+            <h3 id="mStudentName">-</h3>
+            <p class="tabular" id="mStudentNisn">NISN : -</p>
+            <span class="pill pill-primary" id="mStudentClass">-</span>
           </div>
-          <div class="m-avatar" id="mStudentInitials">RD</div>
+          <div class="m-avatar" id="mStudentInitials">-</div>
         </div>
 
         <div class="m-body">
@@ -1723,11 +1913,11 @@
               <span>Kalender</span>
             </button>
 
-            <button class="m-quick-btn" onclick="openMobileClassModal()">
+            <button class="m-quick-btn" onclick="openMobileHistoryModal()">
               <div class="m-quick-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
               </div>
-              <span>Kelas</span>
+              <span>Riwayat</span>
             </button>
           </div>
 
@@ -1797,9 +1987,9 @@
           <div style="font-weight:800; font-size:1.05rem;">Profil Siswa</div>
         </div>
         <div style="text-align:center; margin:-38px 18px 16px; position:relative; z-index:2;">
-          <div class="m-avatar" id="mProfAvatar" style="width:74px; height:74px; margin:0 auto 8px; font-size:1.35rem; box-shadow:var(--shadow-md);">RD</div>
-          <h3 id="mProfName" style="font-size:1.05rem; font-weight:800;">Radja Diningrat</h3>
-          <p id="mProfSub" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">12 Multimedia 2 • SMK Negeri 1 Rangkasbitung</p>
+          <div class="m-avatar" id="mProfAvatar" style="width:74px; height:74px; margin:0 auto 8px; font-size:1.35rem; box-shadow:var(--shadow-md);">-</div>
+          <h3 id="mProfName" style="font-size:1.05rem; font-weight:800;">-</h3>
+          <p id="mProfSub" style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">-</p>
         </div>
         <div class="m-body">
           <div style="font-weight:800; font-size:0.86rem; margin-bottom:8px;">Profil Saya</div>
@@ -1810,8 +2000,8 @@
           <div class="m-profile-row"><span style="color:var(--text-muted);">NIK</span><strong class="tabular" id="mProfNik">-</strong></div>
           <div class="m-profile-row"><span style="color:var(--text-muted);">Alamat</span><strong id="mProfAddress" style="text-align:right; max-width:62%;">-</strong></div>
 
-          <button class="btn btn-outline" style="width:100%; margin-top:12px; color:var(--danger); border-color:#FECACA;" onclick="switchAppMode('admin')">
-            Beralih ke Konsol Admin / Guru
+          <button class="btn btn-outline" style="width:100%; margin-top:12px; color:var(--danger); border-color:#FECACA;" onclick="signOutApp()">
+            Keluar dari Akun
           </button>
         </div>
       </div>
@@ -1851,34 +2041,8 @@
   </div>
 
   <!-- =====================================================================
-       MODALS (SUPABASE SETTINGS, CHECK-IN, IZIN, CRUD MEMBER, SHIFT)
+       MODALS (CHECK-IN, IZIN, CRUD MEMBER, SHIFT)
        ===================================================================== -->
-  <!-- 1. Modal Koneksi Supabase -->
-  <div class="modal-backdrop" id="settingsModal">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3>Koneksi Database Supabase</h3>
-        <button class="btn-icon" onclick="closeModal('settingsModal')">✕</button>
-      </div>
-      <form class="form-grid" onsubmit="saveSupabaseConfig(event)">
-        <p style="font-size:0.82rem; color:var(--text-secondary);">
-          Masukkan <strong>Project URL</strong> dan <strong>anon public key</strong> dari Supabase Project Settings → API. Jangan pernah memasukkan <code>service_role</code> key di sini.
-        </p>
-        <div class="form-field">
-          <label>Supabase Project URL</label>
-          <input type="url" class="input" id="inputSbUrl" placeholder="https://xyzcompany.supabase.co" />
-        </div>
-        <div class="form-field">
-          <label>Supabase Anon Public Key</label>
-          <input type="text" class="input" id="inputSbKey" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." />
-        </div>
-        <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:6px;">
-          <button type="button" class="btn btn-outline" onclick="disconnectSupabase()">Mode Offline</button>
-          <button type="submit" class="btn btn-primary">Hubungkan &amp; Sinkronkan</button>
-        </div>
-      </form>
-    </div>
-  </div>
 
   <!-- 2. Modal Presensi Masuk / Pulang (Mobile) -->
   <div class="modal-backdrop" id="checkInModal">
@@ -1888,14 +2052,14 @@
         <button class="btn-icon" onclick="closeModal('checkInModal')">✕</button>
       </div>
       <div style="background:var(--primary-soft); border-radius:14px; padding:16px; margin-bottom:14px;">
-        <div style="font-size:0.78rem; font-weight:700; color:var(--primary);">WAKTU SERVER REAL-TIME</div>
-        <div class="tabular" id="liveClockDisplay" style="font-size:1.85rem; font-weight:800; color:var(--text-primary); margin:4px 0;">06:54:12 WIB</div>
-        <span class="pill pill-success">GPS Terverifikasi • Dalam Area Sekolah</span>
+        <div style="font-size:0.78rem; font-weight:700; color:var(--primary);">Waktu perangkat (pencatatan memakai waktu server)</div>
+        <div class="tabular" id="liveClockDisplay" style="font-size:1.85rem; font-weight:800; color:var(--text-primary); margin:4px 0;">--:--:--</div>
+        <span class="pill" id="gpsStatus">Mendeteksi lokasi...</span>
       </div>
-      <p id="checkInStudentLabel" style="font-size:0.86rem; font-weight:700; margin-bottom:14px;">Radja Diningrat (12 Multimedia 2)</p>
+      <p id="checkInStudentLabel" style="font-size:0.86rem; font-weight:700; margin-bottom:14px;">-</p>
       <div style="display:grid; gap:10px;">
-        <button class="btn btn-primary" style="width:100%; min-height:46px;" onclick="submitStudentAttendance('in')">Konfirmasi Presensi Masuk</button>
-        <button class="btn btn-outline" style="width:100%; min-height:44px;" onclick="submitStudentAttendance('out')">Konfirmasi Presensi Pulang</button>
+        <button class="btn btn-primary" id="btnCheckIn" style="width:100%; min-height:46px;" onclick="submitStudentAttendance('in')">Konfirmasi Presensi Masuk</button>
+        <button class="btn btn-outline" id="btnCheckOut" style="width:100%; min-height:44px;" onclick="submitStudentAttendance('out')">Konfirmasi Presensi Pulang</button>
       </div>
     </div>
   </div>
@@ -2020,112 +2184,45 @@
     </div>
   </div>
 
-  <div class="toast" id="toastBox"></div>
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
 
   <script>
+    // =========================================================================
+    // ANAHADIR - APLIKASI PRESENSI SEKOLAH
+    // Autentikasi Supabase, data langsung dari database, tanpa data contoh.
+    // =========================================================================
     const DEFAULT_SUPABASE_URL = '';
     const DEFAULT_SUPABASE_ANON_KEY = '';
 
+    const DAY_NAMES = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+    const MONTH_NAMES = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+    const ROLE_LABEL = { admin: 'Administrator', guru: 'Guru', karyawan: 'Karyawan', siswa: 'Siswa' };
+
     let supabaseClient = null;
-    let isSupabaseOnline = false;
+    let currentSession = null;
+    let currentMember = null;
+    let authMode = 'login';
     let currentMemberRoleFilter = 'siswa';
-    let selectedScheduleDay = 'Jumat';
+    let selectedScheduleDay = DAY_NAMES[new Date().getDay()];
     let selectedNotifFilter = 'Semua';
+    let gpsState = { status: 'idle', lat: null, lng: null, accuracy: null, message: '' };
+    let attendanceBusy = false;
 
-    const STORAGE_KEY = 'anahadir_v2_state';
-    const SB_CFG_KEY = 'anahadir_sb_credentials';
-
-    const defaultState = {
-      school: {
-        school_name: 'SMK Negeri 1 Rangkasbitung',
-        npsn: '20601872',
-        headmaster: 'Drs. H. Ahmad Fauzi, M.Pd.',
-        address: 'Jl. Dewi Sartika No. 45, Rangkasbitung',
-        geofence_radius_m: 100,
-        student_in: '07:00',
-        student_out: '15:00',
-        teacher_in: '06:45',
-        teacher_out: '16:00',
-        staff_in: '06:45',
-        staff_out: '16:00'
-      },
-      activeStudentId: 'm-1',
-      members: [
-        { id: 'm-1', role: 'siswa', full_name: 'Radja Diningrat', nisn: '5764321', nik: '3602142305080001', class_name: '12 Multimedia 2', department: 'Multimedia', email: 'radjadiningrat23@gmail.com', phone: '+62 8123 4563 7839', religion: 'Islam', address: 'Jl. Dewi Sartika No. 18, Rangkasbitung', rate: '99.2%' },
-        { id: 'm-2', role: 'siswa', full_name: 'Agus Pratama', nisn: '3829150', nik: '3602141204080002', class_name: '10 Akuntansi 1', department: 'Akuntansi', email: 'agus.pratama@smkn1rks.sch.id', phone: '+62 8138 2210 4412', religion: 'Islam', address: 'Jl. Multatuli No. 11, Rangkasbitung', rate: '98.8%' },
-        { id: 'm-3', role: 'siswa', full_name: 'Angga Saputra', nisn: '7216481', nik: '3602141908080003', class_name: '10 Akuntansi 1', department: 'Akuntansi', email: 'angga.saputra@smkn1rks.sch.id', phone: '+62 8571 9034 1120', religion: 'Islam', address: 'Kp. Cimesir RT 02/04, Rangkasbitung', rate: '98.5%' },
-        { id: 'm-4', role: 'siswa', full_name: 'Bintang Timur', nisn: '9560372', nik: '3602140501080004', class_name: '11 DKV 1', department: 'DKV', email: 'bintang.timur@smkn1rks.sch.id', phone: '+62 8211 7743 8890', religion: 'Islam', address: 'Jl. Maulana Hasanudin No. 7', rate: '98.1%' },
-        { id: 'm-5', role: 'siswa', full_name: 'Citra Anggara', nisn: '8945273', nik: '3602142811080005', class_name: '12 TKJ 1', department: 'TKJ', email: 'citra.anggara@smkn1rks.sch.id', phone: '+62 8129 6631 2019', religion: 'Islam', address: 'Perum Narimbang Asri Blok B4', rate: '97.9%' },
-        { id: 'm-6', role: 'guru', full_name: 'Siti Rahmawati, S.Pd.', nisn: '198604122010012008', nik: '3602145204860001', class_name: 'Guru Produktif', department: 'Multimedia & DKV', email: 'siti.rahma@smkn1rks.sch.id', phone: '+62 8128 9901 3344', religion: 'Islam', address: 'Jl. Sunan Kalijaga No. 22', rate: '99.5%' },
-        { id: 'm-7', role: 'karyawan', full_name: 'Dedi Kurniawan', nisn: '199107152019031004', nik: '3602141507910002', class_name: 'Tata Usaha', department: 'Administrasi Akademik', email: 'dedi.tu@smkn1rks.sch.id', phone: '+62 8787 4412 9087', religion: 'Islam', address: 'Jl. Hardiwinangun No. 9', rate: '99.0%' }
-      ],
-      todayAttendance: {},
-      classSummaries: [
-        { grade: '10', name: '10 Akuntansi 1', hadir: 27, izin: 2, alpa: 1 },
-        { grade: '10', name: '10 Akuntansi 2', hadir: 29, izin: 1, alpa: 0 },
-        { grade: '10', name: '10 DKV 1', hadir: 30, izin: 0, alpa: 0 },
-        { grade: '10', name: '10 TKJ 1', hadir: 27, izin: 2, alpa: 1 },
-        { grade: '11', name: '11 Akuntansi 1', hadir: 27, izin: 2, alpa: 1 },
-        { grade: '11', name: '11 BDP 1', hadir: 30, izin: 0, alpa: 0 },
-        { grade: '11', name: '11 DKV 1', hadir: 27, izin: 2, alpa: 1 },
-        { grade: '11', name: '11 TKJ 1', hadir: 27, izin: 0, alpa: 3 },
-        { grade: '12', name: '12 Akuntansi 1', hadir: 30, izin: 0, alpa: 0 },
-        { grade: '12', name: '12 DKV 1', hadir: 30, izin: 0, alpa: 0 },
-        { grade: '12', name: '12 Multimedia 2', hadir: 29, izin: 1, alpa: 0 },
-        { grade: '12', name: '12 TKJ 1', hadir: 27, izin: 2, alpa: 1 }
-      ],
-      schedules: {
-        Senin: [
-          { time: '07:00 WIB', title: 'Upacara Bendera & Pembinaan', audience: 'Seluruh Siswa', range: '07:00 - 08:00' },
-          { time: '08:00 WIB', title: 'Kegiatan Belajar Mengajar', audience: 'Seluruh Siswa', range: '08:00 - 12:00' },
-          { time: '12:00 WIB', title: 'Istirahat & Ibadah Dzuhur', audience: 'Seluruh Warga Sekolah', range: '12:00 - 13:00' },
-          { time: '13:00 WIB', title: 'Praktikum Kejuruan', audience: 'Seluruh Siswa', range: '13:00 - 15:00' }
-        ],
-        Selasa: [
-          { time: '07:00 WIB', title: 'Literasi Pagi & Tadarus', audience: 'Seluruh Siswa', range: '07:00 - 07:30' },
-          { time: '07:30 WIB', title: 'Kegiatan Belajar Mengajar', audience: 'Seluruh Siswa', range: '07:30 - 15:00' }
-        ],
-        Rabu: [
-          { time: '07:00 WIB', title: 'Apel Pagi & Kebersihan Kelas', audience: 'Seluruh Siswa', range: '07:00 - 07:30' },
-          { time: '07:30 WIB', title: 'Kegiatan Belajar Mengajar', audience: 'Seluruh Siswa', range: '07:30 - 15:00' }
-        ],
-        Kamis: [
-          { time: '07:00 WIB', title: 'Kegiatan Belajar Mengajar', audience: 'Seluruh Siswa', range: '07:00 - 15:00' }
-        ],
-        Jumat: [
-          { time: '07:00 WIB', title: 'Senam Kebugaran Jasmani', audience: 'Seluruh Siswa', range: '07:00 - 09:00' },
-          { time: '09:00 WIB', title: 'Kegiatan Belajar Mengajar', audience: 'Seluruh Siswa', range: '09:00 - 11:30' },
-          { time: '11:30 WIB', title: 'Istirahat dan Ibadah Jumat', audience: 'Seluruh Siswa', range: '11:30 - 13:00' },
-          { time: '13:00 WIB', title: 'Kegiatan Belajar Mengajar', audience: 'Seluruh Siswa', range: '13:00 - 15:00' }
-        ]
-      },
-      leaveRequests: [
-        { id: 'lv-1', memberId: 'm-4', studentName: 'Bintang Timur', className: '11 DKV 1', date: '2026-12-16', type: 'Izin', reason: 'Mengikuti lomba desain poster tingkat provinsi', status: 'Menunggu' }
-      ],
-      notifications: [
-        { id: 'n-1', memberId: 'm-1', category: 'Izin', title: 'Izin Tersampaikan', message: 'Pengajuan izin kegiatan OSIS Anda telah diverifikasi wali kelas.', date: 'Senin, 14 Des 2026' },
-        { id: 'n-2', memberId: 'm-1', category: 'Semua', title: 'Presensi Tepat Waktu', message: 'Terima kasih telah hadir lebih awal dan menjaga kedisiplinan sekolah.', date: 'Selasa, 15 Des 2026' }
-      ],
-      events: [
-        { month: 0, day: 20, title: 'Anniversary SMK Negeri 1 Rangkasbitung' },
-        { month: 5, day: 18, title: 'Libur Akhir Tahun Ajaran' }
-      ]
+    const appState = {
+      school: {},
+      members: [],
+      attendance: [],
+      leaves: [],
+      schedules: [],
+      events: [],
+      notifications: [],
+      classSummaries: [],
+      loaded: false
     };
 
-    let appState = loadLocalState();
-
-    function loadLocalState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) return { ...structuredClone(defaultState), ...JSON.parse(raw) };
-      } catch (e) {}
-      return structuredClone(defaultState);
-    }
-
-    function saveLocalState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-    }
-
+    // =========================================================================
+    // UTILITAS
+    // =========================================================================
     function escapeHTML(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -2134,120 +2231,928 @@
         .replace(/"/g, '&quot;');
     }
 
+    function jsArg(value) {
+      return escapeHTML(JSON.stringify(value));
+    }
+
+    function todayJakarta() {
+      return new Date().toLocaleDateString('en-CA', { timeZone: 'Asia/Jakarta' });
+    }
+
+    function clockJakarta(withSeconds = true) {
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        ...(withSeconds ? { second: '2-digit' } : {}),
+        hour12: false
+      }).format(new Date());
+    }
+
+    function formatDateID(iso) {
+      if (!iso) return '-';
+      const d = new Date(`${String(iso).slice(0, 10)}T00:00:00+07:00`);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return `${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function formatDayID(iso) {
+      if (!iso) return '-';
+      const d = new Date(`${String(iso).slice(0, 10)}T00:00:00+07:00`);
+      if (Number.isNaN(d.getTime())) return String(iso);
+      return `${DAY_NAMES[d.getDay()]}, ${d.getDate()} ${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`;
+    }
+
+    function timeLabel(value) {
+      if (!value) return '-';
+      return `${String(value).slice(0, 5)} WIB`;
+    }
+
+    function initialsOf(name) {
+      return String(name || '?').split(' ').filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
+    }
+
     function showToast(msg) {
       const box = document.getElementById('toastBox');
       box.textContent = msg;
       box.classList.add('show');
       clearTimeout(window.__toastTimer);
-      window.__toastTimer = setTimeout(() => box.classList.remove('show'), 3200);
-    }
-
-    // =========================================================================
-    // SUPABASE INITIALIZATION & DUAL-MODE SYNC
-    // =========================================================================
-    async function initSupabase() {
-      let creds = { url: DEFAULT_SUPABASE_URL, key: DEFAULT_SUPABASE_ANON_KEY };
-      try {
-        const saved = JSON.parse(localStorage.getItem(SB_CFG_KEY) || '{}');
-        if (saved.url && saved.key) creds = saved;
-      } catch (e) {}
-
-      document.getElementById('inputSbUrl').value = creds.url || '';
-      document.getElementById('inputSbKey').value = creds.key || '';
-
-      if (creds.url && creds.key && window.supabase) {
-        try {
-          supabaseClient = window.supabase.createClient(creds.url, creds.key);
-          const { data, error } = await supabaseClient.from('school_settings').select('*').limit(1);
-          if (!error) {
-            isSupabaseOnline = true;
-            updateConnUI(true);
-            if (data && data.length > 0) {
-              Object.assign(appState.school, data[0]);
-            }
-            await pullSupabaseData();
-            return;
-          }
-        } catch (err) {
-          console.warn('Supabase offline fallback:', err);
-        }
-      }
-      isSupabaseOnline = false;
-      updateConnUI(false);
-    }
-
-    async function pullSupabaseData() {
-      if (!supabaseClient || !isSupabaseOnline) return;
-      const [membersRes, leavesRes] = await Promise.all([
-        supabaseClient.from('members').select('*').order('created_at', { ascending: true }),
-        supabaseClient.from('leave_requests').select('*').order('created_at', { ascending: false })
-      ]);
-      if (membersRes.data && membersRes.data.length > 0) {
-        appState.members = membersRes.data.map(m => ({ ...m, rate: '98.5%' }));
-      }
-      if (leavesRes.data && leavesRes.data.length > 0) {
-        appState.leaveRequests = leavesRes.data.map(l => ({
-          id: l.id,
-          memberId: l.member_id,
-          studentName: (appState.members.find(m => m.id === l.member_id) || {}).full_name || 'Siswa',
-          className: (appState.members.find(m => m.id === l.member_id) || {}).class_name || '-',
-          date: l.leave_date,
-          type: l.leave_type,
-          reason: l.reason,
-          status: l.approval_status
-        }));
-      }
-      saveLocalState();
-      renderAll();
+      window.__toastTimer = setTimeout(() => box.classList.remove('show'), 4200);
     }
 
     function updateConnUI(online) {
       const dot = document.getElementById('connDot');
       const label = document.getElementById('connLabel');
       dot.classList.toggle('online', online);
-      label.textContent = online ? 'Online: Supabase' : 'Offline: Local';
+      label.textContent = online ? 'Terhubung' : 'Terputus';
     }
 
-    function openSettingsModal() {
-      document.getElementById('settingsModal').classList.add('open');
-    }
-
-    async function saveSupabaseConfig(e) {
-      e.preventDefault();
-      const url = document.getElementById('inputSbUrl').value.trim();
-      const key = document.getElementById('inputSbKey').value.trim();
-      if (!url || !key) {
-        showToast('Masukkan URL dan Anon Key Supabase');
+    // =========================================================================
+    // AUTENTIKASI
+    // =========================================================================
+    async function boot() {
+      const bootText = document.getElementById('bootText');
+      if (!window.supabase) {
+        bootText.textContent = 'Pustaka Supabase gagal dimuat. Periksa koneksi internet lalu muat ulang halaman.';
         return;
       }
-      localStorage.setItem(SB_CFG_KEY, JSON.stringify({ url, key }));
-      closeModal('settingsModal');
-      showToast('Menghubungkan ke Supabase...');
-      await initSupabase();
-      showToast(isSupabaseOnline ? 'Terhubung ke Supabase PostgreSQL!' : 'Gagal terhubung — menggunakan mode Offline Local.');
+      if (!DEFAULT_SUPABASE_URL || !DEFAULT_SUPABASE_ANON_KEY) {
+        bootText.textContent = 'Konfigurasi database belum tersedia. Hubungi pengelola aplikasi.';
+        return;
+      }
+
+      supabaseClient = window.supabase.createClient(DEFAULT_SUPABASE_URL, DEFAULT_SUPABASE_ANON_KEY);
+      supabaseClient.auth.onAuthStateChange((event) => {
+        if (event === 'SIGNED_OUT') {
+          currentSession = null;
+          currentMember = null;
+          appState.loaded = false;
+          showScreen('auth');
+        }
+      });
+
+      try {
+        const { data } = await supabaseClient.auth.getSession();
+        if (data && data.session) {
+          await startSession(data.session);
+        } else {
+          showScreen('auth');
+        }
+      } catch (err) {
+        console.error(err);
+        bootText.textContent = 'Gagal menghubungkan ke server. Muat ulang halaman.';
+      }
     }
 
-    function disconnectSupabase() {
-      localStorage.removeItem(SB_CFG_KEY);
-      supabaseClient = null;
-      isSupabaseOnline = false;
-      updateConnUI(false);
-      closeModal('settingsModal');
-      showToast('Beralih ke mode Offline LocalStorage');
+    function showScreen(name) {
+      document.getElementById('bootScreen').classList.toggle('hidden', name !== 'boot');
+      document.getElementById('authScreen').classList.toggle('hidden', name !== 'auth');
+      document.getElementById('noMemberScreen').classList.toggle('hidden', name !== 'noMember');
+      document.getElementById('appHeader').classList.toggle('hidden', name !== 'app');
+      if (name !== 'app') {
+        document.getElementById('adminPortal').classList.add('hidden');
+        document.getElementById('mobilePortal').classList.add('hidden');
+      }
     }
 
-    // =========================================================================
-    // PORTAL SWITCHER & NAVIGATION
-    // =========================================================================
-    function switchAppMode(mode) {
-      const isAdmin = mode === 'admin';
-      document.getElementById('adminPortal').classList.toggle('hidden', !isAdmin);
-      document.getElementById('mobilePortal').classList.toggle('hidden', isAdmin);
-      document.getElementById('btnModeAdmin').classList.toggle('active', isAdmin);
-      document.getElementById('btnModeMobile').classList.toggle('active', !isAdmin);
+    function setAuthError(message) {
+      const box = document.getElementById('authError');
+      box.textContent = message || '';
+      box.classList.toggle('hidden', !message);
+    }
+
+    function friendlyAuthError(err) {
+      const msg = String((err && err.message) || err || '');
+      if (/invalid login credentials/i.test(msg)) return 'Email atau kata sandi salah.';
+      if (/email not confirmed/i.test(msg)) return 'Email belum dikonfirmasi. Buka tautan konfirmasi di kotak masuk Anda.';
+      if (/user already registered/i.test(msg)) return 'Email ini sudah terdaftar. Silakan masuk.';
+      if (/password should be at least/i.test(msg)) return 'Kata sandi minimal 6 karakter.';
+      if (/rate limit|too many/i.test(msg)) return 'Terlalu banyak percobaan. Tunggu beberapa saat lalu coba lagi.';
+      return msg || 'Terjadi kesalahan. Coba lagi.';
+    }
+
+    async function handleAuthSubmit(e) {
+      e.preventDefault();
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const submit = document.getElementById('authSubmit');
+      setAuthError('');
+      submit.disabled = true;
+      submit.textContent = authMode === 'login' ? 'Memeriksa...' : 'Mendaftarkan...';
+
+      try {
+        if (authMode === 'login') {
+          const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+          if (error) throw error;
+          await startSession(data.session);
+        } else {
+          const { data, error } = await supabaseClient.auth.signUp({ email, password });
+          if (error) throw error;
+          if (data.session) {
+            await startSession(data.session);
+          } else {
+            setAuthError('Pendaftaran berhasil. Cek email untuk konfirmasi, lalu masuk.');
+          }
+        }
+      } catch (err) {
+        console.error(err);
+        setAuthError(friendlyAuthError(err));
+      } finally {
+        submit.disabled = false;
+        submit.textContent = authMode === 'login' ? 'Masuk' : 'Daftar';
+      }
+    }
+
+    function toggleAuthMode() {
+      authMode = authMode === 'login' ? 'signup' : 'login';
+      const isLogin = authMode === 'login';
+      document.getElementById('authTitle').textContent = isLogin ? 'Masuk ke AnaHadir' : 'Daftar Akun AnaHadir';
+      document.getElementById('authSubtitle').textContent = isLogin
+        ? 'Gunakan email dan kata sandi yang diberikan admin sekolah.'
+        : 'Daftar memakai email yang sudah didaftarkan admin sekolah.';
+      document.getElementById('authSubmit').textContent = isLogin ? 'Masuk' : 'Daftar';
+      document.getElementById('authSwitchText').textContent = isLogin ? 'Belum punya akun?' : 'Sudah punya akun?';
+      document.getElementById('authSwitchBtn').textContent = isLogin ? 'Daftar' : 'Masuk';
+      setAuthError('');
+    }
+
+    async function startSession(session) {
+      currentSession = session;
+      showScreen('boot');
+      document.getElementById('bootText').textContent = 'Memeriksa data akun...';
+
+      let member = null;
+      try {
+        const { data, error } = await supabaseClient.rpc('claim_member');
+        if (error) throw error;
+        member = Array.isArray(data) ? (data[0] || null) : data;
+      } catch (err) {
+        console.error(err);
+        document.getElementById('bootText').textContent = 'Gagal memeriksa akun. Muat ulang halaman.';
+        return;
+      }
+
+      if (!member) {
+        const email = (session.user && session.user.email) || '';
+        document.getElementById('noMemberText').textContent =
+          `Email ${email} belum terdaftar sebagai anggota sekolah. Hubungi admin untuk mendaftarkan akun ini, lalu masuk kembali.`;
+        showScreen('noMember');
+        return;
+      }
+
+      currentMember = member;
+      document.getElementById('headerUserName').textContent = member.full_name;
+      document.getElementById('headerUserRole').textContent = ROLE_LABEL[member.role] || member.role;
+
+      try {
+        await loadAppData();
+      } catch (err) {
+        console.error(err);
+        showScreen('boot');
+        document.getElementById('bootText').textContent = 'Gagal memuat data sekolah. Muat ulang halaman.';
+        return;
+      }
+
+      openPortalForRole();
+    }
+
+    async function signOutApp() {
+      try {
+        if (supabaseClient) await supabaseClient.auth.signOut();
+      } catch (err) {
+        console.error(err);
+      }
+      currentMember = null;
+      currentSession = null;
+      appState.loaded = false;
+      document.getElementById('memberSearchInput').value = '';
+      showScreen('auth');
+      setAuthError('');
+    }
+
+    function openPortalForRole() {
+      showScreen('app');
+      const isStudent = currentMember.role === 'siswa';
+      document.getElementById('adminPortal').classList.toggle('hidden', isStudent);
+      document.getElementById('mobilePortal').classList.toggle('hidden', !isStudent);
+      applyRoleUi();
+
+      if (isStudent) {
+        switchMobileTab('beranda');
+      } else {
+        showAdminView('dashboard');
+      }
       renderAll();
     }
 
+    // =========================================================================
+    // DATA
+    // =========================================================================
+    async function loadAppData() {
+      const results = await Promise.all([
+        supabaseClient.from('school_settings').select('*').limit(1),
+        supabaseClient.from('members').select('*').order('full_name', { ascending: true }),
+        supabaseClient.from('attendance_logs').select('*').order('attendance_date', { ascending: false }).limit(1000),
+        supabaseClient.from('leave_requests').select('*').order('created_at', { ascending: false }).limit(200),
+        supabaseClient.from('daily_schedules').select('*').order('sort_order', { ascending: true }),
+        supabaseClient.from('academic_events').select('*').order('event_date', { ascending: true }),
+        supabaseClient.from('notifications').select('*').order('created_at', { ascending: false }).limit(50)
+      ]);
+
+      const failed = results.find(r => r.error);
+      if (failed) throw failed.error;
+
+      const [school, members, attendance, leaves, schedules, events, notifications] = results;
+      appState.school = (school.data && school.data[0]) || {};
+      appState.members = members.data || [];
+      appState.attendance = attendance.data || [];
+      appState.leaves = leaves.data || [];
+      appState.schedules = schedules.data || [];
+      appState.events = events.data || [];
+      appState.notifications = notifications.data || [];
+      appState.classSummaries = buildClassSummaries();
+      appState.loaded = true;
+      updateConnUI(true);
+    }
+
+    async function refreshAndRender() {
+      try {
+        await loadAppData();
+        renderAll();
+      } catch (err) {
+        console.error(err);
+        updateConnUI(false);
+        showToast('Gagal memperbarui data. Periksa koneksi internet.');
+      }
+    }
+
+    function todayLogs() {
+      const today = todayJakarta();
+      return appState.attendance.filter(a => a.attendance_date === today);
+    }
+
+    function activeMembers() {
+      return appState.members.filter(m => m.is_active !== false);
+    }
+
+    function buildClassSummaries() {
+      const today = todayJakarta();
+      const map = new Map();
+      appState.members.filter(m => m.role === 'siswa' && m.is_active !== false).forEach(m => {
+        const name = m.class_name || 'Tanpa Kelas';
+        if (!map.has(name)) {
+          map.set(name, { name, grade: (name.match(/^(10|11|12)/) || [])[1] || 'Lainnya', hadir: 0, izin: 0, alpa: 0, total: 0 });
+        }
+        const row = map.get(name);
+        row.total += 1;
+        const log = appState.attendance.find(a => a.member_id === m.id && a.attendance_date === today);
+        if (!log) return;
+        if (log.status === 'Hadir' || log.status === 'Terlambat') row.hadir += 1;
+        else if (log.status === 'Izin' || log.status === 'Sakit') row.izin += 1;
+        else if (log.status === 'Alpa') row.alpa += 1;
+      });
+      return [...map.values()].sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function attendanceRate(memberId) {
+      const logs = appState.attendance.filter(a => a.member_id === memberId && a.check_in_time);
+      if (logs.length === 0) return null;
+      const onTime = logs.filter(a => a.status === 'Hadir').length;
+      return Math.round((onTime / logs.length) * 1000) / 10;
+    }
+
+    // =========================================================================
+    // RENDER: KONSOL ADMIN
+    // =========================================================================
+    function applyRoleUi() {
+      const role = currentMember ? currentMember.role : '';
+      const isAdmin = role === 'admin';
+      document.querySelectorAll('[data-admin-only]').forEach(el => el.classList.toggle('hidden', !isAdmin));
+      const note = document.getElementById('readOnlyNote');
+      if (note) note.classList.toggle('hidden', isAdmin);
+      const staffBtn = document.getElementById('btnStaffAttendance');
+      if (staffBtn) staffBtn.classList.toggle('hidden', !role || role === 'siswa');
+    }
+
+    function renderAll() {
+      if (!appState.loaded) return;
+      renderSchoolInfo();
+      renderDashboardStats();
+      renderTopRank();
+      renderMembersTable();
+      renderDailyClassGrid();
+      renderAttendanceToday();
+      renderLeaveRequests();
+      renderScheduleAdmin();
+      renderCalendarGrid();
+      renderMobileApp();
+      applyRoleUi();
+    }
+
+    function renderSchoolInfo() {
+      const s = appState.school;
+      const name = s.school_name || 'Sekolah';
+      document.getElementById('sidebarSchoolName').textContent = name;
+      document.getElementById('mSchoolName').textContent = name;
+      document.getElementById('dispStudentShift').innerHTML = `${escapeHTML(timeLabel(s.student_in).replace(' WIB', ''))} &bull;&bull;&bull; ${escapeHTML(timeLabel(s.student_out).replace(' WIB', ''))}`;
+      document.getElementById('dispTeacherShift').innerHTML = `${escapeHTML(timeLabel(s.teacher_in).replace(' WIB', ''))} &bull;&bull;&bull; ${escapeHTML(timeLabel(s.teacher_out).replace(' WIB', ''))}`;
+      document.getElementById('dispStaffShift').innerHTML = `${escapeHTML(timeLabel(s.staff_in).replace(' WIB', ''))} &bull;&bull;&bull; ${escapeHTML(timeLabel(s.staff_out).replace(' WIB', ''))}`;
+
+      document.getElementById('cfgSchoolName').value = s.school_name || '';
+      document.getElementById('cfgNpsn').value = s.npsn || '';
+      document.getElementById('cfgHeadmaster').value = s.headmaster || '';
+      document.getElementById('cfgAddress').value = s.address || '';
+      document.getElementById('cfgRadius').value = s.geofence_radius_m || 100;
+      document.getElementById('cfgLat').value = s.school_lat ?? '';
+      document.getElementById('cfgLng').value = s.school_lng ?? '';
+    }
+
+    function renderDashboardStats() {
+      const logs = todayLogs();
+      const members = activeMembers();
+      const countRole = (role, statuses) => {
+        const ids = new Set(members.filter(m => (role === 'karyawan' ? (m.role === 'karyawan' || m.role === 'admin') : m.role === role)).map(m => m.id));
+        return logs.filter(l => ids.has(l.member_id) && statuses.includes(l.status)).length;
+      };
+
+      const siswa = countRole('siswa', ['Hadir', 'Terlambat']);
+      const guru = countRole('guru', ['Hadir', 'Terlambat']);
+      const karyawan = countRole('karyawan', ['Hadir', 'Terlambat']);
+      const total = siswa + guru + karyawan;
+
+      document.getElementById('kpiSiswa').textContent = siswa;
+      document.getElementById('kpiGuru').textContent = guru;
+      document.getElementById('kpiKaryawan').textContent = karyawan;
+      document.getElementById('kpiTotal').textContent = total;
+
+      const onTime = logs.filter(l => l.status === 'Hadir').length;
+      const late = logs.filter(l => l.status === 'Terlambat').length;
+      const leave = logs.filter(l => l.status === 'Izin' || l.status === 'Sakit').length;
+      const alpha = logs.filter(l => l.status === 'Alpa').length;
+      const present = onTime + late;
+
+      document.getElementById('statOnTime').textContent = `${onTime} User`;
+      document.getElementById('statLate').textContent = `${late} User`;
+      document.getElementById('statLeave').textContent = `${leave} User`;
+      document.getElementById('statAlpha').textContent = `${alpha} User`;
+
+      const percent = members.length > 0 ? Math.round((present / members.length) * 100) : 0;
+      document.getElementById('donutCenterLabel').textContent = `${percent}%`;
+
+      const segments = [
+        { value: onTime, ratio: members.length ? onTime / members.length : 0 },
+        { value: late, ratio: members.length ? late / members.length : 0 },
+        { value: leave, ratio: members.length ? leave / members.length : 0 },
+        { value: alpha, ratio: members.length ? alpha / members.length : 0 }
+      ];
+      const circles = document.querySelectorAll('#donutSvg circle');
+      let offset = 25;
+      segments.forEach((seg, idx) => {
+        const circle = circles[idx + 1];
+        if (!circle) return;
+        const pct = Math.round(seg.ratio * 1000) / 10;
+        circle.setAttribute('stroke-dasharray', `${pct} 100`);
+        circle.setAttribute('stroke-dashoffset', String(offset));
+        offset -= pct;
+      });
+    }
+
+    function renderTopRank() {
+      const tbody = document.getElementById('topRankBody');
+      const students = appState.members.filter(m => m.role === 'siswa' && m.is_active !== false);
+      if (students.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; padding:24px; color:var(--text-muted);">Belum ada data siswa.</td></tr>`;
+        return;
+      }
+      const ranked = students
+        .map(st => ({ ...st, rate: attendanceRate(st.id) }))
+        .sort((a, b) => (b.rate ?? -1) - (a.rate ?? -1) || a.full_name.localeCompare(b.full_name))
+        .slice(0, 5);
+
+      tbody.innerHTML = ranked.map((st, idx) => `
+        <tr>
+          <td class="tabular">${idx + 1}</td>
+          <td><strong>${escapeHTML(st.full_name)}</strong></td>
+          <td class="tabular">${escapeHTML(st.nisn || '-')}</td>
+          <td>${escapeHTML(st.class_name || '-')}</td>
+          <td style="text-align:right;">${st.rate === null
+            ? '<span class="pill" style="background:var(--bg-app); color:var(--text-muted);">Belum ada data</span>'
+            : `<span class="pill pill-success tabular">${st.rate}%</span>`}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderMembersTable() {
+      const q = (document.getElementById('memberSearchInput').value || '').toLowerCase();
+      const sel = document.getElementById('memberClassFilter');
+      const classes = [...new Set(appState.members.filter(m => m.role === currentMemberRoleFilter).map(m => m.class_name).filter(Boolean))].sort();
+      const prev = sel.value;
+      sel.innerHTML = `<option value="">Semua Kelas / Unit</option>` + classes.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
+      sel.value = classes.includes(prev) ? prev : '';
+
+      const filtered = appState.members.filter(m => {
+        if (m.role !== currentMemberRoleFilter) return false;
+        if (sel.value && m.class_name !== sel.value) return false;
+        if (!q) return true;
+        return [m.full_name, m.nisn, m.nik, m.email].some(v => String(v || '').toLowerCase().includes(q));
+      });
+
+      const tbody = document.getElementById('membersTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">Belum ada data akun. Tambahkan data untuk mulai memakai aplikasi.</td></tr>`;
+        return;
+      }
+
+      const isAdmin = currentMember && currentMember.role === 'admin';
+      tbody.innerHTML = filtered.map((m, idx) => `
+        <tr>
+          <td class="tabular">${idx + 1}</td>
+          <td><strong>${escapeHTML(m.full_name)}</strong>${m.email ? `<div style="font-size:0.74rem; color:var(--text-muted);">${escapeHTML(m.email)}</div>` : ''}</td>
+          <td class="tabular">${escapeHTML(m.nisn || '-')}</td>
+          <td class="tabular">${escapeHTML(m.nik || '-')}</td>
+          <td>${escapeHTML(m.class_name || '-')}</td>
+          <td>${escapeHTML(m.department || '-')}</td>
+          <td style="text-align:right; white-space:nowrap;">
+            ${isAdmin ? `
+              <button class="btn btn-primary" style="padding:5px 12px; min-height:32px; font-size:0.78rem;" onclick="openMemberModal(${jsArg(m.id)})">Edit</button>
+              <button class="btn btn-dark" style="padding:5px 12px; min-height:32px; font-size:0.78rem;" onclick="confirmDeleteMember(${jsArg(m.id)})">Hapus</button>
+            ` : '<span style="font-size:0.76rem; color:var(--text-muted);">Hanya baca</span>'}
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function renderDailyClassGrid() {
+      const q = (document.getElementById('classSearchInput').value || '').toLowerCase();
+      const container = document.getElementById('dailyClassColumns');
+      const summaries = appState.classSummaries.filter(c => c.name.toLowerCase().includes(q));
+
+      if (summaries.length === 0) {
+        container.innerHTML = `<div style="grid-column:1 / -1; text-align:center; padding:32px 12px; color:var(--text-muted); font-size:0.86rem;">Belum ada kelas dengan siswa aktif. Tambahkan data siswa terlebih dahulu.</div>`;
+        return;
+      }
+
+      const grades = [...new Set(summaries.map(c => c.grade))];
+      container.innerHTML = grades.map(g => {
+        const items = summaries.filter(c => c.grade === g);
+        return `
+          <div>
+            <div class="class-col-title">Siswa Kelas ${escapeHTML(g)}</div>
+            ${items.map(c => `
+              <div class="class-row-card" onclick="openClassDetailModal(${jsArg(c.name)})">
+                <strong>${escapeHTML(c.name)}</strong>
+                <div class="class-counts tabular">
+                  <span style="color:var(--success);" title="Hadir">${c.hadir}</span>
+                  <span style="color:var(--warning);" title="Izin/Sakit">${c.izin}</span>
+                  <span style="color:var(--danger);" title="Alpa">${c.alpa}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderAttendanceToday() {
+      const tbody = document.getElementById('attendanceTodayBody');
+      const label = document.getElementById('attendanceTodayLabel');
+      const logs = todayLogs().sort((a, b) => {
+        const am = findMember(a.member_id).full_name || '';
+        const bm = findMember(b.member_id).full_name || '';
+        return am.localeCompare(bm);
+      });
+      label.textContent = `${logs.length} catatan • ${formatDateID(todayJakarta())}`;
+
+      if (logs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Belum ada presensi tercatat hari ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = logs.map(a => {
+        const m = findMember(a.member_id);
+        const pill = a.status === 'Hadir' ? 'pill-success' : a.status === 'Terlambat' ? 'pill-warning' : a.status === 'Alpa' ? 'pill-danger' : 'pill-primary';
+        return `
+          <tr>
+            <td><strong>${escapeHTML(m.full_name || 'Anggota')}</strong></td>
+            <td>${escapeHTML(m.class_name || ROLE_LABEL[m.role] || '-')}</td>
+            <td class="tabular">${escapeHTML(a.check_in_time ? timeLabel(a.check_in_time) : '-')}</td>
+            <td class="tabular">${escapeHTML(a.check_out_time ? timeLabel(a.check_out_time) : '-')}</td>
+            <td><span class="pill ${pill}">${escapeHTML(a.status)}</span></td>
+            <td style="font-size:0.78rem; color:var(--text-muted);">${escapeHTML(a.verification_method || '-')}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderScheduleAdmin() {
+      const box = document.getElementById('scheduleAdminList');
+      if (appState.schedules.length === 0) {
+        box.innerHTML = `<p style="font-size:0.84rem; color:var(--text-muted);">Belum ada jadwal kegiatan. Tambahkan lewat formulir di atas.</p>`;
+        return;
+      }
+      const isAdmin = currentMember && currentMember.role === 'admin';
+      const days = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      box.innerHTML = days.map(day => {
+        const items = appState.schedules.filter(s => s.day_name === day);
+        if (items.length === 0) return '';
+        return `
+          <div style="margin-bottom:12px;">
+            <div style="font-size:0.8rem; font-weight:800; color:var(--primary); margin-bottom:6px;">${day}</div>
+            ${items.map(item => `
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--border); font-size:0.84rem;">
+                <div>
+                  <strong>${escapeHTML(item.title)}</strong>
+                  <div style="font-size:0.76rem; color:var(--text-muted);">${escapeHTML(String(item.start_time).slice(0, 5))}${item.end_time ? ' - ' + escapeHTML(String(item.end_time).slice(0, 5)) : ''} • ${escapeHTML(item.audience || 'Seluruh Siswa')}</div>
+                </div>
+                ${isAdmin ? `<button class="btn btn-dark" style="padding:4px 10px; min-height:30px; font-size:0.74rem;" onclick="deleteSchedule(${jsArg(item.id)})">Hapus</button>` : ''}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }).join('') || `<p style="font-size:0.84rem; color:var(--text-muted);">Belum ada jadwal kegiatan.</p>`;
+    }
+
+    async function addSchedule(e) {
+      e.preventDefault();
+      if (!currentMember || currentMember.role !== 'admin') {
+        showToast('Hanya admin sekolah yang boleh mengubah jadwal.');
+        return;
+      }
+      try {
+        const { error } = await supabaseClient.from('daily_schedules').insert([{
+          day_name: document.getElementById('schDay').value,
+          start_time: document.getElementById('schStart').value,
+          end_time: document.getElementById('schEnd').value || null,
+          title: document.getElementById('schTitle').value.trim(),
+          audience: document.getElementById('schAudience').value.trim() || 'Seluruh Siswa',
+          sort_order: 1
+        }]);
+        if (error) throw error;
+        document.getElementById('schTitle').value = '';
+        await refreshAndRender();
+        showToast('Jadwal kegiatan ditambahkan.');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal menambah jadwal: ${err.message || err}`);
+      }
+    }
+
+    async function deleteSchedule(id) {
+      try {
+        const { error } = await supabaseClient.from('daily_schedules').delete().eq('id', id);
+        if (error) throw error;
+        await refreshAndRender();
+        showToast('Jadwal kegiatan dihapus.');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal menghapus jadwal: ${err.message || err}`);
+      }
+    }
+
+    function openClassDetailModal(name) {
+      const c = appState.classSummaries.find(x => x.name === name);
+      if (!c) return;
+      document.getElementById('infoModalTitle').textContent = `Detail Presensi ${c.name}`;
+      document.getElementById('infoModalBody').innerHTML = `
+        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center; margin-bottom:14px;">
+          <div style="background:var(--success-soft); padding:12px; border-radius:12px;"><strong style="font-size:1.3rem; color:#047857;">${c.hadir}</strong><div style="font-size:0.78rem;">Hadir</div></div>
+          <div style="background:var(--warning-soft); padding:12px; border-radius:12px;"><strong style="font-size:1.3rem; color:#B45309;">${c.izin}</strong><div style="font-size:0.78rem;">Izin/Sakit</div></div>
+          <div style="background:var(--danger-soft); padding:12px; border-radius:12px;"><strong style="font-size:1.3rem; color:#B91C1C;">${c.alpa}</strong><div style="font-size:0.78rem;">Alpa</div></div>
+        </div>
+        <p style="font-size:0.84rem; color:var(--text-secondary);">${c.total} siswa terdaftar di kelas ini. Angka di atas dihitung dari presensi hari ini.</p>
+      `;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function findMember(id) {
+      return appState.members.find(m => m.id === id) || {};
+    }
+
+    function renderLeaveRequests() {
+      const tbody = document.getElementById('leaveRequestsBody');
+      const pendingCount = appState.leaves.filter(l => l.approval_status === 'Menunggu').length;
+      const badge = document.getElementById('pendingLeaveBadge');
+      badge.textContent = pendingCount;
+      badge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
+
+      if (appState.leaves.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">Belum ada pengajuan izin.</td></tr>`;
+        return;
+      }
+
+      const isStaff = currentMember && currentMember.role !== 'siswa';
+      tbody.innerHTML = appState.leaves.map(lv => {
+        const member = findMember(lv.member_id);
+        const pillCls = lv.approval_status === 'Disetujui' ? 'pill-success' : lv.approval_status === 'Ditolak' ? 'pill-danger' : 'pill-warning';
+        return `
+          <tr>
+            <td class="tabular">${escapeHTML(formatDateID(lv.leave_date))}</td>
+            <td><strong>${escapeHTML(member.full_name || 'Anggota')}</strong></td>
+            <td>${escapeHTML(member.class_name || '-')}</td>
+            <td><span class="pill pill-primary">${escapeHTML(lv.leave_type)}</span></td>
+            <td>${escapeHTML(lv.reason)}</td>
+            <td><span class="pill ${pillCls}">${escapeHTML(lv.approval_status)}</span></td>
+            <td style="text-align:right; white-space:nowrap;">
+              ${lv.approval_status === 'Menunggu' && isStaff ? `
+                <button class="btn btn-success" style="padding:5px 11px; min-height:32px; font-size:0.78rem;" onclick="resolveLeave(${jsArg(lv.id)}, 'Disetujui')">Setujui</button>
+                <button class="btn btn-danger" style="padding:5px 11px; min-height:32px; font-size:0.78rem;" onclick="resolveLeave(${jsArg(lv.id)}, 'Ditolak')">Tolak</button>
+              ` : '<span style="font-size:0.78rem; color:var(--text-muted);">Selesai</span>'}
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function resolveLeave(id, status) {
+      try {
+        const { error } = await supabaseClient.rpc('review_leave', { p_id: id, p_status: status });
+        if (error) throw error;
+        await refreshAndRender();
+        showToast(`Pengajuan izin telah ${status.toLowerCase()}.`);
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal memproses izin: ${err.message || err}`);
+      }
+    }
+
+    function renderCalendarGrid() {
+      const grid = document.getElementById('calendarMonthsGrid');
+      const now = new Date();
+      const months = Array.from({ length: 6 }, (_, i) => {
+        const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
+        return { year: d.getFullYear(), month: d.getMonth() };
+      });
+
+      grid.innerHTML = months.map(({ year, month: mIdx }) => {
+        const daysInMonth = new Date(year, mIdx + 1, 0).getDate();
+        const firstDow = new Date(year, mIdx, 1).getDay();
+        const leading = (firstDow + 6) % 7;
+
+        let cells = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map(d => `<span class="dow">${d}</span>`).join('');
+        for (let i = 0; i < leading; i++) cells += '<span></span>';
+        for (let d = 1; d <= daysInMonth; d++) {
+          const dow = new Date(year, mIdx, d).getDay();
+          const iso = `${year}-${String(mIdx + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+          const ev = appState.events.find(e => String(e.event_date).slice(0, 10) === iso);
+          const isWknd = dow === 0 || dow === 6;
+          cells += `<span class="cal-day ${isWknd ? 'weekend' : ''} ${ev ? 'event' : ''}" title="${ev ? escapeHTML(ev.title) : ''}">${d}</span>`;
+        }
+
+        const evList = appState.events
+          .filter(e => String(e.event_date).slice(0, 7) === `${year}-${String(mIdx + 1).padStart(2, '0')}`)
+          .map(e => `<div style="font-size:0.74rem; color:var(--primary); font-weight:700; margin-top:8px;">&bull; ${formatDateID(e.event_date)}: ${escapeHTML(e.title)}</div>`)
+          .join('');
+
+        return `
+          <div class="mini-month">
+            <h4>${MONTH_NAMES[mIdx]} ${year}</h4>
+            <div class="cal-days-grid">${cells}</div>
+            ${evList}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // CRUD AKUN & PENGATURAN
+    // =========================================================================
+    function openMemberModal(id = '') {
+      document.getElementById('editMemberId').value = id;
+      if (id) {
+        const m = findMember(id);
+        document.getElementById('memberModalTitle').textContent = 'Edit Data Akun';
+        document.getElementById('formMemberRole').value = m.role;
+        document.getElementById('formMemberName').value = m.full_name || '';
+        document.getElementById('formMemberNisn').value = m.nisn || '';
+        document.getElementById('formMemberNik').value = m.nik || '';
+        document.getElementById('formMemberClass').value = m.class_name || '';
+        document.getElementById('formMemberDept').value = m.department || '';
+        document.getElementById('formMemberEmail').value = m.email || '';
+        document.getElementById('formMemberPhone').value = m.phone || '';
+      } else {
+        document.getElementById('memberModalTitle').textContent = 'Tambah Data Akun Baru';
+        document.getElementById('formMemberRole').value = currentMemberRoleFilter;
+        ['formMemberName', 'formMemberNisn', 'formMemberNik', 'formMemberClass', 'formMemberDept', 'formMemberEmail', 'formMemberPhone']
+          .forEach(fid => { document.getElementById(fid).value = ''; });
+      }
+      document.getElementById('memberModal').classList.add('open');
+    }
+
+    async function saveMemberForm(e) {
+      e.preventDefault();
+      if (!currentMember || currentMember.role !== 'admin') {
+        showToast('Hanya admin sekolah yang boleh mengubah data akun.');
+        return;
+      }
+
+      const id = document.getElementById('editMemberId').value;
+      const payload = {
+        role: document.getElementById('formMemberRole').value,
+        full_name: document.getElementById('formMemberName').value.trim(),
+        nisn: document.getElementById('formMemberNisn').value.trim() || null,
+        nik: document.getElementById('formMemberNik').value.trim() || null,
+        class_name: document.getElementById('formMemberClass').value.trim() || null,
+        department: document.getElementById('formMemberDept').value.trim() || null,
+        email: document.getElementById('formMemberEmail').value.trim().toLowerCase() || null,
+        phone: document.getElementById('formMemberPhone').value.trim() || null
+      };
+
+      try {
+        const { error } = id
+          ? await supabaseClient.from('members').update(payload).eq('id', id)
+          : await supabaseClient.from('members').insert([{ ...payload, is_active: true }]);
+        if (error) throw error;
+        closeModal('memberModal');
+        await refreshAndRender();
+        showToast(id ? 'Data akun berhasil diperbarui.' : 'Data akun baru berhasil ditambahkan.');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal menyimpan data: ${err.message || err}`);
+      }
+    }
+
+    function confirmDeleteMember(id) {
+      const m = findMember(id);
+      document.getElementById('infoModalTitle').textContent = 'Konfirmasi Hapus Akun';
+      document.getElementById('infoModalBody').innerHTML = `
+        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;">
+          Hapus data akun <strong>${escapeHTML(m.full_name || 'ini')}</strong> dari AnaHadir? Riwayat presensi akun ini juga akan terhapus.
+        </p>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <button class="btn btn-outline" onclick="closeModal('infoModal')">Batal</button>
+          <button class="btn btn-danger" onclick="executeDeleteMember(${jsArg(id)})">Ya, Hapus Data</button>
+        </div>
+      `;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    async function executeDeleteMember(id) {
+      try {
+        const { error } = await supabaseClient.from('members').delete().eq('id', id);
+        if (error) throw error;
+        closeModal('infoModal');
+        await refreshAndRender();
+        showToast('Data akun berhasil dihapus.');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal menghapus akun: ${err.message || err}`);
+      }
+    }
+
+    function openShiftModal(target) {
+      const s = appState.school;
+      const map = {
+        student: ['Jadwal Masuk Siswa', s.student_in, s.student_out],
+        teacher: ['Jadwal Masuk Guru', s.teacher_in, s.teacher_out],
+        staff: ['Jadwal Masuk Karyawan', s.staff_in, s.staff_out]
+      };
+      document.getElementById('editShiftTarget').value = target;
+      document.getElementById('shiftModalTitle').textContent = map[target][0];
+      document.getElementById('editShiftIn').value = String(map[target][1] || '07:00').slice(0, 5);
+      document.getElementById('editShiftOut').value = String(map[target][2] || '15:00').slice(0, 5);
+      document.getElementById('shiftModal').classList.add('open');
+    }
+
+    async function saveShiftForm(e) {
+      e.preventDefault();
+      if (!currentMember || currentMember.role !== 'admin') {
+        showToast('Hanya admin sekolah yang boleh mengubah jam presensi.');
+        return;
+      }
+      const target = document.getElementById('editShiftTarget').value;
+      const tin = document.getElementById('editShiftIn').value;
+      const tout = document.getElementById('editShiftOut').value;
+      const patch = {};
+      patch[`${target}_in`] = tin;
+      patch[`${target}_out`] = tout;
+
+      try {
+        const { error } = await supabaseClient.from('school_settings').update(patch).eq('id', appState.school.id);
+        if (error) throw error;
+        closeModal('shiftModal');
+        await refreshAndRender();
+        showToast('Jadwal presensi berhasil diperbarui.');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal menyimpan jadwal: ${err.message || err}`);
+      }
+    }
+
+    async function saveSchoolInfo(e) {
+      e.preventDefault();
+      if (!currentMember || currentMember.role !== 'admin') {
+        showToast('Hanya admin sekolah yang boleh mengubah informasi sekolah.');
+        return;
+      }
+      const latRaw = document.getElementById('cfgLat').value.trim();
+      const lngRaw = document.getElementById('cfgLng').value.trim();
+      const patch = {
+        school_name: document.getElementById('cfgSchoolName').value.trim(),
+        npsn: document.getElementById('cfgNpsn').value.trim(),
+        headmaster: document.getElementById('cfgHeadmaster').value.trim(),
+        address: document.getElementById('cfgAddress').value.trim(),
+        geofence_radius_m: Number(document.getElementById('cfgRadius').value) || 100,
+        school_lat: latRaw === '' ? null : Number(latRaw),
+        school_lng: lngRaw === '' ? null : Number(lngRaw)
+      };
+
+      try {
+        const { error } = await supabaseClient.from('school_settings').update(patch).eq('id', appState.school.id);
+        if (error) throw error;
+        await refreshAndRender();
+        showToast('Informasi sekolah berhasil diperbarui.');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal menyimpan: ${err.message || err}`);
+      }
+    }
+
+    function openEventModal() {
+      document.getElementById('infoModalTitle').textContent = 'Tambah Agenda Kalender Sekolah';
+      document.getElementById('infoModalBody').innerHTML = `
+        <form class="form-grid" onsubmit="addCalendarEvent(event)">
+          <div class="form-field">
+            <label for="evDate">Tanggal Agenda</label>
+            <input type="date" class="input" id="evDate" required />
+          </div>
+          <div class="form-field">
+            <label for="evTitle">Nama Agenda</label>
+            <input type="text" class="input" id="evTitle" placeholder="Contoh: Penilaian Tengah Semester" required />
+          </div>
+          <button type="submit" class="btn btn-primary">Simpan Agenda</button>
+        </form>
+      `;
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    async function addCalendarEvent(e) {
+      e.preventDefault();
+      if (!currentMember || currentMember.role !== 'admin') {
+        showToast('Hanya admin sekolah yang boleh menambah agenda.');
+        return;
+      }
+      try {
+        const { error } = await supabaseClient.from('academic_events').insert([{
+          event_date: document.getElementById('evDate').value,
+          title: document.getElementById('evTitle').value.trim()
+        }]);
+        if (error) throw error;
+        closeModal('infoModal');
+        await refreshAndRender();
+        showToast('Agenda sekolah ditambahkan ke kalender.');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal menambah agenda: ${err.message || err}`);
+      }
+    }
+
+    function exportMembersCSV() {
+      const rows = [['No', 'Peran', 'Nama', 'NISN/NIP', 'NIK', 'Kelas', 'Jurusan', 'Email']];
+      appState.members.forEach((m, i) => rows.push([i + 1, m.role, m.full_name, m.nisn, m.nik, m.class_name, m.department, m.email]));
+      downloadCSV(rows, 'anahadir-data-akun.csv');
+    }
+
+    function exportAttendanceCSV() {
+      const rows = [['Tanggal', 'Nama', 'Kelas', 'Masuk', 'Pulang', 'Status']];
+      appState.attendance.slice(0, 2000).forEach(a => {
+        const m = findMember(a.member_id);
+        rows.push([a.attendance_date, m.full_name || '-', m.class_name || '-', a.check_in_time || '-', a.check_out_time || '-', a.status]);
+      });
+      downloadCSV(rows, 'anahadir-rekap-presensi.csv');
+    }
+
+    function downloadCSV(rows, filename) {
+      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+    }
+
+    // =========================================================================
+    // NAVIGASI
+    // =========================================================================
     function showAdminView(viewId) {
       document.querySelectorAll('#adminPortal main > section').forEach(sec => sec.classList.add('hidden'));
       document.getElementById(`view-${viewId}`).classList.remove('hidden');
@@ -2275,452 +3180,8 @@
     }
 
     // =========================================================================
-    // RENDER ADMIN DASHBOARD, CRUD & CALENDAR
+    // PORTAL SISWA
     // =========================================================================
-    function renderAll() {
-      const s = appState.school;
-      document.getElementById('sidebarSchoolName').textContent = s.school_name;
-      document.getElementById('mSchoolName').textContent = s.school_name;
-      document.getElementById('dispStudentShift').innerHTML = `${s.student_in} &bull;&bull;&bull; ${s.student_out}`;
-      document.getElementById('dispTeacherShift').innerHTML = `${s.teacher_in} &bull;&bull;&bull; ${s.teacher_out}`;
-      document.getElementById('dispStaffShift').innerHTML = `${s.staff_in} &bull;&bull;&bull; ${s.staff_out}`;
-
-      document.getElementById('cfgSchoolName').value = s.school_name;
-      document.getElementById('cfgNpsn').value = s.npsn || '';
-      document.getElementById('cfgHeadmaster').value = s.headmaster || '';
-      document.getElementById('cfgAddress').value = s.address || '';
-      document.getElementById('cfgRadius').value = s.geofence_radius_m || 100;
-
-      const extraCheckIns = Object.values(appState.todayAttendance).filter(a => a.checkIn).length;
-      const siswaCount = 892 + extraCheckIns;
-      const totalCount = siswaCount + 27 + 18;
-      document.getElementById('kpiSiswa').textContent = siswaCount;
-      document.getElementById('kpiTotal').textContent = totalCount;
-
-      const pendingCount = appState.leaveRequests.filter(l => l.status === 'Menunggu').length;
-      const badge = document.getElementById('pendingLeaveBadge');
-      badge.textContent = pendingCount;
-      badge.style.display = pendingCount > 0 ? 'inline-block' : 'none';
-
-      renderTopRank();
-      renderMembersTable();
-      renderDailyClassGrid();
-      renderLeaveRequests();
-      renderCalendarGrid();
-      renderMobileApp();
-    }
-
-    function renderTopRank() {
-      const tbody = document.getElementById('topRankBody');
-      const students = appState.members.filter(m => m.role === 'siswa').slice(0, 5);
-      tbody.innerHTML = students.map((st, idx) => `
-        <tr>
-          <td class="tabular">${idx + 1}</td>
-          <td><strong>${escapeHTML(st.full_name)}</strong></td>
-          <td class="tabular">${escapeHTML(st.nisn)}</td>
-          <td>${escapeHTML(st.class_name)}</td>
-          <td style="text-align:right;"><span class="pill pill-success tabular">${escapeHTML(st.rate || '98.5%')}</span></td>
-        </tr>
-      `).join('');
-    }
-
-    function renderMembersTable() {
-      const q = (document.getElementById('memberSearchInput').value || '').toLowerCase();
-      const classes = [...new Set(appState.members.filter(m => m.role === currentMemberRoleFilter).map(m => m.class_name))];
-      const sel = document.getElementById('memberClassFilter');
-      const prev = sel.value;
-      sel.innerHTML = `<option value="">Semua Kelas / Unit</option>` + classes.map(c => `<option value="${escapeHTML(c)}">${escapeHTML(c)}</option>`).join('');
-      sel.value = classes.includes(prev) ? prev : '';
-
-      const filtered = appState.members.filter(m => {
-        if (m.role !== currentMemberRoleFilter) return false;
-        if (sel.value && m.class_name !== sel.value) return false;
-        if (q && !(m.full_name.toLowerCase().includes(q) || (m.nisn || '').includes(q) || (m.nik || '').includes(q))) return false;
-        return true;
-      });
-
-      const tbody = document.getElementById('membersTableBody');
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">Tidak ada data akun yang sesuai filter.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((m, idx) => `
-        <tr>
-          <td class="tabular">${idx + 1}</td>
-          <td><strong>${escapeHTML(m.full_name)}</strong></td>
-          <td class="tabular">${escapeHTML(m.nisn || '-')}</td>
-          <td class="tabular">${escapeHTML(m.nik || '-')}</td>
-          <td>${escapeHTML(m.class_name || '-')}</td>
-          <td>${escapeHTML(m.department || '-')}</td>
-          <td style="text-align:right; white-space:nowrap;">
-            <button class="btn btn-primary" style="padding:5px 12px; min-height:32px; font-size:0.78rem;" onclick="openMemberModal('${m.id}')">Edit</button>
-            <button class="btn btn-dark" style="padding:5px 12px; min-height:32px; font-size:0.78rem;" onclick="confirmDeleteMember('${m.id}', '${escapeHTML(m.full_name)}')">Hapus</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function openMemberModal(id = '') {
-      document.getElementById('editMemberId').value = id;
-      if (id) {
-        const m = appState.members.find(x => x.id === id);
-        if (!m) return;
-        document.getElementById('memberModalTitle').textContent = 'Edit Data Akun';
-        document.getElementById('formMemberRole').value = m.role;
-        document.getElementById('formMemberName').value = m.full_name;
-        document.getElementById('formMemberNisn').value = m.nisn || '';
-        document.getElementById('formMemberNik').value = m.nik || '';
-        document.getElementById('formMemberClass').value = m.class_name || '';
-        document.getElementById('formMemberDept').value = m.department || '';
-        document.getElementById('formMemberEmail').value = m.email || '';
-        document.getElementById('formMemberPhone').value = m.phone || '';
-      } else {
-        document.getElementById('memberModalTitle').textContent = 'Tambah Data Akun Baru';
-        document.getElementById('formMemberRole').value = currentMemberRoleFilter;
-        document.getElementById('formMemberName').value = '';
-        document.getElementById('formMemberNisn').value = '';
-        document.getElementById('formMemberNik').value = '';
-        document.getElementById('formMemberClass').value = '';
-        document.getElementById('formMemberDept').value = '';
-        document.getElementById('formMemberEmail').value = '';
-        document.getElementById('formMemberPhone').value = '';
-      }
-      document.getElementById('memberModal').classList.add('open');
-    }
-
-    async function saveMemberForm(e) {
-      e.preventDefault();
-      const id = document.getElementById('editMemberId').value;
-      const payload = {
-        role: document.getElementById('formMemberRole').value,
-        full_name: document.getElementById('formMemberName').value.trim(),
-        nisn: document.getElementById('formMemberNisn').value.trim(),
-        nik: document.getElementById('formMemberNik').value.trim(),
-        class_name: document.getElementById('formMemberClass').value.trim(),
-        department: document.getElementById('formMemberDept').value.trim(),
-        email: document.getElementById('formMemberEmail').value.trim(),
-        phone: document.getElementById('formMemberPhone').value.trim(),
-        religion: 'Islam',
-        address: appState.school.address,
-        rate: '98.0%'
-      };
-
-      if (id) {
-        const idx = appState.members.findIndex(m => m.id === id);
-        if (idx > -1) appState.members[idx] = { ...appState.members[idx], ...payload };
-        if (isSupabaseOnline && supabaseClient) {
-          await supabaseClient.from('members').update({
-            role: payload.role, full_name: payload.full_name, nisn: payload.nisn,
-            nik: payload.nik, class_name: payload.class_name, department: payload.department,
-            email: payload.email, phone: payload.phone
-          }).eq('id', id);
-        }
-        showToast('Data akun berhasil diperbarui');
-      } else {
-        const newId = crypto.randomUUID ? crypto.randomUUID() : 'm-' + Date.now();
-        appState.members.unshift({ id: newId, ...payload });
-        if (isSupabaseOnline && supabaseClient) {
-          await supabaseClient.from('members').insert([{
-            role: payload.role, full_name: payload.full_name, nisn: payload.nisn,
-            nik: payload.nik, class_name: payload.class_name, department: payload.department,
-            email: payload.email, phone: payload.phone
-          }]);
-        }
-        showToast('Akun baru berhasil ditambahkan');
-      }
-
-      saveLocalState();
-      closeModal('memberModal');
-      renderAll();
-    }
-
-    function confirmDeleteMember(id, name) {
-      document.getElementById('infoModalTitle').textContent = 'Konfirmasi Hapus Akun';
-      document.getElementById('infoModalBody').innerHTML = `
-        <p style="font-size:0.88rem; color:var(--text-secondary); margin-bottom:16px;">
-          Apakah Anda yakin ingin menghapus data akun <strong>${name}</strong> dari sistem AnaHadir?
-        </p>
-        <div style="display:flex; justify-content:flex-end; gap:10px;">
-          <button class="btn btn-outline" onclick="closeModal('infoModal')">Batal</button>
-          <button class="btn btn-danger" onclick="executeDeleteMember('${id}')">Ya, Hapus Data</button>
-        </div>
-      `;
-      document.getElementById('infoModal').classList.add('open');
-    }
-
-    async function executeDeleteMember(id) {
-      appState.members = appState.members.filter(m => m.id !== id);
-      if (isSupabaseOnline && supabaseClient) {
-        await supabaseClient.from('members').delete().eq('id', id);
-      }
-      saveLocalState();
-      closeModal('infoModal');
-      renderAll();
-      showToast('Data akun berhasil dihapus');
-    }
-
-    function renderDailyClassGrid() {
-      const q = (document.getElementById('classSearchInput').value || '').toLowerCase();
-      const grades = ['10', '11', '12'];
-      const container = document.getElementById('dailyClassColumns');
-
-      container.innerHTML = grades.map(g => {
-        const items = appState.classSummaries.filter(c => c.grade === g && c.name.toLowerCase().includes(q));
-        return `
-          <div>
-            <div class="class-col-title">Siswa Kelas ${g}</div>
-            ${items.map(c => `
-              <div class="class-row-card" onclick="openClassDetailModal('${escapeHTML(c.name)}', ${c.hadir}, ${c.izin}, ${c.alpa})">
-                <strong>${escapeHTML(c.name)}</strong>
-                <div class="class-counts tabular">
-                  <span style="color:var(--success);" title="Hadir">${c.hadir}</span>
-                  <span style="color:var(--warning);" title="Izin/Sakit">${c.izin}</span>
-                  <span style="color:var(--danger);" title="Alpa">${c.alpa}</span>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openClassDetailModal(name, hadir, izin, alpa) {
-      document.getElementById('infoModalTitle').textContent = `Detail Presensi ${name}`;
-      document.getElementById('infoModalBody').innerHTML = `
-        <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; text-align:center; margin-bottom:14px;">
-          <div style="background:var(--success-soft); padding:12px; border-radius:12px;"><strong style="font-size:1.3rem; color:#047857;">${hadir}</strong><div style="font-size:0.78rem;">Hadir</div></div>
-          <div style="background:var(--warning-soft); padding:12px; border-radius:12px;"><strong style="font-size:1.3rem; color:#B45309;">${izin}</strong><div style="font-size:0.78rem;">Izin/Sakit</div></div>
-          <div style="background:var(--danger-soft); padding:12px; border-radius:12px;"><strong style="font-size:1.3rem; color:#B91C1C;">${alpa}</strong><div style="font-size:0.78rem;">Alpa</div></div>
-        </div>
-        <p style="font-size:0.84rem; color:var(--text-secondary);">Sinkronisasi real-time dengan perangkat mobile siswa kelas ${escapeHTML(name)}.</p>
-      `;
-      document.getElementById('infoModal').classList.add('open');
-    }
-
-    function renderLeaveRequests() {
-      const tbody = document.getElementById('leaveRequestsBody');
-      if (appState.leaveRequests.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--text-muted);">Belum ada pengajuan izin masuk.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = appState.leaveRequests.map(lv => {
-        const pillCls = lv.status === 'Disetujui' ? 'pill-success' : lv.status === 'Ditolak' ? 'pill-danger' : 'pill-warning';
-        return `
-          <tr>
-            <td class="tabular">${escapeHTML(lv.date)}</td>
-            <td><strong>${escapeHTML(lv.studentName)}</strong></td>
-            <td>${escapeHTML(lv.className)}</td>
-            <td><span class="pill pill-primary">${escapeHTML(lv.type)}</span></td>
-            <td>${escapeHTML(lv.reason)}</td>
-            <td><span class="pill ${pillCls}">${escapeHTML(lv.status)}</span></td>
-            <td style="text-align:right; white-space:nowrap;">
-              ${lv.status === 'Menunggu' ? `
-                <button class="btn btn-success" style="padding:5px 11px; min-height:32px; font-size:0.78rem;" onclick="resolveLeave('${lv.id}', 'Disetujui')">Setujui</button>
-                <button class="btn btn-danger" style="padding:5px 11px; min-height:32px; font-size:0.78rem;" onclick="resolveLeave('${lv.id}', 'Ditolak')">Tolak</button>
-              ` : '<span style="font-size:0.78rem; color:var(--text-muted);">Selesai</span>'}
-            </td>
-          </tr>
-        `;
-      }).join('');
-    }
-
-    async function resolveLeave(id, status) {
-      const lv = appState.leaveRequests.find(x => x.id === id);
-      if (!lv) return;
-      lv.status = status;
-
-      appState.notifications.unshift({
-        id: 'n-' + Date.now(),
-        memberId: lv.memberId,
-        category: 'Izin',
-        title: `Pengajuan ${lv.type} ${status}`,
-        message: `Pengajuan ${lv.type.toLowerCase()} pada ${lv.date} telah ${status.toLowerCase()} oleh admin sekolah.`,
-        date: 'Hari Ini'
-      });
-
-      if (isSupabaseOnline && supabaseClient) {
-        await supabaseClient.from('leave_requests').update({ approval_status: status }).eq('id', id);
-      }
-
-      saveLocalState();
-      renderAll();
-      showToast(`Pengajuan ${lv.studentName} telah ${status.toLowerCase()}`);
-    }
-
-    function openShiftModal(target) {
-      document.getElementById('editShiftTarget').value = target;
-      const map = {
-        student: ['Jadwal Masuk Siswa', appState.school.student_in, appState.school.student_out],
-        teacher: ['Jadwal Masuk Guru', appState.school.teacher_in, appState.school.teacher_out],
-        staff: ['Jadwal Masuk Karyawan', appState.school.staff_in, appState.school.staff_out]
-      };
-      document.getElementById('shiftModalTitle').textContent = map[target][0];
-      document.getElementById('editShiftIn').value = map[target][1];
-      document.getElementById('editShiftOut').value = map[target][2];
-      document.getElementById('shiftModal').classList.add('open');
-    }
-
-    function saveShiftForm(e) {
-      e.preventDefault();
-      const target = document.getElementById('editShiftTarget').value;
-      const tin = document.getElementById('editShiftIn').value;
-      const tout = document.getElementById('editShiftOut').value;
-      appState.school[`${target}_in`] = tin;
-      appState.school[`${target}_out`] = tout;
-      saveLocalState();
-      closeModal('shiftModal');
-      renderAll();
-      showToast('Jadwal masuk berhasil diperbarui & disinkronkan ke Mobile');
-    }
-
-    function renderCalendarGrid() {
-      const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni'];
-      const daysInMonth = [31, 28, 31, 30, 31, 30];
-      const grid = document.getElementById('calendarMonthsGrid');
-
-      grid.innerHTML = months.map((mName, mIdx) => {
-        let cells = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map(d => `<span class="dow">${d}</span>`).join('');
-        for (let d = 1; d <= daysInMonth[mIdx]; d++) {
-          const ev = appState.events.find(e => e.month === mIdx && e.day === d);
-          const isWknd = (d % 7 === 6 || d % 7 === 0);
-          cells += `<span class="cal-day ${isWknd ? 'weekend' : ''} ${ev ? 'event' : ''}" title="${ev ? escapeHTML(ev.title) : ''}">${d}</span>`;
-        }
-        const evList = appState.events.filter(e => e.month === mIdx).map(e => `<div style="font-size:0.74rem; color:var(--primary); font-weight:700; margin-top:8px;">• Tgl ${e.day}: ${escapeHTML(e.title)}</div>`).join('');
-        return `
-          <div class="mini-month">
-            <h4>${mName}</h4>
-            <div class="cal-days-grid">${cells}</div>
-            ${evList}
-          </div>
-        `;
-      }).join('');
-    }
-
-    function openEventModal() {
-      document.getElementById('infoModalTitle').textContent = 'Tambah Agenda Kalender Sekolah';
-      document.getElementById('infoModalBody').innerHTML = `
-        <form class="form-grid" onsubmit="addCalendarEvent(event)">
-          <div class="form-field">
-            <label>Bulan (Semester Genap)</label>
-            <select class="select" id="evMonth">
-              <option value="0">Januari</option><option value="1">Februari</option><option value="2">Maret</option>
-              <option value="3">April</option><option value="4">Mei</option><option value="5">Juni</option>
-            </select>
-          </div>
-          <div class="form-field">
-            <label>Tanggal (1 - 30)</label>
-            <input type="number" class="input" id="evDay" min="1" max="30" value="15" required />
-          </div>
-          <div class="form-field">
-            <label>Nama Agenda</label>
-            <input type="text" class="input" id="evTitle" placeholder="Contoh: Penilaian Tengah Semester" required />
-          </div>
-          <button type="submit" class="btn btn-primary">Simpan Agenda</button>
-        </form>
-      `;
-      document.getElementById('infoModal').classList.add('open');
-    }
-
-    function addCalendarEvent(e) {
-      e.preventDefault();
-      appState.events.push({
-        month: Number(document.getElementById('evMonth').value),
-        day: Number(document.getElementById('evDay').value),
-        title: document.getElementById('evTitle').value.trim()
-      });
-      saveLocalState();
-      closeModal('infoModal');
-      renderCalendarGrid();
-      showToast('Agenda sekolah ditambahkan ke kalender');
-    }
-
-    function saveSchoolInfo(e) {
-      e.preventDefault();
-      appState.school.school_name = document.getElementById('cfgSchoolName').value.trim();
-      appState.school.npsn = document.getElementById('cfgNpsn').value.trim();
-      appState.school.headmaster = document.getElementById('cfgHeadmaster').value.trim();
-      appState.school.address = document.getElementById('cfgAddress').value.trim();
-      appState.school.geofence_radius_m = Number(document.getElementById('cfgRadius').value);
-      saveLocalState();
-      renderAll();
-      showToast('Informasi sekolah berhasil diperbarui');
-    }
-
-    function exportMembersCSV() {
-      const rows = [['No', 'Peran', 'Nama', 'NISN/NIP', 'NIK', 'Kelas', 'Jurusan']];
-      appState.members.forEach((m, i) => rows.push([i + 1, m.role, m.full_name, m.nisn, m.nik, m.class_name, m.department]));
-      downloadCSV(rows, 'anahadir-data-akun.csv');
-    }
-
-    function exportAttendanceCSV() {
-      const rows = [['Kelas', 'Hadir', 'Izin/Sakit', 'Alpa']];
-      appState.classSummaries.forEach(c => rows.push([c.name, c.hadir, c.izin, c.alpa]));
-      downloadCSV(rows, 'anahadir-rekap-presensi.csv');
-    }
-
-    function downloadCSV(rows, filename) {
-      const csv = rows.map(r => r.map(v => `"${String(v ?? '').replace(/"/g, '""')}"`).join(',')).join('\n');
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = filename;
-      a.click();
-    }
-
-    // =========================================================================
-    // MOBILE STUDENT APP LOGIC
-    // =========================================================================
-    function renderMobileApp() {
-      const students = appState.members.filter(m => m.role === 'siswa');
-      const sel = document.getElementById('mActiveStudentSelect');
-      sel.innerHTML = students.map(s => `<option value="${s.id}" ${s.id === appState.activeStudentId ? 'selected' : ''}>${escapeHTML(s.full_name.split(' ')[0])}</option>`).join('');
-
-      const active = students.find(s => s.id === appState.activeStudentId) || students[0];
-      if (!active) return;
-      appState.activeStudentId = active.id;
-
-      const initials = active.full_name.split(' ').slice(0, 2).map(w => w[0]).join('').toUpperCase();
-      document.getElementById('mStudentName').textContent = active.full_name;
-      document.getElementById('mStudentNisn').textContent = `NISN : ${active.nisn || '-'}`;
-      document.getElementById('mStudentClass').textContent = active.class_name || '-';
-      document.getElementById('mStudentInitials').textContent = initials;
-      document.getElementById('checkInStudentLabel').textContent = `${active.full_name} (${active.class_name})`;
-
-      document.getElementById('mShiftIn').textContent = `${appState.school.student_in} WIB`;
-      document.getElementById('mShiftOut').textContent = `${appState.school.student_out} WIB`;
-      document.getElementById('mActIn').textContent = `${appState.school.student_in} WIB`;
-      document.getElementById('mActOut').textContent = `${appState.school.student_out} WIB`;
-
-      const log = appState.todayAttendance[active.id];
-      const statusEl = document.getElementById('mCheckInStatusText');
-      if (log && log.checkIn) {
-        statusEl.innerHTML = `<span style="color:${log.isLate ? '#B45309' : '#047857'};">Hari ini Anda masuk pukul <strong>${log.checkIn} WIB</strong> (${log.isLate ? 'Terlambat' : 'Tepat Waktu'})${log.checkOut ? ` • Pulang pukul <strong>${log.checkOut} WIB</strong>` : ''}</span>`;
-      } else {
-        statusEl.textContent = 'Belum melakukan presensi masuk hari ini. Ketuk tombol Presensi di bawah.';
-      }
-
-      document.getElementById('mProfAvatar').textContent = initials;
-      document.getElementById('mProfName').textContent = active.full_name;
-      document.getElementById('mProfSub').textContent = `${active.class_name} • ${appState.school.school_name}`;
-      document.getElementById('mProfEmail').textContent = active.email || '-';
-      document.getElementById('mProfPhone').textContent = active.phone || '-';
-      document.getElementById('mProfReligion').textContent = active.religion || 'Islam';
-      document.getElementById('mProfNisn').textContent = active.nisn || '-';
-      document.getElementById('mProfNik').textContent = active.nik || '-';
-      document.getElementById('mProfAddress').textContent = active.address || '-';
-
-      renderMobileSchedule();
-      renderMobileNotifications();
-    }
-
-    function switchActiveStudent(id) {
-      appState.activeStudentId = id;
-      saveLocalState();
-      renderMobileApp();
-    }
-
     function switchMobileTab(tab) {
       ['beranda', 'aktivitas', 'notifikasi', 'profil'].forEach(t => {
         document.getElementById(`m-tab-${t}`).classList.toggle('hidden', t !== tab);
@@ -2728,6 +3189,55 @@
       document.querySelectorAll('.m-nav-btn[data-mtab]').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.mtab === tab);
       });
+    }
+
+    function renderMobileApp() {
+      if (!currentMember) return;
+      const me = currentMember;
+      const s = appState.school;
+      const today = todayJakarta();
+
+      document.getElementById('mTodayDate').textContent = formatDayID(today);
+      document.getElementById('mStudentName').textContent = me.full_name || '-';
+      document.getElementById('mStudentNisn').textContent = `NISN : ${me.nisn || '-'}`;
+      document.getElementById('mStudentClass').textContent = me.class_name || '-';
+      document.getElementById('mStudentInitials').textContent = initialsOf(me.full_name);
+      document.getElementById('checkInStudentLabel').textContent = `${me.full_name} (${me.class_name || '-'})`;
+
+      document.getElementById('mShiftIn').textContent = timeLabel(s.student_in);
+      document.getElementById('mShiftOut').textContent = timeLabel(s.student_out);
+      document.getElementById('mActIn').textContent = timeLabel(s.student_in);
+      document.getElementById('mActOut').textContent = timeLabel(s.student_out);
+
+      const log = appState.attendance.find(a => a.member_id === me.id && a.attendance_date === today);
+      const statusEl = document.getElementById('mCheckInStatusText');
+      if (log && log.check_in_time) {
+        const late = log.status === 'Terlambat';
+        statusEl.innerHTML = `<span style="color:${late ? '#B45309' : '#047857'};">Hari ini masuk pukul <strong>${escapeHTML(timeLabel(log.check_in_time))}</strong> (${late ? 'Terlambat' : 'Tepat waktu'})${log.check_out_time ? ` &bull; Pulang pukul <strong>${escapeHTML(timeLabel(log.check_out_time))}</strong>` : ''}</span>`;
+      } else if (log) {
+        statusEl.innerHTML = `<span style="color:#B45309;">Hari ini tercatat <strong>${escapeHTML(log.status)}</strong>.</span>`;
+      } else {
+        statusEl.textContent = 'Belum melakukan presensi masuk hari ini.';
+      }
+
+      document.getElementById('mProfAvatar').textContent = initialsOf(me.full_name);
+      document.getElementById('mProfName').textContent = me.full_name || '-';
+      document.getElementById('mProfSub').textContent = `${me.class_name || '-'} • ${s.school_name || 'Sekolah'}`;
+      document.getElementById('mProfEmail').textContent = me.email || '-';
+      document.getElementById('mProfPhone').textContent = me.phone || '-';
+      document.getElementById('mProfReligion').textContent = me.religion || '-';
+      document.getElementById('mProfNisn').textContent = me.nisn || '-';
+      document.getElementById('mProfNik').textContent = me.nik || '-';
+      document.getElementById('mProfAddress').textContent = me.address || '-';
+
+      const pillDays = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'];
+      if (!pillDays.includes(selectedScheduleDay)) selectedScheduleDay = 'Senin';
+      document.querySelectorAll('#mDayPills .m-day-pill').forEach(btn => {
+        btn.classList.toggle('active', btn.textContent.trim() === selectedScheduleDay);
+      });
+
+      renderMobileSchedule();
+      renderMobileNotifications();
     }
 
     function selectScheduleDay(day) {
@@ -2740,16 +3250,21 @@
 
     function renderMobileSchedule() {
       document.getElementById('mSelectedDayLabel').textContent = `Jadwal ${selectedScheduleDay}`;
-      const list = appState.schedules[selectedScheduleDay] || [];
-      document.getElementById('mScheduleTimeline').innerHTML = list.map(item => `
+      const list = appState.schedules.filter(item => item.day_name === selectedScheduleDay);
+      const box = document.getElementById('mScheduleTimeline');
+      if (list.length === 0) {
+        box.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.84rem;">Belum ada jadwal untuk hari ${escapeHTML(selectedScheduleDay)}.</div>`;
+        return;
+      }
+      box.innerHTML = list.map(item => `
         <div class="m-timeline-item">
           <div class="m-timeline-dot"></div>
           <div style="flex:1;">
-            <div class="tabular" style="font-size:0.76rem; font-weight:800; color:var(--primary); margin-bottom:4px;">${escapeHTML(item.time)}</div>
+            <div class="tabular" style="font-size:0.76rem; font-weight:800; color:var(--primary); margin-bottom:4px;">${escapeHTML(timeLabel(item.start_time))}</div>
             <div class="m-timeline-card">
               <strong style="display:block; font-size:0.88rem;">${escapeHTML(item.title)}</strong>
-              <small style="color:var(--text-muted);">${escapeHTML(item.audience)}</small>
-              <div class="tabular" style="font-weight:800; font-size:0.85rem; margin-top:4px;">${escapeHTML(item.range)}</div>
+              <small style="color:var(--text-muted);">${escapeHTML(item.audience || 'Seluruh Siswa')}</small>
+              <div class="tabular" style="font-weight:800; font-size:0.85rem; margin-top:4px;">${escapeHTML(String(item.start_time).slice(0, 5))} - ${escapeHTML(item.end_time ? String(item.end_time).slice(0, 5) : 'selesai')}</div>
             </div>
           </div>
         </div>
@@ -2764,14 +3279,10 @@
     }
 
     function renderMobileNotifications() {
-      const items = appState.notifications.filter(n => {
-        if (n.memberId !== appState.activeStudentId) return false;
-        if (selectedNotifFilter !== 'Semua' && n.category !== selectedNotifFilter) return false;
-        return true;
-      });
+      const items = appState.notifications.filter(n => selectedNotifFilter === 'Semua' || n.category === selectedNotifFilter);
       const box = document.getElementById('mNotifList');
       if (items.length === 0) {
-        box.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--text-muted); font-size:0.84rem;">Tidak ada notifikasi pada kategori ini.</div>`;
+        box.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--text-muted); font-size:0.84rem;">Belum ada notifikasi${selectedNotifFilter === 'Semua' ? '' : ' pada kategori ini'}.</div>`;
         return;
       }
       box.innerHTML = items.map(n => `
@@ -2780,169 +3291,200 @@
             <strong style="display:block; font-size:0.86rem; margin-bottom:2px;">${escapeHTML(n.title)}</strong>
             <p style="font-size:0.78rem; color:var(--text-secondary);">${escapeHTML(n.message)}</p>
           </div>
-          <small style="font-size:0.68rem; color:var(--text-muted); white-space:nowrap;">${escapeHTML(n.date)}</small>
+          <small style="font-size:0.68rem; color:var(--text-muted); white-space:nowrap;">${escapeHTML(formatDateID(String(n.created_at).slice(0, 10)))}</small>
         </div>
       `).join('');
     }
 
-    function openCheckInModal() {
-      updateLiveClock();
-      document.getElementById('checkInModal').classList.add('open');
-    }
-
     function updateLiveClock() {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      const ss = String(now.getSeconds()).padStart(2, '0');
       const el = document.getElementById('liveClockDisplay');
-      if (el) el.textContent = `${hh}:${mm}:${ss} WIB`;
+      if (el) el.textContent = `${clockJakarta(true)} WIB`;
     }
     setInterval(updateLiveClock, 1000);
 
-    async function submitStudentAttendance(direction) {
-      const now = new Date();
-      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-      const id = appState.activeStudentId;
-      const existing = appState.todayAttendance[id] || {};
+    function gpsPill(text) {
+      const el = document.getElementById('gpsStatus');
+      if (el) el.textContent = text;
+    }
 
-      if (direction === 'in') {
-        const isLate = hhmm > appState.school.student_in;
-        appState.todayAttendance[id] = { ...existing, checkIn: hhmm, isLate };
-        if (isLate) {
-          appState.notifications.unshift({
-            id: 'n-' + Date.now(),
-            memberId: id,
-            category: 'Semua',
-            title: 'Anda Terlambat Hari Ini',
-            message: `Presensi masuk tercatat pukul ${hhmm} WIB (batas ${appState.school.student_in} WIB).`,
-            date: 'Hari Ini'
-          });
+    function requestGps() {
+      return new Promise(resolve => {
+        if (!navigator.geolocation) {
+          resolve({ status: 'unsupported', message: 'Perangkat ini tidak mendukung lokasi GPS.' });
+          return;
         }
-        if (isSupabaseOnline && supabaseClient) {
-          await supabaseClient.from('attendance_logs').upsert([{
-            member_id: id,
-            attendance_date: now.toISOString().slice(0, 10),
-            check_in_time: hhmm,
-            status: isLate ? 'Terlambat' : 'Hadir'
-          }], { onConflict: 'member_id,attendance_date' });
-        }
-        showToast(`Presensi Masuk berhasil pukul ${hhmm} WIB`);
-      } else {
-        appState.todayAttendance[id] = { ...existing, checkIn: existing.checkIn || appState.school.student_in, checkOut: hhmm };
-        showToast(`Presensi Pulang berhasil pukul ${hhmm} WIB`);
+        navigator.geolocation.getCurrentPosition(
+          pos => resolve({ status: 'ok', lat: pos.coords.latitude, lng: pos.coords.longitude, accuracy: Math.round(pos.coords.accuracy) }),
+          err => resolve({
+            status: 'error',
+            message: err.code === 1
+              ? 'Izin lokasi ditolak. Aktifkan izin lokasi untuk presensi.'
+              : 'Lokasi belum terdeteksi. Coba lagi di area terbuka.'
+          }),
+          { enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }
+        );
+      });
+    }
+
+    async function openCheckInModal() {
+      updateLiveClock();
+      gpsState = { status: 'idle', lat: null, lng: null, accuracy: null, message: '' };
+      gpsPill('Mendeteksi lokasi...');
+      document.getElementById('checkInModal').classList.add('open');
+
+      if (appState.school.school_lat == null || appState.school.school_lng == null) {
+        gpsPill('Validasi lokasi belum diaktifkan sekolah. Waktu presensi tetap memakai jam server.');
+        return;
       }
 
-      saveLocalState();
-      closeModal('checkInModal');
-      renderAll();
+      const result = await requestGps();
+      gpsState = result;
+      if (result.status === 'ok') {
+        gpsPill(`Lokasi terdeteksi (akurasi ±${result.accuracy} m).`);
+      } else {
+        gpsPill(result.message);
+      }
+    }
+
+    async function submitStudentAttendance(direction) {
+      if (attendanceBusy) return;
+      attendanceBusy = true;
+      const btnIn = document.getElementById('btnCheckIn');
+      const btnOut = document.getElementById('btnCheckOut');
+      btnIn.disabled = true;
+      btnOut.disabled = true;
+
+      try {
+        let gps = gpsState;
+        if (appState.school.school_lat != null && appState.school.school_lng != null && gps.status !== 'ok') {
+          gpsPill('Mendeteksi lokasi...');
+          gps = await requestGps();
+          gpsState = gps;
+          if (gps.status !== 'ok') {
+            gpsPill(gps.message);
+            showToast(gps.message);
+            return;
+          }
+        }
+
+        const { data, error } = await supabaseClient.rpc('submit_attendance', {
+          p_direction: direction,
+          p_lat: gps.status === 'ok' ? gps.lat : null,
+          p_lng: gps.status === 'ok' ? gps.lng : null
+        });
+        if (error) throw error;
+
+        const log = Array.isArray(data) ? (data[0] || {}) : (data || {});
+        await refreshAndRender();
+        closeModal('checkInModal');
+        showToast(direction === 'in'
+          ? `Presensi masuk tercatat pukul ${timeLabel(log.check_in_time)} (${log.status}).`
+          : `Presensi pulang tercatat pukul ${timeLabel(log.check_out_time)}.`);
+      } catch (err) {
+        console.error(err);
+        showToast(err.message || 'Presensi gagal. Coba lagi.');
+      } finally {
+        attendanceBusy = false;
+        btnIn.disabled = false;
+        btnOut.disabled = false;
+      }
     }
 
     function openLeaveModal() {
-      document.getElementById('leaveDateInput').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('leaveDateInput').value = todayJakarta();
       document.getElementById('leaveReasonInput').value = '';
       document.getElementById('leaveModal').classList.add('open');
     }
 
     async function submitLeaveRequest(e) {
       e.preventDefault();
-      const student = appState.members.find(m => m.id === appState.activeStudentId);
-      if (!student) return;
-
-      const req = {
-        id: crypto.randomUUID ? crypto.randomUUID() : 'lv-' + Date.now(),
-        memberId: student.id,
-        studentName: student.full_name,
-        className: student.class_name,
-        date: document.getElementById('leaveDateInput').value,
-        type: document.getElementById('leaveTypeInput').value,
-        reason: document.getElementById('leaveReasonInput').value.trim(),
-        status: 'Menunggu'
-      };
-
-      appState.leaveRequests.unshift(req);
-      appState.notifications.unshift({
-        id: 'n-' + Date.now(),
-        memberId: student.id,
-        category: 'Izin',
-        title: 'Izin Tersampaikan',
-        message: `Pengajuan ${req.type.toLowerCase()} tanggal ${req.date} sedang menunggu persetujuan wali kelas.`,
-        date: 'Baru Saja'
-      });
-
-      if (isSupabaseOnline && supabaseClient) {
-        await supabaseClient.from('leave_requests').insert([{
-          member_id: req.memberId,
-          leave_date: req.date,
-          leave_type: req.type,
-          reason: req.reason
+      if (!currentMember) return;
+      try {
+        const { error } = await supabaseClient.from('leave_requests').insert([{
+          member_id: currentMember.id,
+          leave_date: document.getElementById('leaveDateInput').value,
+          leave_type: document.getElementById('leaveTypeInput').value,
+          reason: document.getElementById('leaveReasonInput').value.trim()
         }]);
+        if (error) throw error;
+        closeModal('leaveModal');
+        await refreshAndRender();
+        showToast('Pengajuan izin terkirim. Menunggu verifikasi sekolah.');
+      } catch (err) {
+        console.error(err);
+        showToast(`Gagal mengirim pengajuan: ${err.message || err}`);
       }
-
-      saveLocalState();
-      closeModal('leaveModal');
-      renderAll();
-      showToast('Pengajuan izin berhasil dikirim ke Konsol Admin!');
     }
 
     function openMobileHistoryModal() {
-      const log = appState.todayAttendance[appState.activeStudentId];
-      document.getElementById('infoModalTitle').textContent = 'Riwayat Kehadiran Bulan Ini';
+      const mine = appState.attendance.filter(a => a.member_id === currentMember.id).slice(0, 15);
+      const leaves = appState.leaves.filter(l => l.member_id === currentMember.id).slice(0, 10);
+      const historyRows = mine.length
+        ? mine.map(a => `
+            <tr>
+              <td class="tabular">${escapeHTML(formatDateID(a.attendance_date))}</td>
+              <td class="tabular">${escapeHTML(timeLabel(a.check_in_time))}</td>
+              <td class="tabular">${escapeHTML(timeLabel(a.check_out_time))}</td>
+              <td><span class="pill ${a.status === 'Hadir' ? 'pill-success' : a.status === 'Terlambat' ? 'pill-warning' : a.status === 'Alpa' ? 'pill-danger' : 'pill-primary'}">${escapeHTML(a.status)}</span></td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="4" style="text-align:center; padding:20px; color:var(--text-muted);">Belum ada riwayat presensi.</td></tr>';
+
+      const leaveRows = leaves.length
+        ? leaves.map(l => `<div style="padding:8px 0; border-bottom:1px solid var(--border); font-size:0.84rem;">${escapeHTML(formatDateID(l.leave_date))} &bull; ${escapeHTML(l.leave_type)} &bull; <strong>${escapeHTML(l.approval_status)}</strong></div>`).join('')
+        : '<p style="font-size:0.84rem; color:var(--text-muted);">Belum ada pengajuan izin.</p>';
+
+      document.getElementById('infoModalTitle').textContent = 'Riwayat Kehadiran & Izin';
       document.getElementById('infoModalBody').innerHTML = `
         <div class="table-wrap">
           <table>
             <thead><tr><th>Tanggal</th><th>Masuk</th><th>Pulang</th><th>Status</th></tr></thead>
-            <tbody>
-              <tr><td class="tabular">16 Des 2026</td><td class="tabular">${log && log.checkIn ? log.checkIn : '-'}</td><td class="tabular">${log && log.checkOut ? log.checkOut : '-'}</td><td><span class="pill ${log && log.checkIn ? 'pill-success' : 'pill-warning'}">${log && log.checkIn ? 'Hadir' : 'Menunggu'}</span></td></tr>
-              <tr><td class="tabular">15 Des 2026</td><td class="tabular">06:51</td><td class="tabular">15:04</td><td><span class="pill pill-success">Hadir</span></td></tr>
-              <tr><td class="tabular">14 Des 2026</td><td class="tabular">06:55</td><td class="tabular">15:02</td><td><span class="pill pill-success">Hadir</span></td></tr>
-              <tr><td class="tabular">11 Des 2026</td><td class="tabular">07:06</td><td class="tabular">15:00</td><td><span class="pill pill-warning">Terlambat</span></td></tr>
-            </tbody>
+            <tbody>${historyRows}</tbody>
           </table>
         </div>
+        <h4 style="margin:18px 0 8px; font-size:0.9rem;">Pengajuan Izin</h4>
+        ${leaveRows}
       `;
       document.getElementById('infoModal').classList.add('open');
     }
 
     function openMobileChartModal() {
-      document.getElementById('infoModalTitle').textContent = 'Grafik Kedisiplinan Anda';
-      document.getElementById('infoModalBody').innerHTML = `
+      const logs = appState.attendance.filter(a => a.member_id === currentMember.id);
+      const total = logs.length;
+      const onTime = logs.filter(a => a.status === 'Hadir').length;
+      const late = logs.filter(a => a.status === 'Terlambat').length;
+      const absent = logs.filter(a => a.status === 'Alpa').length;
+      const pct = n => total ? Math.round((n / total) * 100) : 0;
+
+      document.getElementById('infoModalTitle').textContent = 'Rekap Kedisiplinan Anda';
+      document.getElementById('infoModalBody').innerHTML = total === 0 ? `
+        <p style="font-size:0.86rem; color:var(--text-muted);">Belum ada data presensi. Rekap akan tampil setelah Anda melakukan presensi.</p>
+      ` : `
         <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center; margin-bottom:14px;">
-          <div style="background:var(--primary-soft); padding:10px; border-radius:12px;"><strong style="font-size:1.25rem; color:var(--primary);">96%</strong><div style="font-size:0.75rem;">Tepat Waktu</div></div>
-          <div style="background:var(--warning-soft); padding:10px; border-radius:12px;"><strong style="font-size:1.25rem; color:#B45309;">4%</strong><div style="font-size:0.75rem;">Terlambat</div></div>
-          <div style="background:var(--danger-soft); padding:10px; border-radius:12px;"><strong style="font-size:1.25rem; color:#B91C1C;">0%</strong><div style="font-size:0.75rem;">Alpa</div></div>
+          <div style="background:var(--primary-soft); padding:10px; border-radius:12px;"><strong style="font-size:1.25rem; color:var(--primary);">${pct(onTime)}%</strong><div style="font-size:0.75rem;">Tepat Waktu</div></div>
+          <div style="background:var(--warning-soft); padding:10px; border-radius:12px;"><strong style="font-size:1.25rem; color:#B45309;">${pct(late)}%</strong><div style="font-size:0.75rem;">Terlambat</div></div>
+          <div style="background:var(--danger-soft); padding:10px; border-radius:12px;"><strong style="font-size:1.25rem; color:#B91C1C;">${pct(absent)}%</strong><div style="font-size:0.75rem;">Alpa</div></div>
         </div>
-        <p style="font-size:0.82rem; color:var(--text-secondary);">Pertahankan kehadiran tepat waktu sebelum pukul <strong>${appState.school.student_in} WIB</strong> setiap hari sekolah.</p>
+        <p style="font-size:0.82rem; color:var(--text-secondary);">Dihitung dari ${total} catatan presensi. Jam masuk sekolah ${escapeHTML(timeLabel(appState.school.student_in))}.</p>
       `;
       document.getElementById('infoModal').classList.add('open');
     }
 
     function openMobileCalendarModal() {
       document.getElementById('infoModalTitle').textContent = 'Kalender Akademik Sekolah';
-      document.getElementById('infoModalBody').innerHTML = appState.events.map(ev => `
+      const upcoming = appState.events.filter(e => String(e.event_date).slice(0, 10) >= todayJakarta());
+      document.getElementById('infoModalBody').innerHTML = upcoming.length === 0 ? `
+        <p style="font-size:0.86rem; color:var(--text-muted);">Belum ada agenda sekolah yang akan datang.</p>
+      ` : upcoming.map(ev => `
         <div style="padding:10px 12px; border:1px solid var(--border); border-radius:10px; margin-bottom:8px;">
-          <strong style="color:var(--primary); font-size:0.86rem;">Tanggal ${ev.day} (Bulan ke-${ev.month + 1})</strong>
+          <strong style="color:var(--primary); font-size:0.86rem;">${escapeHTML(formatDateID(ev.event_date))}</strong>
           <div style="font-size:0.84rem;">${escapeHTML(ev.title)}</div>
         </div>
       `).join('');
       document.getElementById('infoModal').classList.add('open');
     }
 
-    function openMobileClassModal() {
-      const student = appState.members.find(m => m.id === appState.activeStudentId);
-      const classmates = appState.members.filter(m => m.role === 'siswa');
-      document.getElementById('infoModalTitle').textContent = `Daftar Teman Kelas (${student ? student.class_name : ''})`;
-      document.getElementById('infoModalBody').innerHTML = classmates.map(c => `
-        <div style="display:flex; justify-content:space-between; padding:9px 0; border-bottom:1px solid var(--border); font-size:0.84rem;">
-          <strong>${escapeHTML(c.full_name)}</strong>
-          <span style="color:var(--text-muted);">${escapeHTML(c.class_name)}</span>
-        </div>
-      `).join('');
-      document.getElementById('infoModal').classList.add('open');
-    }
-
-    renderAll();
-    initSupabase();
+    boot();
   </script>
 </body>
 </html>
