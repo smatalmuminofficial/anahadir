@@ -845,9 +845,10 @@
     }
 
     .m-hero-header {
-      background: linear-gradient(135deg, #1467D6 0%, #0B54B3 100%);
+      background: linear-gradient(145deg, #1668D9 0%, #0A4FB0 100%);
       color: #FFFFFF;
-      padding: 16px 18px 68px;
+      padding: 18px 18px 74px;
+      min-height: 148px;
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
@@ -855,12 +856,12 @@
 
     .m-batik {
       position: absolute;
-      right: -32px;
-      top: -28px;
-      width: 190px;
-      height: 190px;
+      right: -44px;
+      top: -48px;
+      width: 232px;
+      height: 232px;
       color: #FFFFFF;
-      opacity: 0.26;
+      opacity: 0.3;
       pointer-events: none;
     }
 
@@ -869,9 +870,9 @@
       right: auto;
       top: auto;
       bottom: -46px;
-      width: 150px;
-      height: 150px;
-      opacity: 0.14;
+      width: 160px;
+      height: 160px;
+      opacity: 0.16;
     }
 
     .m-topbar {
@@ -900,10 +901,10 @@
 
     .m-student-card {
       background: #FFFFFF;
-      border-radius: 8px;
+      border-radius: 6px;
       padding: 15px 16px;
-      margin: -52px 16px 14px;
-      box-shadow: 0 8px 20px rgba(13, 60, 130, 0.10);
+      margin: -58px 16px 16px;
+      box-shadow: 0 10px 24px rgba(13, 60, 130, 0.12);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -913,7 +914,7 @@
     }
 
     .m-student-card h3 {
-      font-size: 16px;
+      font-size: 16.5px;
       font-weight: 600;
       color: var(--text-primary);
       line-height: 1.25;
@@ -923,22 +924,23 @@
       font-size: 10.5px;
       color: var(--text-secondary);
       font-weight: 400;
-      margin: 2px 0 6px;
+      margin: 2px 0 7px;
     }
 
-    .m-student-card .pill { font-size: 10px; }
+    .m-student-card .pill { font-size: 9.5px; padding: 2px 10px; }
 
     .m-avatar {
-      width: 62px;
-      height: 62px;
+      width: 64px;
+      height: 64px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #E8F1FD, #BFD9FA);
-      color: var(--primary-dark);
+      background: linear-gradient(140deg, #DCEBFE 0%, #A9CDF8 100%);
+      color: #0A4CB0;
       font-weight: 600;
-      font-size: 18px;
+      font-size: 19px;
       display: grid;
       place-items: center;
-      border: 2px solid #DCE8F8;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 6px 14px rgba(13, 60, 130, 0.16);
       flex-shrink: 0;
     }
 
@@ -966,11 +968,17 @@
 
     .m-shift-card {
       background: #FFFFFF;
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+      border: 1px solid #E9EFF7;
+      border-radius: 6px;
+      padding: 0;
+      overflow: hidden;
       box-shadow: 0 1px 3px rgba(16, 42, 80, 0.05);
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       text-align: center;
+    }
+
+    .m-shift-main {
+      padding: 15px 16px 12px;
     }
 
     .m-shift-times {
@@ -978,101 +986,112 @@
       align-items: center;
       justify-content: space-around;
       gap: 8px;
-      padding-bottom: 9px;
-      margin-bottom: 8px;
-      border-bottom: 1px dashed #E6ECF4;
+      padding-bottom: 10px;
+      margin-bottom: 0;
+      border-bottom: 1px dashed #E0E9F4;
     }
 
     .m-shift-times small {
       display: block;
-      font-size: 10.5px;
+      font-size: 10px;
       color: var(--text-muted);
       font-weight: 500;
     }
 
     .m-shift-times strong {
-      font-size: 19px;
+      font-size: 20px;
       font-weight: 600;
       color: var(--primary);
       line-height: 1.3;
     }
 
     .m-shift-status {
-      font-size: 10.5px;
-      color: var(--text-secondary);
+      background: #EAF2FE;
+      color: #334155;
+      padding: 8px 14px;
+      font-size: 10px;
       font-weight: 400;
       line-height: 1.5;
+      text-align: left;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
     }
+
+    .m-shift-status > span { display: block; }
 
     .m-quick-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin: 2px 0 18px;
     }
 
     .m-quick-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      font-size: 10.5px;
+      gap: 7px;
+      font-size: 10px;
       font-weight: 500;
-      color: #1F2937;
+      color: #374151;
     }
 
     .m-quick-icon {
-      width: 58px;
+      width: 100%;
       height: 58px;
-      border-radius: 8px;
+      border-radius: 6px;
       background: #FFFFFF;
       color: var(--primary);
       display: grid;
       place-items: center;
-      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.05);
-      border: 1px solid #EDF1F7;
-      transition: transform 0.15s, border-color 0.15s;
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.06);
+      border: 1px solid #E7EDF6;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
 
     .m-quick-btn:hover .m-quick-icon {
       transform: translateY(-2px);
       border-color: var(--primary-border);
+      box-shadow: 0 6px 14px rgba(13, 60, 130, 0.10);
     }
 
     .m-feature-banner {
       background: #FFFFFF;
-      border: 1px solid #EDF1F7;
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
+      border: 1px solid #E9EFF7;
+      border-radius: 6px;
+      padding: 14px 16px;
       margin-bottom: 10px;
-      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.04);
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.05);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
       text-align: left;
       width: 100%;
-      min-height: 92px;
+      min-height: 98px;
     }
+
+    .m-feature-banner.reverse > div:last-child { text-align: right; }
 
     .m-feature-banner h5 {
       font-size: 12.5px;
       font-weight: 600;
-      color: var(--primary);
-      margin-bottom: 3px;
+      color: #0B4CB0;
+      margin-bottom: 4px;
       line-height: 1.35;
     }
 
     .m-feature-banner p {
-      font-size: 10px;
+      font-size: 9.5px;
       color: var(--text-secondary);
-      line-height: 1.45;
-      max-width: 150px;
+      line-height: 1.5;
+      max-width: 148px;
     }
 
     .m-illus {
-      width: 104px;
-      height: 74px;
+      width: 112px;
+      height: 82px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
@@ -1081,23 +1100,31 @@
     .m-illus svg { width: 100%; height: 100%; }
 
     .m-sub-header {
-      background: linear-gradient(135deg, #1467D6 0%, #0B54B3 100%);
+      background: linear-gradient(145deg, #1668D9 0%, #0A4FB0 100%);
       color: #fff;
-      padding: 16px 18px 18px;
+      padding: 22px 18px 24px;
       font-weight: 600;
-      font-size: 14px;
+      font-size: 14.5px;
       position: relative;
       overflow: hidden;
       flex-shrink: 0;
+    }
+
+    .m-sub-header .m-batik {
+      width: 184px;
+      height: 184px;
+      right: -42px;
+      top: -54px;
+      opacity: 0.3;
     }
 
     .m-sub-header span { position: relative; z-index: 2; }
 
     .m-day-pills {
       display: flex;
-      gap: 6px;
+      gap: 7px;
       overflow-x: auto;
-      margin: 14px 0;
+      margin: 15px 0 16px;
       padding-bottom: 2px;
       scrollbar-width: none;
     }
@@ -1105,19 +1132,51 @@
     .m-day-pills::-webkit-scrollbar { display: none; }
 
     .m-day-pill {
-      padding: 5px 12px;
-      border-radius: var(--radius-sm);
-      background: var(--primary-soft);
+      padding: 6px 14px;
+      border-radius: 4px;
+      background: #E8F1FD;
       color: var(--primary);
       font-weight: 500;
       font-size: 10.5px;
       flex-shrink: 0;
+      min-height: 30px;
       transition: background 0.15s, color 0.15s;
     }
 
     .m-day-pill.active {
       background: var(--primary);
       color: #fff;
+      font-weight: 600;
+    }
+
+    .m-day-card {
+      background: #fff;
+      border: 1px solid #E9EFF7;
+      border-radius: 6px;
+      padding: 14px 16px 13px;
+      margin-bottom: 18px;
+      text-align: center;
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.05);
+    }
+
+    .m-day-card > strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .m-day-card .m-day-date {
+      display: block;
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .m-day-card .m-shift-times {
+      margin-top: 11px;
+      padding-bottom: 0;
+      border-bottom: none;
     }
 
     .m-timeline {
@@ -1125,83 +1184,226 @@
       padding-left: 0;
     }
 
-    .m-timeline::before {
+    .m-timeline-item {
+      display: grid;
+      grid-template-columns: 40px 14px minmax(0, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+      align-items: stretch;
+    }
+
+    .m-timeline-time {
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--primary);
+      padding-top: 10px;
+      text-align: right;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .m-timeline-rail {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .m-timeline-rail::before {
       content: '';
       position: absolute;
-      left: 4px;
-      top: 10px;
-      bottom: 10px;
-      width: 1px;
-      background: #D8E3F2;
+      top: 0;
+      bottom: -12px;
+      left: 50%;
+      width: 1.5px;
+      margin-left: -0.75px;
+      background: #D3E0F1;
     }
 
-    .m-timeline-item {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 12px;
-      position: relative;
-    }
+    .m-timeline-item:first-child .m-timeline-rail::before { top: 12px; }
+    .m-timeline-item:last-child .m-timeline-rail::before { bottom: calc(100% - 14px); }
 
     .m-timeline-dot {
-      width: 9px;
-      height: 9px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background: var(--primary);
-      margin-top: 6px;
+      margin-top: 12px;
       flex-shrink: 0;
-      box-shadow: 0 0 0 3px #E9F2FE;
+      box-shadow: 0 0 0 3px #E3EEFC;
       position: relative;
       z-index: 1;
     }
 
     .m-timeline-card {
       background: #fff;
-      border: 1px solid #EDF1F7;
+      border: 1px solid #E9EFF7;
       border-radius: 5px;
-      padding: 10px 12px;
-      flex: 1;
-      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.04);
+      padding: 9px 12px 10px;
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.05);
+      min-width: 0;
+    }
+
+    .m-timeline-card strong {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .m-timeline-card small {
+      display: block;
+      font-size: 9.5px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    .m-timeline-range {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #1F2937;
+      margin-top: 5px;
+      letter-spacing: 0.01em;
     }
 
     .m-notif-card {
       background: #fff;
-      border: 1px solid #EDF1F7;
+      border: 1px solid #E9EFF7;
       border-radius: 5px;
       padding: 11px 12px;
       margin-bottom: 8px;
-      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.04);
+      box-shadow: 0 1px 3px rgba(16, 42, 80, 0.05);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
     }
 
+    .m-notif-main { flex: 1; min-width: 0; }
+
+    .m-notif-main strong {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 2px;
+      line-height: 1.35;
+    }
+
+    .m-notif-main p {
+      font-size: 10px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .m-notif-side {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .m-notif-side small {
+      font-size: 8.5px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
     .m-notif-icon {
-      width: 30px;
-      height: 30px;
-      border-radius: 5px;
-      background: var(--primary-soft);
-      color: var(--primary);
+      width: 26px;
+      height: 26px;
+      border-radius: 4px;
+      background: #F1F6FD;
+      color: #7A8CA6;
       display: grid;
       place-items: center;
       flex-shrink: 0;
     }
 
+    .m-profile-header { padding-bottom: 54px; min-height: 130px; }
+
+    .m-profile-hero {
+      text-align: center;
+      margin: -48px 16px 18px;
+      position: relative;
+      z-index: 3;
+    }
+
+    .m-avatar-lg {
+      width: 86px;
+      height: 86px;
+      margin: 0 auto 10px;
+      font-size: 23px;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 8px 20px rgba(13, 60, 130, 0.18);
+    }
+
+    .m-profile-hero h3 {
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .m-profile-hero p {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      font-weight: 400;
+      margin-top: 2px;
+    }
+
+    .m-pill-btn {
+      border-radius: 999px;
+      min-height: 34px;
+      padding: 6px 22px;
+      font-size: 10.5px;
+      margin-top: 11px;
+    }
+
+    .m-section-title {
+      font-weight: 600;
+      font-size: 12px;
+      color: var(--text-primary);
+      margin-bottom: 9px;
+    }
+
     .m-profile-row {
       background: #fff;
-      border: 1px solid #EDF1F7;
+      border: 1px solid #E9EFF7;
       border-radius: 4px;
-      padding: 9px 12px;
+      padding: 8px 12px;
       margin-bottom: 6px;
       display: flex;
       justify-content: space-between;
+      align-items: center;
       gap: 12px;
-      font-size: 11px;
+      font-size: 10.5px;
+      line-height: 1.45;
       box-shadow: 0 1px 2px rgba(16, 42, 80, 0.03);
     }
 
     .m-profile-row span { color: var(--text-muted); flex-shrink: 0; }
-    .m-profile-row strong { font-weight: 500; text-align: right; overflow-wrap: anywhere; }
+    .m-profile-row strong { font-weight: 500; text-align: right; overflow-wrap: anywhere; color: #1F2937; }
+
+    .m-logout-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: #fff;
+      border: 1px solid #E9EFF7;
+      border-radius: 4px;
+      padding: 11px 12px;
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #374151;
+      margin-top: 12px;
+      box-shadow: 0 1px 2px rgba(16, 42, 80, 0.03);
+    }
+
+    .m-logout-row svg { color: var(--danger); flex-shrink: 0; }
+    .m-logout-row:hover { background: #FFF7F7; border-color: #FECACA; }
 
     .m-bottom-nav {
       position: absolute;
@@ -1209,13 +1411,13 @@
       left: 0;
       right: 0;
       background: #FFFFFF;
-      border-top: 1px solid #CFE0F7;
+      border-top: 3px solid var(--primary);
       display: grid;
       grid-template-columns: repeat(5, 1fr);
       align-items: center;
-      padding: 6px 4px 8px;
+      padding: 4px 4px 8px;
       z-index: 10;
-      min-height: 62px;
+      min-height: 64px;
     }
 
     .m-nav-btn {
@@ -1228,35 +1430,36 @@
       color: #6B7280;
       min-height: 46px;
       justify-content: center;
+      position: relative;
     }
 
     .m-nav-btn.active { color: var(--primary); }
     .m-nav-btn.active span { font-weight: 600; }
 
-    .m-nav-scan { overflow: visible; position: relative; }
+    .m-nav-scan { overflow: visible; z-index: 12; }
 
     .m-scan-wrap {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      margin-top: -30px;
+      gap: 2px;
+      margin-top: -34px;
     }
 
     .m-scan-hex {
-      width: 74px;
-      height: 48px;
-      background: linear-gradient(180deg, #1467D6 0%, #0B54B3 100%);
+      width: 78px;
+      height: 50px;
+      background: linear-gradient(180deg, #1668D9 0%, #0A4FB0 100%);
       color: #fff;
       clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
       display: grid;
       place-items: center;
-      filter: drop-shadow(0 6px 10px rgba(10, 70, 160, 0.30));
+      filter: drop-shadow(0 6px 10px rgba(10, 70, 160, 0.32));
     }
 
     .m-scan-wrap span {
-      color: #374151;
-      font-weight: 500;
+      color: #1F2937;
+      font-weight: 600;
       font-size: 9px;
       line-height: 1.2;
     }
@@ -1510,24 +1713,49 @@
       .admin-shell { flex-direction: column; }
       .mobile-admin-nav { display: flex; position: sticky; top: 0; z-index: 40; }
       .admin-main { padding: 18px 16px 34px; max-width: 100%; }
-      .auth-visual {
-        display: none;
-      }
       .auth-screen {
-        display: block;
+        display: flex;
+        flex-direction: column;
         background: var(--bg-app);
       }
+      .auth-visual {
+        display: flex;
+        flex: none;
+        min-height: 200px;
+        padding: 22px 20px 64px;
+        border-radius: 0 0 22px 22px;
+        gap: 18px;
+      }
+      .auth-visual .m-batik {
+        width: 270px;
+        height: 270px;
+        right: -56px;
+        top: -70px;
+        opacity: 0.28;
+      }
+      .auth-visual-copy { max-width: 100%; }
+      .auth-visual-copy h1 {
+        font-size: 21px;
+        line-height: 1.3;
+        max-width: 300px;
+      }
+      .auth-visual-copy p { display: none; }
+      .auth-visual-foot { display: none; }
       .auth-panel {
         width: 100%;
         max-width: 100%;
-        padding: 20px 16px 32px;
+        padding: 0 16px 32px;
+        margin-top: -44px;
         background: transparent;
+        align-items: flex-start;
+        position: relative;
+        z-index: 2;
       }
-      .auth-brand { display: flex; }
+      .auth-brand { display: none; }
       .auth-card {
         max-width: 440px;
         margin: 0 auto;
-        padding: 24px;
+        padding: 22px;
         border-radius: var(--radius-lg);
       }
       .auth-card h1 { font-size: 19px; }
@@ -1600,21 +1828,39 @@
   <!-- Ornamen batik dipakai ulang di header biru -->
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="batikMotif" viewBox="0 0 200 200">
-        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="100" cy="100" r="13"/>
-          <path d="M100 87c-7-15 0-30 0-30s11 15 4 30"/>
-          <path d="M113 100c15-7 30 0 30 0s-15 11-30 4"/>
-          <path d="M100 113c7 15 0 30 0 30s-11-15-4-30"/>
-          <path d="M87 100c-15 7-30 0-30 0s15-11 30-4"/>
-          <path d="M70 70c8-19 31-26 48-17 19 10 23 32 12 47-9 13-25 19-40 12"/>
-          <path d="M130 130c-8 19-31 26-48 17-19-10-23-32-12-47 9-13 25-19 40-12"/>
-          <circle cx="54" cy="122" r="4"/>
-          <circle cx="146" cy="78" r="4"/>
-          <path d="M40 40c15 2 24 11 26 26"/>
-          <path d="M160 160c-15-2-24-11-26-26"/>
-          <path d="M128 58c8 3 13 8 16 16"/>
-          <path d="M72 142c-8-3-13-8-16-16"/>
+      <path id="batikPetal" d="M120 120c-15-11-21-31-12-48 3-6 8-11 12-14 4 3 9 8 12 14 9 17 3 37-12 48z"/>
+      <path id="batikPetalInner" d="M120 120c-10-8-14-22-8-34 2-4 5-8 8-10 3 2 6 6 8 10 6 12 2 26-8 34z"/>
+      <symbol id="batikMotif" viewBox="0 0 240 240">
+        <g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <use href="#batikPetal"/>
+          <use href="#batikPetal" transform="rotate(60 120 120)"/>
+          <use href="#batikPetal" transform="rotate(120 120 120)"/>
+          <use href="#batikPetal" transform="rotate(180 120 120)"/>
+          <use href="#batikPetal" transform="rotate(240 120 120)"/>
+          <use href="#batikPetal" transform="rotate(300 120 120)"/>
+          <use href="#batikPetalInner" transform="rotate(30 120 120)"/>
+          <use href="#batikPetalInner" transform="rotate(90 120 120)"/>
+          <use href="#batikPetalInner" transform="rotate(150 120 120)"/>
+          <use href="#batikPetalInner" transform="rotate(210 120 120)"/>
+          <use href="#batikPetalInner" transform="rotate(270 120 120)"/>
+          <use href="#batikPetalInner" transform="rotate(330 120 120)"/>
+          <circle cx="120" cy="120" r="9"/>
+          <path d="M120 113c4 2 4 7 0 9-4-2-4-7 0-9z"/>
+          <!-- daun dan tangkai -->
+          <path d="M120 176v26"/>
+          <path d="M120 180c-14 4-24 15-28 30 17-3 28-13 32-27"/>
+          <path d="M120 180c14 4 24 15 28 30-17-3-28-13-32-27"/>
+          <path d="M60 88c-15-3-29 2-39 14 15 7 31 5 43-5"/>
+          <path d="M62 88l24 15"/>
+          <path d="M180 152c15 3 29-2 39-14-15-7-31-5-43 5"/>
+          <path d="M178 152l-24-15"/>
+          <!-- kuncup dan sulur -->
+          <circle cx="198" cy="64" r="5"/>
+          <path d="M198 59c0-9 6-14 14-14-1 9-6 14-14 14z"/>
+          <circle cx="40" cy="176" r="4"/>
+          <path d="M40 172c0-8-5-12-12-12 1 8 5 12 12 12z"/>
+          <path d="M208 34c-11-6-24-1-26 9-2 9 7 15 13 11 5-4 4-11-2-12"/>
+          <path d="M30 206c11 6 24 1 26-9 2-9-7-15-13-11-5 4-4 11 2 12"/>
         </g>
       </symbol>
     </defs>
@@ -1623,7 +1869,7 @@
   <!-- LAYAR LOGIN & DAFTAR -->
   <div id="authScreen" class="auth-screen hidden">
     <div class="auth-visual">
-      <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
+      <svg class="m-batik" viewBox="0 0 240 240" aria-hidden="true"><use href="#batikMotif"/></svg>
       <div class="auth-logo">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5.5v6.2c0 4.6 3.4 8.9 8 10.3 4.6-1.4 8-5.7 8-10.3V5.5L12 2z"/></svg>
         <span>AnaHadir</span>
@@ -2187,7 +2433,7 @@
       <!-- TAB 1: BERANDA -->
       <div id="m-tab-beranda">
         <div class="m-hero-header">
-          <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
+          <svg class="m-batik" viewBox="0 0 240 240" aria-hidden="true"><use href="#batikMotif"/></svg>
           <div class="m-topbar">
             <div class="m-school-tag">
               <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5.5v6.2c0 4.6 3.4 8.9 8 10.3 4.6-1.4 8-5.7 8-10.3V5.5L12 2z"/></svg>
@@ -2212,15 +2458,17 @@
           </div>
 
           <div class="m-shift-card">
-            <div class="m-shift-times">
-              <div>
-                <small>Masuk</small>
-                <strong class="tabular" id="mShiftIn">07:00 WIB</strong>
-              </div>
-              <span style="color:#B9C6D8; font-weight:600; letter-spacing:1px;">•••</span>
-              <div>
-                <small>Keluar</small>
-                <strong class="tabular" id="mShiftOut">15:00 WIB</strong>
+            <div class="m-shift-main">
+              <div class="m-shift-times">
+                <div>
+                  <small>Masuk</small>
+                  <strong class="tabular" id="mShiftIn">07:00 WIB</strong>
+                </div>
+                <span style="color:#B9C6D8; font-weight:600; letter-spacing:1px;">•••</span>
+                <div>
+                  <small>Keluar</small>
+                  <strong class="tabular" id="mShiftOut">15:00 WIB</strong>
+                </div>
               </div>
             </div>
             <div class="m-shift-status" id="mCheckInStatusText">
@@ -2282,7 +2530,7 @@
             </div>
           </button>
 
-          <button class="m-feature-banner" onclick="openMobileChartModal()">
+          <button class="m-feature-banner reverse" onclick="openMobileChartModal()">
             <div class="m-illus" aria-hidden="true">
               <svg viewBox="0 0 120 90">
                 <g opacity=".45" fill="#CBD5E1">
@@ -2313,7 +2561,7 @@
       <!-- TAB 2: AKTIVITAS -->
       <div id="m-tab-aktivitas" class="hidden">
         <div class="m-sub-header">
-          <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
+          <svg class="m-batik" viewBox="0 0 240 240" aria-hidden="true"><use href="#batikMotif"/></svg>
           <span>Aktivitas</span>
         </div>
         <div class="m-body">
@@ -2325,11 +2573,12 @@
             <button class="m-day-pill active" onclick="selectScheduleDay('Jumat')">Jumat</button>
           </div>
 
-          <div class="m-shift-card" style="padding:12px; margin-bottom:14px;">
-            <strong id="mSelectedDayLabel" style="font-size:13px; font-weight:600;">Jadwal Jumat</strong>
-            <div class="m-shift-times" style="border:none; margin:6px 0 0; padding:0;">
+          <div class="m-day-card">
+            <strong id="mSelectedDayLabel">Jadwal Jumat</strong>
+            <span class="m-day-date" id="mSelectedDayDate">-</span>
+            <div class="m-shift-times">
               <div><small>Masuk</small><strong class="tabular" id="mActIn">07:00 WIB</strong></div>
-              <span style="color:#B9C6D8;">-------</span>
+              <span style="color:#B9C6D8; font-weight:600; letter-spacing:1px;">•••</span>
               <div><small>Keluar</small><strong class="tabular" id="mActOut">15:00 WIB</strong></div>
             </div>
           </div>
@@ -2341,7 +2590,7 @@
       <!-- TAB 3: NOTIFIKASI -->
       <div id="m-tab-notifikasi" class="hidden">
         <div class="m-sub-header">
-          <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
+          <svg class="m-batik" viewBox="0 0 240 240" aria-hidden="true"><use href="#batikMotif"/></svg>
           <span>Notifikasi</span>
         </div>
         <div class="m-body">
@@ -2356,27 +2605,28 @@
 
       <!-- TAB 4: PROFIL SISWA -->
       <div id="m-tab-profil" class="hidden">
-        <div class="m-hero-header" style="padding-bottom:64px;">
-          <svg class="m-batik" viewBox="0 0 200 200" aria-hidden="true"><use href="#batikMotif"/></svg>
-          <div style="font-weight:600; font-size:14px; position:relative; z-index:2;">Profil Siswa</div>
+        <div class="m-hero-header m-profile-header">
+          <svg class="m-batik" viewBox="0 0 240 240" aria-hidden="true"><use href="#batikMotif"/></svg>
+          <div style="font-weight:600; font-size:14.5px; position:relative; z-index:2;">Profil Siswa</div>
         </div>
-        <div style="text-align:center; margin:-40px 16px 16px; position:relative; z-index:2;">
-          <div class="m-avatar" id="mProfAvatar" style="width:76px; height:76px; margin:0 auto 8px; font-size:20px; border:3px solid #FFFFFF; box-shadow:var(--shadow-md);">-</div>
-          <h3 id="mProfName" style="font-size:16px; font-weight:600;">-</h3>
-          <p id="mProfSub" style="font-size:10.5px; color:var(--text-muted); font-weight:400; margin-top:2px;">-</p>
-          <button class="btn btn-soft" style="margin-top:10px; min-height:32px; padding:5px 16px; font-size:10.5px;" onclick="openLeaveModal()">Ajukan Izin</button>
+        <div class="m-profile-hero">
+          <div class="m-avatar m-avatar-lg" id="mProfAvatar">-</div>
+          <h3 id="mProfName">-</h3>
+          <p id="mProfSub">-</p>
+          <button class="btn btn-primary m-pill-btn" onclick="openLeaveModal()">Ajukan Izin</button>
         </div>
         <div class="m-body">
-          <div style="font-weight:600; font-size:12px; margin-bottom:8px;">Profil Saya</div>
+          <div class="m-section-title">Profil Saya</div>
           <div class="m-profile-row"><span>Email</span><strong id="mProfEmail">-</strong></div>
           <div class="m-profile-row"><span>No Hp</span><strong class="tabular" id="mProfPhone">-</strong></div>
           <div class="m-profile-row"><span>Agama</span><strong id="mProfReligion">-</strong></div>
           <div class="m-profile-row"><span>NISN</span><strong class="tabular" id="mProfNisn">-</strong></div>
           <div class="m-profile-row"><span>NIK</span><strong class="tabular" id="mProfNik">-</strong></div>
-          <div class="m-profile-row"><span>Alamat</span><strong id="mProfAddress" style="max-width:62%;">-</strong></div>
+          <div class="m-profile-row"><span>Alamat</span><strong id="mProfAddress" style="max-width:64%;">-</strong></div>
 
-          <button class="btn btn-outline" style="width:100%; margin-top:12px; color:var(--danger); border-color:#FECACA;" onclick="signOutApp()">
-            Keluar dari Akun
+          <button class="m-logout-row" onclick="signOutApp()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Keluar Akun
           </button>
         </div>
       </div>
@@ -3774,25 +4024,36 @@
 
     function renderMobileSchedule() {
       document.getElementById('mSelectedDayLabel').textContent = `Jadwal ${selectedScheduleDay}`;
+
+      const dayOrder = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      const dayIndex = dayOrder.indexOf(selectedScheduleDay);
+      const tp = todayJakarta().split('-').map(Number);
+      const todayUtc = new Date(Date.UTC(tp[0], tp[1] - 1, tp[2]));
+      const mondayOffset = (todayUtc.getUTCDay() + 6) % 7;
+      const weekDate = new Date(todayUtc.getTime() + (dayIndex - mondayOffset) * 86400000);
+      const dateEl = document.getElementById('mSelectedDayDate');
+      if (dateEl) dateEl.textContent = formatDayID(weekDate.toISOString().slice(0, 10));
+
       const list = appState.schedules.filter(item => item.day_name === selectedScheduleDay);
       const box = document.getElementById('mScheduleTimeline');
       if (list.length === 0) {
-        box.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--text-muted); font-size:0.84rem;">Belum ada jadwal untuk hari ${escapeHTML(selectedScheduleDay)}.</div>`;
+        box.innerHTML = `<div style="text-align:center; padding:28px 12px; color:var(--text-muted); font-size:11px;">Belum ada jadwal untuk hari ${escapeHTML(selectedScheduleDay)}.</div>`;
         return;
       }
-      box.innerHTML = list.map(item => `
+      box.innerHTML = list.map(item => {
+        const start = String(item.start_time || '').slice(0, 5);
+        const end = item.end_time ? String(item.end_time).slice(0, 5) : 'selesai';
+        return `
         <div class="m-timeline-item">
-          <div class="m-timeline-dot"></div>
-          <div style="flex:1;">
-            <div class="tabular" style="font-size:0.76rem; font-weight:800; color:var(--primary); margin-bottom:4px;">${escapeHTML(timeLabel(item.start_time))}</div>
-            <div class="m-timeline-card">
-              <strong style="display:block; font-size:0.88rem;">${escapeHTML(item.title)}</strong>
-              <small style="color:var(--text-muted);">${escapeHTML(item.audience || 'Seluruh Siswa')}</small>
-              <div class="tabular" style="font-weight:800; font-size:0.85rem; margin-top:4px;">${escapeHTML(String(item.start_time).slice(0, 5))} - ${escapeHTML(item.end_time ? String(item.end_time).slice(0, 5) : 'selesai')}</div>
-            </div>
+          <div class="m-timeline-time tabular">${escapeHTML(start)}</div>
+          <div class="m-timeline-rail"><span class="m-timeline-dot"></span></div>
+          <div class="m-timeline-card">
+            <strong>${escapeHTML(item.title)}</strong>
+            <small>${escapeHTML(item.audience || 'Seluruh Siswa')}</small>
+            <div class="m-timeline-range tabular">${escapeHTML(start)} - ${escapeHTML(end)}</div>
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function filterMobileNotifs(cat, el) {
@@ -3806,19 +4067,21 @@
       const items = appState.notifications.filter(n => selectedNotifFilter === 'Semua' || n.category === selectedNotifFilter);
       const box = document.getElementById('mNotifList');
       if (items.length === 0) {
-        box.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--text-muted); font-size:0.84rem;">Belum ada notifikasi${selectedNotifFilter === 'Semua' ? '' : ' pada kategori ini'}.</div>`;
+        box.innerHTML = `<div style="text-align:center; padding:32px 12px; color:var(--text-muted); font-size:11px;">Belum ada notifikasi${selectedNotifFilter === 'Semua' ? '' : ' pada kategori ini'}.</div>`;
         return;
       }
       box.innerHTML = items.map(n => `
         <div class="m-notif-card">
-          <div class="m-notif-icon">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          <div class="m-notif-main">
+            <strong>${escapeHTML(n.title)}</strong>
+            <p>${escapeHTML(n.message)}</p>
           </div>
-          <div style="flex:1; min-width:0;">
-            <strong style="display:block; font-size:11.5px; font-weight:600; margin-bottom:2px;">${escapeHTML(n.title)}</strong>
-            <p style="font-size:10px; color:var(--text-secondary); line-height:1.5;">${escapeHTML(n.message)}</p>
+          <div class="m-notif-side">
+            <small>${escapeHTML(formatDateID(String(n.created_at).slice(0, 10)))}</small>
+            <span class="m-notif-icon" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+            </span>
           </div>
-          <small style="font-size:9px; color:var(--text-muted); white-space:nowrap;">${escapeHTML(formatDateID(String(n.created_at).slice(0, 10)))}</small>
         </div>
       `).join('');
     }
