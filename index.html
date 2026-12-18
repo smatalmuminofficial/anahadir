@@ -111,12 +111,16 @@
 
   </div>
 
+  <div id="authOverlay" class="hidden fixed inset-0 z-[70] bg-slate-900/95 backdrop-blur-sm flex items-center justify-center p-4">
+    <div id="authBox" class="bg-white w-full max-w-sm rounded-3xl p-6 shadow-2xl space-y-3"></div>
+  </div>
+
   <script>
     // =========================================================================
     // 1. DEFAULT APPLICATION DATA & LOCAL CACHE HYDRATION
     // =========================================================================
-    const STORAGE_STATE_KEY = 'smart_school_app_state_v2';
-    const STORAGE_QUEUE_KEY = 'smart_school_sync_queue_v2';
+    const STORAGE_STATE_KEY = 'smart_school_app_state_v3';
+    const STORAGE_QUEUE_KEY = 'smart_school_sync_queue_v3';
     const STORAGE_SB_URL_KEY = 'smart_school_sb_url';
     const STORAGE_SB_KEY_KEY = 'smart_school_sb_key';
 
@@ -131,8 +135,8 @@
       },
       currentGuru: {
         id: 'G01',
-        name: 'HJ. N. HERLINA, S.Pd',
-        nip: '197805202006042012',
+        name: 'HJ. LATIFAH ZAHRA, S.Pd',
+        nip: '198005152006042001',
         role: 'Guru',
         subject: 'Bahasa Arab',
         classCount: 7,
@@ -143,13 +147,13 @@
       },
       currentSiswa: {
         id: 'S05',
-        name: 'RIZKY ARDIANSYAH',
+        name: 'EGA MAHENDRA',
         className: 'FASE D 8F',
         nis: '20260814',
-        nisn: '0128492018',
+        nisn: '0099000005',
         ttl: 'Bandung, 14 Agustus 2012',
         gender: 'Laki-laki',
-        waliKelas: 'AYI SUHENDAR, S.Pd.I',
+        waliKelas: 'YAYAT RUHIYAT, S.Pd.I',
         classmatesCount: 31,
         subjectsCount: 15,
         initials: 'RA'
@@ -157,11 +161,11 @@
       announcements: [
         {
           id: 1,
-          author: 'AYI SUHENDAR, S.Pd.I',
+          author: 'YAYAT RUHIYAT, S.Pd.I',
           authorInitial: 'A',
           timestamp: '28 Oct 2026, 07:47',
           category: 'Prestasi & Pramuka',
-          text: 'Selamat kepada Ananda Aldiansah menjadi salah satu perwakilan dari Kecamatan Pasir Jambu dalam kegiatan JOTA-JOTI tingkat Kabupaten Bandung.',
+          text: 'Selamat kepada Ananda Rahmat Hidayat menjadi salah satu perwakilan dari Kecamatan Pasir Jambu dalam kegiatan JOTA-JOTI tingkat Kabupaten Bandung.',
           poster: {
             badge: 'GERAKAN PRAMUKA • WORLD SCOUT',
             title: 'JOTA-JOTI 2026',
@@ -171,7 +175,7 @@
         },
         {
           id: 2,
-          author: 'HJ. N. HERLINA, S.Pd',
+          author: 'HJ. LATIFAH ZAHRA, S.Pd',
           authorInitial: 'H',
           timestamp: '17 Des 2026, 08:15',
           category: 'Akademik',
@@ -180,32 +184,32 @@
         }
       ],
       students: [
-        { id: 'S01', name: 'AHMAD ALFIKRI RAMADHAN', nis: '20260801', nisn: '0128492001', gender: 'Laki-laki', className: 'FASE D 8F', initials: 'AA', attendance: 'Hadir', sholat: 'Hadir', points: 100, score: 88 },
-        { id: 'S02', name: 'ANISA NUR PADILAH', nis: '20260802', nisn: '0128492002', gender: 'Perempuan', className: 'FASE D 8F', initials: 'AN', attendance: 'Hadir', sholat: 'Hadir', points: 100, score: 92 },
-        { id: 'S03', name: 'ARFA BENROISE ALI', nis: '20260803', nisn: '0128492003', gender: 'Laki-laki', className: 'FASE D 8F', initials: 'AB', attendance: 'Hadir', sholat: 'Hadir', points: 95, score: 85 },
-        { id: 'S04', name: 'NAYLA PUTRI AZZAHRA', nis: '20260804', nisn: '0128492004', gender: 'Perempuan', className: 'FASE D 8F', initials: 'NP', attendance: 'Sakit', sholat: 'Udzur', points: 100, score: 90 },
-        { id: 'S05', name: 'RIZKY ARDIANSYAH', nis: '20260814', nisn: '0128492018', gender: 'Laki-laki', className: 'FASE D 8F', initials: 'RA', attendance: 'Hadir', sholat: 'Hadir', points: 100, score: 91 },
-        { id: 'S06', name: 'SITI ZAHRA KHAIRUNNISA', nis: '20260815', nisn: '0128492019', gender: 'Perempuan', className: 'FASE D 8F', initials: 'SZ', attendance: 'Hadir', sholat: 'Hadir', points: 100, score: 94 },
-        { id: 'S07', name: 'MUHAMMAD FARHAN HAKIM', nis: '20260816', nisn: '0128492020', gender: 'Laki-laki', className: 'FASE D 8F', initials: 'MF', attendance: 'Izin', sholat: 'Hadir', points: 98, score: 84 },
-        { id: 'S08', name: 'SALMA AULIA RAHMA', nis: '20260817', nisn: '0128492021', gender: 'Perempuan', className: 'FASE D 8F', initials: 'SA', attendance: 'Hadir', sholat: 'Udzur', points: 100, score: 89 }
+        { id: 'S01', name: 'ADITYA PRATAMA', nis: '20260801', nisn: '0099000001', gender: 'Laki-laki', className: 'FASE D 8F', initials: 'AA', attendance: 'Hadir', sholat: 'Hadir', points: 100, score: 88 },
+        { id: 'S02', name: 'BELLA SAFIRA', nis: '20260802', nisn: '0099000002', gender: 'Perempuan', className: 'FASE D 8F', initials: 'AN', attendance: 'Hadir', sholat: 'Hadir', points: 100, score: 92 },
+        { id: 'S03', name: 'CANDRA WIJAYA', nis: '20260803', nisn: '0099000003', gender: 'Laki-laki', className: 'FASE D 8F', initials: 'AB', attendance: 'Hadir', sholat: 'Hadir', points: 95, score: 85 },
+        { id: 'S04', name: 'DIAN APRILIA', nis: '20260804', nisn: '0099000004', gender: 'Perempuan', className: 'FASE D 8F', initials: 'NP', attendance: 'Sakit', sholat: 'Udzur', points: 100, score: 90 },
+        { id: 'S05', name: 'EGA MAHENDRA', nis: '20260814', nisn: '0099000005', gender: 'Laki-laki', className: 'FASE D 8F', initials: 'RA', attendance: 'Hadir', sholat: 'Hadir', points: 100, score: 91 },
+        { id: 'S06', name: 'FITRI AMALIA', nis: '20260815', nisn: '0099000006', gender: 'Perempuan', className: 'FASE D 8F', initials: 'SZ', attendance: 'Hadir', sholat: 'Hadir', points: 100, score: 94 },
+        { id: 'S07', name: 'GHIFARI RAMADHAN', nis: '20260816', nisn: '0099000007', gender: 'Laki-laki', className: 'FASE D 8F', initials: 'MF', attendance: 'Izin', sholat: 'Hadir', points: 98, score: 84 },
+        { id: 'S08', name: 'HALIMAH ZAHRA', nis: '20260817', nisn: '0099000008', gender: 'Perempuan', className: 'FASE D 8F', initials: 'SA', attendance: 'Hadir', sholat: 'Udzur', points: 100, score: 89 }
       ],
       staff: [
-        { id: 'G01', name: 'HJ. N. HERLINA, S.Pd', nip: '197805202006042012', role: 'Guru', subject: 'Bahasa Arab', phone: '0812-2011-8890', initials: 'HS' },
-        { id: 'G02', name: 'ADE SUPRIATNO, S.Pd', nip: '198201102010011008', role: 'Guru', subject: 'Matematika', phone: '0813-2240-1008', initials: 'AS' },
-        { id: 'G03', name: 'AGUS SUDIANTO, S.Pd', nip: '197903152005011001', role: 'Guru', subject: 'IPA Terpadu', phone: '0812-9903-1001', initials: 'AG' },
-        { id: 'G04', name: 'AOM, S.Ag', nip: '197508122007011004', role: 'Guru', subject: 'Akidah Akhlak', phone: '0857-2104-7712', initials: 'AO' },
-        { id: 'G05', name: 'AYI SUHENDAR, S.Pd.I', nip: '198406182011011009', role: 'Guru', subject: 'SKI & Wali Kelas 8F', phone: '0821-1809-4432', initials: 'AY' },
-        { id: 'T01', name: 'DEDI KURNIAWAN, S.Kom', nip: '199011042019031005', role: 'TU', subject: 'Operator & Administrasi', phone: '0812-8877-3105', initials: 'DK' },
-        { id: 'T02', name: 'RINA MARLINA, S.E', nip: '198809122015032004', role: 'TU', subject: 'Bendahara & Kepegawaian', phone: '0813-6655-2004', initials: 'RM' }
+        { id: 'G01', name: 'HJ. LATIFAH ZAHRA, S.Pd', nip: '198005152006042001', role: 'Guru', subject: 'Bahasa Arab', phone: '0812-0000-0101', initials: 'HS' },
+        { id: 'G02', name: 'AHMAD SYAFIQ, S.Pd', nip: '198302202010011002', role: 'Guru', subject: 'Matematika', phone: '0813-0000-0202', initials: 'AS' },
+        { id: 'G03', name: 'AGUS PRASETYO, S.Pd', nip: '197904112005011003', role: 'Guru', subject: 'IPA Terpadu', phone: '0812-0000-0303', initials: 'AG' },
+        { id: 'G04', name: 'ABDUL HAKIM, S.Ag', nip: '197608212007011004', role: 'Guru', subject: 'Akidah Akhlak', phone: '0857-0000-0404', initials: 'AO' },
+        { id: 'G05', name: 'YAYAT RUHIYAT, S.Pd.I', nip: '198506212011011005', role: 'Guru', subject: 'SKI & Wali Kelas 8F', phone: '0821-0000-0505', initials: 'AY' },
+        { id: 'T01', name: 'DONI PRASETYO, S.Kom', nip: '199105052019031006', role: 'TU', subject: 'Operator & Administrasi', phone: '0812-0000-0606', initials: 'DK' },
+        { id: 'T02', name: 'RATNA KUMALA, S.E', nip: '198909142015032007', role: 'TU', subject: 'Bendahara & Kepegawaian', phone: '0813-0000-0707', initials: 'RM' }
       ],
       materials: [
-        { id: 'M01', title: 'Hiwar (Percakapan) Sehari-hari di Madrasah', subject: 'B. ARAB', teacher: 'HJ. N. HERLINA, S.Pd', date: '16 Des 2026', summary: 'Kosakata dan dialog bahasa Arab seputar aktivitas belajar di kelas dan perpustakaan.' },
-        { id: 'M02', title: 'Meneladani Akhlak Terpuji kepada Sesama', subject: 'AKIDAH AKHLAK', teacher: 'AOM, S.Ag', date: '15 Des 2026', summary: 'Pengertian husnuzan, tawadhu, tasamuh, dan taawun beserta contoh penerapan di sekolah.' },
-        { id: 'M03', title: 'Sistem Persamaan Linear Dua Variabel (SPLDV)', subject: 'MATEMATIKA', teacher: 'ADE SUPRIATNO, S.Pd', date: '14 Des 2026', summary: 'Metode substitusi dan eliminasi untuk menyelesaikan soal cerita SPLDV.' }
+        { id: 'M01', title: 'Hiwar (Percakapan) Sehari-hari di Madrasah', subject: 'B. ARAB', teacher: 'HJ. LATIFAH ZAHRA, S.Pd', date: '16 Des 2026', summary: 'Kosakata dan dialog bahasa Arab seputar aktivitas belajar di kelas dan perpustakaan.' },
+        { id: 'M02', title: 'Meneladani Akhlak Terpuji kepada Sesama', subject: 'AKIDAH AKHLAK', teacher: 'ABDUL HAKIM, S.Ag', date: '15 Des 2026', summary: 'Pengertian husnuzan, tawadhu, tasamuh, dan taawun beserta contoh penerapan di sekolah.' },
+        { id: 'M03', title: 'Sistem Persamaan Linear Dua Variabel (SPLDV)', subject: 'MATEMATIKA', teacher: 'AHMAD SYAFIQ, S.Pd', date: '14 Des 2026', summary: 'Metode substitusi dan eliminasi untuk menyelesaikan soal cerita SPLDV.' }
       ],
       permissions: [
-        { id: 'P01', applicant: 'NAYLA PUTRI AZZAHRA', role: 'Siswa • FASE D 8F', type: 'Sakit', date: '18 Des 2026', reason: 'Demam dan surat keterangan dokter terlampir.', status: 'Disetujui' },
-        { id: 'P02', applicant: 'MUHAMMAD FARHAN HAKIM', role: 'Siswa • FASE D 8F', type: 'Izin', date: '18 Des 2026', reason: 'Menghadiri acara pernikahan kakak kandung.', status: 'Menunggu' }
+        { id: 'P01', applicant: 'DIAN APRILIA', role: 'Siswa • FASE D 8F', type: 'Sakit', date: '18 Des 2026', reason: 'Demam dan surat keterangan dokter terlampir.', status: 'Disetujui' },
+        { id: 'P02', applicant: 'GHIFARI RAMADHAN', role: 'Siswa • FASE D 8F', type: 'Izin', date: '18 Des 2026', reason: 'Menghadiri acara pernikahan kakak kandung.', status: 'Menunggu' }
       ],
       journals: [
         { id: 'J01', date: '18 Des 2026', className: 'FASE D 8F', subject: 'Bahasa Arab', topic: 'Bab 3: Al-Hiwar fil Madrasah', presentCount: 30, totalCount: 32, notes: 'Siswa aktif mempraktikkan percakapan berpasangan.' },
@@ -214,18 +218,18 @@
       scanner: {
         lastScanned: null,
         scanHistory: [
-          { id: 'SC01', name: 'RIZKY ARDIANSYAH', nis: '20260814', className: 'FASE D 8F', time: '06:52 WIB', type: 'Scan QR Kartu Pelajar' }
+          { id: 'SC01', name: 'EGA MAHENDRA', nis: '20260814', className: 'FASE D 8F', time: '06:52 WIB', type: 'Scan QR Kartu Pelajar' }
         ]
       },
       violations: [
-        { id: 'V01', studentName: 'ARFA BENROISE ALI', className: 'FASE D 8F', type: 'Terlambat masuk gerbang 10 menit', points: -5, date: '16 Des 2026' }
+        { id: 'V01', studentName: 'CANDRA WIJAYA', className: 'FASE D 8F', type: 'Terlambat masuk gerbang 10 menit', points: -5, date: '16 Des 2026' }
       ],
       piketLogs: [
-        { id: 'PK01', time: '07:05 WIB', officer: 'HJ. N. HERLINA, S.Pd', note: 'Penyambutan siswa di gerbang utama berjalan tertib dan kondusif.' }
+        { id: 'PK01', time: '07:05 WIB', officer: 'HJ. LATIFAH ZAHRA, S.Pd', note: 'Penyambutan siswa di gerbang utama berjalan tertib dan kondusif.' }
       ],
       chatMessages: [
-        { id: 'C01', sender: 'AYI SUHENDAR, S.Pd.I', role: 'Wali Kelas 8F', time: '07:30', text: 'Assalamualaikum Bapak/Ibu guru, mohon info kehadiran jam pertama kelas 8F.', isMe: false },
-        { id: 'C02', sender: 'HJ. N. HERLINA, S.Pd', role: 'Guru Mapel', time: '07:35', text: 'Waalaikumsalam Pak Ayi, kelas 8F sudah siap belajar. 2 siswa izin/sakit sudah tercatat di sistem.', isMe: true }
+        { id: 'C01', sender: 'YAYAT RUHIYAT, S.Pd.I', role: 'Wali Kelas 8F', time: '07:30', text: 'Assalamualaikum Bapak/Ibu guru, mohon info kehadiran jam pertama kelas 8F.', isMe: false },
+        { id: 'C02', sender: 'HJ. LATIFAH ZAHRA, S.Pd', role: 'Guru Mapel', time: '07:35', text: 'Waalaikumsalam Pak Ayi, kelas 8F sudah siap belajar. 2 siswa izin/sakit sudah tercatat di sistem.', isMe: true }
       ],
       filters: {
         studentGender: 'Semua',
@@ -294,29 +298,29 @@
     const WEEKLY_SCHEDULES = {
       Senin: [
         { time: '07:00 - 07:45', subject: 'Upacara Bendera & Pembinaan', className: 'Lapangan Utama', teacher: 'Seluruh Guru' },
-        { time: '07:45 - 09:15', subject: 'Bahasa Arab', className: 'FASE D 8F', teacher: 'HJ. N. HERLINA, S.Pd' },
-        { time: '09:30 - 11:00', subject: 'Matematika', className: 'FASE D 8F', teacher: 'ADE SUPRIATNO, S.Pd' },
-        { time: '11:00 - 12:15', subject: 'Akidah Akhlak', className: 'FASE D 8F', teacher: 'AOM, S.Ag' }
+        { time: '07:45 - 09:15', subject: 'Bahasa Arab', className: 'FASE D 8F', teacher: 'HJ. LATIFAH ZAHRA, S.Pd' },
+        { time: '09:30 - 11:00', subject: 'Matematika', className: 'FASE D 8F', teacher: 'AHMAD SYAFIQ, S.Pd' },
+        { time: '11:00 - 12:15', subject: 'Akidah Akhlak', className: 'FASE D 8F', teacher: 'ABDUL HAKIM, S.Ag' }
       ],
       Selasa: [
-        { time: '07:00 - 08:30', subject: 'IPA Terpadu', className: 'FASE D 8F', teacher: 'AGUS SUDIANTO, S.Pd' },
-        { time: '08:30 - 10:00', subject: 'Bahasa Arab', className: 'FASE D 8E', teacher: 'HJ. N. HERLINA, S.Pd' },
-        { time: '10:15 - 11:45', subject: 'Sejarah Kebudayaan Islam', className: 'FASE D 8F', teacher: 'AYI SUHENDAR, S.Pd.I' }
+        { time: '07:00 - 08:30', subject: 'IPA Terpadu', className: 'FASE D 8F', teacher: 'AGUS PRASETYO, S.Pd' },
+        { time: '08:30 - 10:00', subject: 'Bahasa Arab', className: 'FASE D 8E', teacher: 'HJ. LATIFAH ZAHRA, S.Pd' },
+        { time: '10:15 - 11:45', subject: 'Sejarah Kebudayaan Islam', className: 'FASE D 8F', teacher: 'YAYAT RUHIYAT, S.Pd.I' }
       ],
       Rabu: [
-        { time: '07:00 - 08:30', subject: 'Bahasa Indonesia', className: 'FASE D 8F', teacher: 'RINA MARLINA, S.E' },
-        { time: '08:30 - 10:00', subject: 'Bahasa Arab', className: 'FASE D 8D', teacher: 'HJ. N. HERLINA, S.Pd' },
-        { time: '10:15 - 11:45', subject: 'Informatika', className: 'Lab Komputer', teacher: 'DEDI KURNIAWAN, S.Kom' }
+        { time: '07:00 - 08:30', subject: 'Bahasa Indonesia', className: 'FASE D 8F', teacher: 'RATNA KUMALA, S.E' },
+        { time: '08:30 - 10:00', subject: 'Bahasa Arab', className: 'FASE D 8D', teacher: 'HJ. LATIFAH ZAHRA, S.Pd' },
+        { time: '10:15 - 11:45', subject: 'Informatika', className: 'Lab Komputer', teacher: 'DONI PRASETYO, S.Kom' }
       ],
       Kamis: [
-        { time: '07:00 - 08:30', subject: 'Matematika', className: 'FASE D 8F', teacher: 'ADE SUPRIATNO, S.Pd' },
+        { time: '07:00 - 08:30', subject: 'Matematika', className: 'FASE D 8F', teacher: 'AHMAD SYAFIQ, S.Pd' },
         { time: '08:30 - 10:00', subject: 'Bahasa Inggris', className: 'FASE D 8F', teacher: 'Tim Bahasa' },
-        { time: '10:15 - 11:45', subject: 'Fiqih', className: 'FASE D 8F', teacher: 'AOM, S.Ag' }
+        { time: '10:15 - 11:45', subject: 'Fiqih', className: 'FASE D 8F', teacher: 'ABDUL HAKIM, S.Ag' }
       ],
       Jumat: [
         { time: '07:00 - 07:45', subject: 'Pembiasaan Yasin & Dhuha', className: 'Masjid Sekolah', teacher: 'Seluruh Guru' },
-        { time: '07:45 - 09:15', subject: 'Bahasa Arab', className: 'FASE D 8C', teacher: 'HJ. N. HERLINA, S.Pd' },
-        { time: '09:30 - 11:00', subject: 'Ekstrakurikuler Pramuka', className: 'Lapangan Utama', teacher: 'AYI SUHENDAR, S.Pd.I' }
+        { time: '07:45 - 09:15', subject: 'Bahasa Arab', className: 'FASE D 8C', teacher: 'HJ. LATIFAH ZAHRA, S.Pd' },
+        { time: '09:30 - 11:00', subject: 'Ekstrakurikuler Pramuka', className: 'Lapangan Utama', teacher: 'YAYAT RUHIYAT, S.Pd.I' }
       ]
     };
 
@@ -329,11 +333,11 @@
     ];
 
     const JADWAL_PIKET_WEEKLY = [
-      { day: 'Senin', guru1: 'HJ. N. HERLINA, S.Pd', guru2: 'DEDI KURNIAWAN, S.Kom', area: 'Gerbang Utama & Lantai 1' },
-      { day: 'Selasa', guru1: 'ADE SUPRIATNO, S.Pd', guru2: 'RINA MARLINA, S.E', area: 'Gerbang Utama & Lantai 2' },
-      { day: 'Rabu', guru1: 'AGUS SUDIANTO, S.Pd', guru2: 'AYI SUHENDAR, S.Pd.I', area: 'Gerbang Utama & Masjid' },
-      { day: 'Kamis', guru1: 'AOM, S.Ag', guru2: 'HJ. N. HERLINA, S.Pd', area: 'Gerbang Utama & Lapangan' },
-      { day: 'Jumat', guru1: 'AYI SUHENDAR, S.Pd.I', guru2: 'ADE SUPRIATNO, S.Pd', area: 'Masjid & Gerbang Utama' }
+      { day: 'Senin', guru1: 'HJ. LATIFAH ZAHRA, S.Pd', guru2: 'DONI PRASETYO, S.Kom', area: 'Gerbang Utama & Lantai 1' },
+      { day: 'Selasa', guru1: 'AHMAD SYAFIQ, S.Pd', guru2: 'RATNA KUMALA, S.E', area: 'Gerbang Utama & Lantai 2' },
+      { day: 'Rabu', guru1: 'AGUS PRASETYO, S.Pd', guru2: 'YAYAT RUHIYAT, S.Pd.I', area: 'Gerbang Utama & Masjid' },
+      { day: 'Kamis', guru1: 'ABDUL HAKIM, S.Ag', guru2: 'HJ. LATIFAH ZAHRA, S.Pd', area: 'Gerbang Utama & Lapangan' },
+      { day: 'Jumat', guru1: 'YAYAT RUHIYAT, S.Pd.I', guru2: 'AHMAD SYAFIQ, S.Pd', area: 'Masjid & Gerbang Utama' }
     ];
 
     function escapeHtml(str) {
@@ -807,7 +811,7 @@
                   <div class="my-1.5 flex justify-center">
                     ${generateInlineQrSvg('20260814', 64)}
                   </div>
-                  <p class="text-[11px] font-extrabold text-slate-800 truncate">RIZKY ARDIANSYAH</p>
+                  <p class="text-[11px] font-extrabold text-slate-800 truncate">EGA MAHENDRA</p>
                   <p class="text-[10px] text-slate-500 font-semibold">NIS: 20260814</p>
                 </div>
               </div>
@@ -1098,6 +1102,16 @@
             </div>
             <i class="fa-solid fa-chevron-right text-xs"></i>
           </button>
+          <button onclick="doLogout()" class="w-full flex items-center justify-between p-3.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-right-from-bracket text-base"></i>
+              <div class="text-left">
+                <p class="text-xs font-extrabold">Keluar Akun</p>
+                <p class="text-[11px] text-rose-500/80">Akhiri sesi dan kunci sinkronisasi cloud</p>
+              </div>
+            </div>
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
         </div>
 
         <!-- Cloud Auto-Sync Status Card -->
@@ -1361,9 +1375,9 @@
               <h3 class="text-sm font-extrabold text-slate-800">Pemetaan Bakat &amp; Skill Siswa</h3>
               <div class="space-y-2.5">
                 ${[
-                  { name: 'ANISA NUR PADILAH', skill: 'Tahfidz Al-Quran (Juz 30 & 29)', level: 'Unggul' },
-                  { name: 'RIZKY ARDIANSYAH', skill: 'Kepramukaan & Komunikasi Radio (JOTA-JOTI)', level: 'Perwakilan Kab.' },
-                  { name: 'SITI ZAHRA KHAIRUNNISA', skill: 'Olimpiade Matematika & Pidato Bahasa Arab', level: 'Juara 1 Madrasah' }
+                  { name: 'BELLA SAFIRA', skill: 'Tahfidz Al-Quran (Juz 30 & 29)', level: 'Unggul' },
+                  { name: 'EGA MAHENDRA', skill: 'Kepramukaan & Komunikasi Radio (JOTA-JOTI)', level: 'Perwakilan Kab.' },
+                  { name: 'FITRI AMALIA', skill: 'Olimpiade Matematika & Pidato Bahasa Arab', level: 'Juara 1 Madrasah' }
                 ].map(item => `
                   <div class="p-3 rounded-2xl bg-amber-50/60 border border-amber-200/70 flex items-center justify-between gap-2">
                     <div>
@@ -1911,7 +1925,7 @@
             </div>
             <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
               <p class="font-extrabold text-slate-800">Pengumuman JOTA-JOTI 2026</p>
-              <p class="text-slate-600 mt-0.5">Dipublikasikan oleh AYI SUHENDAR, S.Pd.I di Beranda.</p>
+              <p class="text-slate-600 mt-0.5">Dipublikasikan oleh YAYAT RUHIYAT, S.Pd.I di Beranda.</p>
             </div>
           </div>
         </div>
@@ -2153,10 +2167,53 @@
       if (materialButton) { showToast('Membuka modul: ' + (materialButton.dataset.materialTitle || '')); }
     });
 
+    function showAuthOverlay() {
+      const overlay = document.getElementById('authOverlay');
+      const box = document.getElementById('authBox');
+      if (!overlay || !box) return;
+      box.innerHTML = `
+        <div class="text-center space-y-1">
+          <div class="w-14 h-14 mx-auto rounded-full bg-brand-600 text-white text-xl font-extrabold flex items-center justify-center">AK</div>
+          <h3 class="text-base font-extrabold text-slate-800">Masuk Akun Sekolah</h3>
+          <p class="text-xs text-slate-500">Gunakan akun Supabase untuk membuka aplikasi dan mengaktifkan sinkronisasi cloud.</p>
+        </div>
+        <form onsubmit="submitLogin(event)" class="space-y-3">
+          <input id="authEmail" type="email" required placeholder="Email akun..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs" />
+          <input id="authPassword" type="password" required placeholder="Kata sandi..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs" />
+          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-extrabold">Masuk</button>
+        </form>`;
+      overlay.classList.remove('hidden');
+    }
+
+    function hideAuthOverlay() {
+      const overlay = document.getElementById('authOverlay');
+      if (overlay) overlay.classList.add('hidden');
+    }
+
+    async function submitLogin(event) {
+      event.preventDefault();
+      if (!supabaseClient) return;
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      if (!email || !password) return;
+      const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+      if (error) { showToast('Email atau kata sandi salah'); return; }
+      await initSupabaseAutoSync();
+      showToast('Berhasil masuk ke akun sekolah');
+    }
+
+    async function doLogout() {
+      if (supabaseClient) await supabaseClient.auth.signOut();
+      isSupabaseConnected = false;
+      showAuthOverlay();
+      renderApp();
+    }
+
     // =========================================================================
     // 9. SUPABASE AUTO-SYNC ENGINE (OFFLINE QUEUE + REALTIME + BACKGROUND SYNC)
     // =========================================================================
     let supabaseClient = null;
+    let supabaseClientUrl = '';
     let isSupabaseConnected = false;
     let syncIntervalId = null;
 
@@ -2227,29 +2284,39 @@
       const { url, anonKey } = resolveSupabaseConfig();
       if (!url || !anonKey || typeof window.supabase === 'undefined') {
         isSupabaseConnected = false;
+        hideAuthOverlay();
         return;
       }
 
       try {
-        supabaseClient = window.supabase.createClient(url, anonKey);
+        if (!supabaseClient || supabaseClientUrl !== url) {
+          supabaseClient = window.supabase.createClient(url, anonKey);
+          supabaseClientUrl = url;
+        }
+        const { data: sessionData } = await supabaseClient.auth.getSession();
+        if (!sessionData || !sessionData.session) {
+          isSupabaseConnected = false;
+          showAuthOverlay();
+          return;
+        }
         const { error } = await supabaseClient.from('school_settings').select('id').limit(1);
         if (!error) {
           isSupabaseConnected = true;
+          hideAuthOverlay();
           flushSyncQueue(false);
-
-          // Subscribe to Realtime updates
           supabaseClient
             .channel('smart-school-realtime')
             .on('postgres_changes', { event: '*', schema: 'public' }, () => {
-              // Keep state fresh when remote changes occur
               persistLocalState();
             })
             .subscribe();
         } else {
           isSupabaseConnected = false;
+          showAuthOverlay();
         }
       } catch (err) {
         isSupabaseConnected = false;
+        showAuthOverlay();
       }
     }
 

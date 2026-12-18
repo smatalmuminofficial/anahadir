@@ -12,11 +12,13 @@
 
 - Skema lengkap ada di `supabase/schema.sql`: 11 tabel (`school_settings`, `students`, `staff`, `announcements`, `materials`, `permissions`, `journals`, `scan_history`, `violations`, `piket_logs`, `chat_messages`), kebijakan RLS, index, publikasi Realtime, dan data awal.
 - Kolom mengikuti payload `enqueueSync` di `index.html`. Nama kolom snake_case (`class_name`, `date_label`, `scan_time`, `msg_time`, `text`, dan seterusnya). Jangan ganti nama kolom tanpa memperbarui payload di `index.html`.
-- RLS aktif. Role `anon` hanya diberi `SELECT`, `INSERT`, dan `UPDATE`; `DELETE`, `TRUNCATE`, `REFERENCES`, dan `TRIGGER` dicabut. Aplikasi belum memakai Supabase Auth, sehingga siapa pun yang memegang anon key dapat membaca dan menulis data. Untuk produksi nyata, tambahkan Auth dan persempit kebijakan per peran.
+- RLS aktif. Role `anon` tidak memiliki hak apa pun pada tabel aplikasi; hanya role `authenticated` dari login Supabase yang diberi `SELECT`, `INSERT`, dan `UPDATE`. Aplikasi memaksa login sebelum sinkronisasi cloud aktif. Peran (`admin`/`guru`/`siswa`) belum dipisah per pengguna; semua user terautentikasi punya akses setara.
 
 ## Environment
 
-- `.env` berisi `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_ACCESS_TOKEN`, `VERCEL_TOKEN`.
+- `.env` berisi `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `APP_LOGIN_EMAIL`, `APP_LOGIN_PASSWORD`.
+- `SUPABASE_ACCESS_TOKEN` tidak disimpan di proyek; token disimpan di environment user Windows dan dibaca MCP lewat `{env:SUPABASE_ACCESS_TOKEN}`.
+- Login aplikasi memakai Supabase Auth (email/kata sandi). Kredensial akun admin ada di `.env` (`APP_LOGIN_EMAIL` / `APP_LOGIN_PASSWORD`); ganti kata sandinya dari dashboard Supabase secara berkala.
 - `.env` dan `dist/` sudah diabaikan `.gitignore`. Jangan pernah commit `.env` atau token apa pun.
 - Kredensial hanya disuntikkan ke `dist/index.html` saat deploy. `index.html` di root harus tetap memiliki `<meta ... content="" />` yang kosong.
 - MCP server `supabase` mengambil token dari `{env:SUPABASE_ACCESS_TOKEN}`. Variabel itu harus tersedia di environment proses Kilo (set di shell atau OS). Jika MCP gagal autentikasi, minta pengguna mengekspor token lalu mulai ulang sesi; jangan menulis token ke `kilo.jsonc`.

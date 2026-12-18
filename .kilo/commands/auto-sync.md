@@ -9,13 +9,14 @@ Jalankan langkah berikut secara berurutan. Hentikan dan laporkan ke pengguna jik
 
 ## 1. Verifikasi environment
 
-- Pastikan ada file `.env` di root proyek dan berisi nilai tidak kosong untuk `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_ACCESS_TOKEN`, dan `VERCEL_TOKEN`.
+- Pastikan ada file `.env` di root proyek dan berisi nilai tidak kosong untuk `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `APP_LOGIN_EMAIL`, dan `APP_LOGIN_PASSWORD`.
+- `SUPABASE_ACCESS_TOKEN` tidak ada di `.env`; token dibaca dari environment user Windows.
 - Pastikan `.env` tercantum di `.gitignore`.
 - Jika ada nilai yang kosong, hentikan proses dan minta pengguna mengisi `.env`. Jangan mengarang kredensial.
 
 ## 2. Sinkronisasi database Supabase
 
-- Gunakan MCP server `supabase`. Jika tool MCP tidak tersedia atau gagal autentikasi, hentikan dan minta pengguna memastikan `SUPABASE_ACCESS_TOKEN` ada di environment proses Kilo.
+- Gunakan MCP server `supabase`. Jika tool MCP tidak tersedia atau gagal autentikasi, hentikan dan minta pengguna memastikan `SUPABASE_ACCESS_TOKEN` ada di environment user (`setx SUPABASE_ACCESS_TOKEN <token>`) lalu mulai ulang sesi Kilo.
 - Pilih proyek Supabase yang benar dengan `list_projects` (tanyakan ke pengguna jika ada lebih dari satu).
 - Baca isi `supabase/schema.sql`, lalu terapkan sebagai migrasi dengan `apply_migration` (nama migrasi: `smart_school_schema`). File sudah idempoten (`create table if not exists`, `drop policy if exists`, `on conflict do nothing`), jadi aman dijalankan ulang.
 - Verifikasi dengan `list_tables` bahwa 11 tabel tersedia: `school_settings`, `students`, `staff`, `announcements`, `materials`, `permissions`, `journals`, `scan_history`, `violations`, `piket_logs`, `chat_messages`.
