@@ -1,0 +1,10 @@
+.env
+.env.*
+.git/
+.kilo/
+.vercel/
+node_modules/
+supabase/
+AGENTS.md
+smart-scholl-app.md
+README.md
