@@ -1,8 +1,0 @@
-{
-  "name": "anahadir-attendance-system",
-  "version": "2.1.0",
-  "private": true,
-  "scripts": {
-    "build": "node scripts/build-env.mjs"
-  }
-}

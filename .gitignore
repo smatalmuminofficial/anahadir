@@ -1,10 +1,8 @@
-node_modules/
+.env
+.env.local
+.env.*.local
 dist/
 .vercel/
-visual-anahadir/
-.env
-.env.*
-!.env.example
+node_modules/
+.kilo/worktrees/
 *.log
-.DS_Store
-Thumbs.db
