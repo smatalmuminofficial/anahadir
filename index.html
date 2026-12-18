@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Aplikasi Administrasi Guru & Siswa — Smart School Portal</title>
+  <link rel="icon" href="data:," />
 
   <!-- Kredensial Supabase (Dapat diisi otomatis oleh AI Agent Kilo Code dari file .env) -->
   <meta name="supabase-url" content="" />
@@ -121,8 +122,6 @@
     // =========================================================================
     const STORAGE_STATE_KEY = 'smart_school_app_state_v3';
     const STORAGE_QUEUE_KEY = 'smart_school_sync_queue_v3';
-    const STORAGE_SB_URL_KEY = 'smart_school_sb_url';
-    const STORAGE_SB_KEY_KEY = 'smart_school_sb_key';
 
     const DEFAULT_STATE = {
       role: 'guru', // 'guru' | 'siswa'
@@ -1129,14 +1128,6 @@
             <span class="text-slate-500 font-medium">Antrean Belum Tersinkron:</span>
             <span class="font-extrabold text-slate-800">${queueCount} item</span>
           </div>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="flushSyncQueue(true)" class="py-2.5 px-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-xs font-bold transition">
-              <i class="fa-solid fa-rotate mr-1"></i> Sinkronkan
-            </button>
-            <button onclick="openSupabaseConfigModal()" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
-              <i class="fa-solid fa-key mr-1"></i> Atur API Key
-            </button>
-          </div>
         </div>
       `;
     }
@@ -2086,40 +2077,6 @@
       renderApp();
     }
 
-    function openSupabaseConfigModal() {
-      const savedUrl = localStorage.getItem(STORAGE_SB_URL_KEY) || '';
-      const savedKey = localStorage.getItem(STORAGE_SB_KEY_KEY) || '';
-      openModal(`
-        <form onsubmit="saveSupabaseCredentials(event)" class="space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-base font-extrabold text-slate-800">Konfigurasi Supabase Auto-Sync</h3>
-            <button type="button" onclick="closeModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-500 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
-          </div>
-          <p class="text-xs text-slate-500">Masukkan Project URL dan Anon Public Key Supabase Anda (atau biarkan kosong jika sudah disuntikkan otomatis oleh Kilo Code).</p>
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">Supabase Project URL</label>
-            <input id="sbUrlInput" type="url" value="${escapeHtml(savedUrl)}" placeholder="https://xyzcompany.supabase.co" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs" />
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">Supabase Anon Key</label>
-            <input id="sbKeyInput" type="text" value="${escapeHtml(savedKey)}" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI..." class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs" />
-          </div>
-          <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 text-white text-xs font-extrabold">Simpan &amp; Hubungkan Auto-Sync</button>
-        </form>
-      `);
-    }
-
-    function saveSupabaseCredentials(e) {
-      e.preventDefault();
-      const url = document.getElementById('sbUrlInput').value.trim();
-      const key = document.getElementById('sbKeyInput').value.trim();
-      localStorage.setItem(STORAGE_SB_URL_KEY, url);
-      localStorage.setItem(STORAGE_SB_KEY_KEY, key);
-      closeModal();
-      initSupabaseAutoSync();
-      showToast(url && key ? 'Menghubungkan ke Supabase...' : 'Beralih ke Mode Lokal');
-    }
-
     // =========================================================================
     // 8. INLINE QR SVG GENERATOR & TOAST HELPER
     // =========================================================================
@@ -2272,11 +2229,9 @@
     function resolveSupabaseConfig() {
       const metaUrl = document.querySelector('meta[name="supabase-url"]')?.content?.trim();
       const metaKey = document.querySelector('meta[name="supabase-anon-key"]')?.content?.trim();
-      const localUrl = localStorage.getItem(STORAGE_SB_URL_KEY)?.trim();
-      const localKey = localStorage.getItem(STORAGE_SB_KEY_KEY)?.trim();
       return {
-        url: metaUrl || localUrl || '',
-        anonKey: metaKey || localKey || ''
+        url: metaUrl || '',
+        anonKey: metaKey || ''
       };
     }
 
@@ -2299,6 +2254,7 @@
           showAuthOverlay();
           return;
         }
+        await supabaseClient.rpc('ensure_member');
         const { error } = await supabaseClient.from('school_settings').select('id').limit(1);
         if (!error) {
           isSupabaseConnected = true;

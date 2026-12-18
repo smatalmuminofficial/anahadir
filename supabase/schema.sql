@@ -47,6 +47,7 @@ create table if not exists public.announcements (
   category text,
   "text" text,
   poster jsonb,
+  member_id uuid default auth.uid(),
   created_at timestamptz not null default now()
 );
 
@@ -57,6 +58,7 @@ create table if not exists public.materials (
   teacher text,
   date_label text,
   summary text,
+  member_id uuid default auth.uid(),
   created_at timestamptz not null default now()
 );
 
@@ -68,6 +70,7 @@ create table if not exists public.permissions (
   date_label text,
   reason text,
   status text default 'Menunggu',
+  member_id uuid default auth.uid(),
   created_at timestamptz not null default now()
 );
 
@@ -117,6 +120,7 @@ create table if not exists public.chat_messages (
   role text,
   msg_time text,
   "text" text,
+  member_id uuid default auth.uid(),
   created_at timestamptz not null default now()
 );
 
@@ -124,6 +128,100 @@ create index if not exists students_class_name_idx on public.students (class_nam
 create index if not exists permissions_status_idx on public.permissions (status);
 create index if not exists scan_history_nis_idx on public.scan_history (nis);
 create index if not exists chat_messages_created_at_idx on public.chat_messages (created_at desc);
+
+create table if not exists public.app_members (
+  id uuid primary key default gen_random_uuid(),
+  auth_user_id uuid not null unique,
+  display_name text,
+  role text not null default 'siswa' check (role in ('admin', 'guru', 'siswa')),
+  created_at timestamptz not null default now()
+);
+
+create or replace function public.current_member_role()
+returns text
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select role from public.app_members where auth_user_id = auth.uid() limit 1;
+$$;
+
+create or replace function public.is_school_staff()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select coalesce(public.current_member_role() in ('admin', 'guru'), false);
+$$;
+
+create or replace function public.ensure_member()
+returns text
+language plpgsql
+security definer
+set search_path = public
+as $$
+declare
+  v_role text;
+begin
+  if auth.uid() is null then
+    raise exception 'Harus login terlebih dahulu';
+  end if;
+  select role into v_role from public.app_members where auth_user_id = auth.uid();
+  if v_role is not null then
+    return v_role;
+  end if;
+  insert into public.app_members (auth_user_id, display_name, role)
+  select u.id,
+         coalesce(nullif(trim(u.raw_user_meta_data->>'name'), ''), split_part(u.email, '@', 1)),
+         'siswa'
+  from auth.users u
+  where u.id = auth.uid();
+  if not found then
+    raise exception 'Pengguna tidak ditemukan di auth';
+  end if;
+  return 'siswa';
+end;
+$$;
+
+create or replace function public.enforce_write_rate()
+returns trigger
+language plpgsql
+set search_path = public
+as $$
+declare
+  v_limit integer;
+  v_recent integer;
+begin
+  v_limit := case tg_table_name
+    when 'chat_messages' then 10
+    when 'permissions' then 10
+    when 'announcements' then 5
+    when 'materials' then 5
+    else 20
+  end;
+  execute format('select count(*) from public.%I where member_id = $1 and created_at > now() - interval ''1 minute''', tg_table_name)
+    into v_recent
+    using coalesce(auth.uid(), new.member_id);
+  if v_recent >= v_limit then
+    raise exception 'Terlalu banyak penulisan, coba lagi nanti';
+  end if;
+  return new;
+end;
+$$;
+
+alter table public.app_members enable row level security;
+
+create policy app_members_read on public.app_members
+  for select to authenticated
+  using (auth_user_id = auth.uid());
+
+grant execute on function public.current_member_role() to authenticated, anon;
+grant execute on function public.is_school_staff() to authenticated, anon;
+grant execute on function public.ensure_member() to authenticated;
+revoke execute on function public.ensure_member() from anon;
 
 alter table public.school_settings enable row level security;
 alter table public.students enable row level security;
@@ -142,40 +240,40 @@ drop policy if exists school_settings_write on public.school_settings;
 drop policy if exists school_settings_insert on public.school_settings;
 drop policy if exists school_settings_update on public.school_settings;
 create policy school_settings_read on public.school_settings for select to authenticated using (true);
-create policy school_settings_insert on public.school_settings for insert to authenticated with check (true);
-create policy school_settings_update on public.school_settings for update to authenticated using (true) with check (true);
+create policy school_settings_insert on public.school_settings for insert to authenticated with check (public.is_school_staff());
+create policy school_settings_update on public.school_settings for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists students_read on public.students;
 drop policy if exists students_write on public.students;
 drop policy if exists students_insert on public.students;
 drop policy if exists students_update on public.students;
 create policy students_read on public.students for select to authenticated using (true);
-create policy students_insert on public.students for insert to authenticated with check (true);
-create policy students_update on public.students for update to authenticated using (true) with check (true);
+create policy students_insert on public.students for insert to authenticated with check (public.is_school_staff());
+create policy students_update on public.students for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists staff_read on public.staff;
 drop policy if exists staff_write on public.staff;
 drop policy if exists staff_insert on public.staff;
 drop policy if exists staff_update on public.staff;
 create policy staff_read on public.staff for select to authenticated using (true);
-create policy staff_insert on public.staff for insert to authenticated with check (true);
-create policy staff_update on public.staff for update to authenticated using (true) with check (true);
+create policy staff_insert on public.staff for insert to authenticated with check (public.is_school_staff());
+create policy staff_update on public.staff for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists announcements_read on public.announcements;
 drop policy if exists announcements_write on public.announcements;
 drop policy if exists announcements_insert on public.announcements;
 drop policy if exists announcements_update on public.announcements;
 create policy announcements_read on public.announcements for select to authenticated using (true);
-create policy announcements_insert on public.announcements for insert to authenticated with check (true);
-create policy announcements_update on public.announcements for update to authenticated using (true) with check (true);
+create policy announcements_insert on public.announcements for insert to authenticated with check (public.is_school_staff());
+create policy announcements_update on public.announcements for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists materials_read on public.materials;
 drop policy if exists materials_write on public.materials;
 drop policy if exists materials_insert on public.materials;
 drop policy if exists materials_update on public.materials;
 create policy materials_read on public.materials for select to authenticated using (true);
-create policy materials_insert on public.materials for insert to authenticated with check (true);
-create policy materials_update on public.materials for update to authenticated using (true) with check (true);
+create policy materials_insert on public.materials for insert to authenticated with check (public.is_school_staff());
+create policy materials_update on public.materials for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists permissions_read on public.permissions;
 drop policy if exists permissions_write on public.permissions;
@@ -183,39 +281,39 @@ drop policy if exists permissions_insert on public.permissions;
 drop policy if exists permissions_update on public.permissions;
 create policy permissions_read on public.permissions for select to authenticated using (true);
 create policy permissions_insert on public.permissions for insert to authenticated with check (true);
-create policy permissions_update on public.permissions for update to authenticated using (true) with check (true);
+create policy permissions_update on public.permissions for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists journals_read on public.journals;
 drop policy if exists journals_write on public.journals;
 drop policy if exists journals_insert on public.journals;
 drop policy if exists journals_update on public.journals;
 create policy journals_read on public.journals for select to authenticated using (true);
-create policy journals_insert on public.journals for insert to authenticated with check (true);
-create policy journals_update on public.journals for update to authenticated using (true) with check (true);
+create policy journals_insert on public.journals for insert to authenticated with check (public.is_school_staff());
+create policy journals_update on public.journals for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists scan_history_read on public.scan_history;
 drop policy if exists scan_history_write on public.scan_history;
 drop policy if exists scan_history_insert on public.scan_history;
 drop policy if exists scan_history_update on public.scan_history;
 create policy scan_history_read on public.scan_history for select to authenticated using (true);
-create policy scan_history_insert on public.scan_history for insert to authenticated with check (true);
-create policy scan_history_update on public.scan_history for update to authenticated using (true) with check (true);
+create policy scan_history_insert on public.scan_history for insert to authenticated with check (public.is_school_staff());
+create policy scan_history_update on public.scan_history for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists violations_read on public.violations;
 drop policy if exists violations_write on public.violations;
 drop policy if exists violations_insert on public.violations;
 drop policy if exists violations_update on public.violations;
 create policy violations_read on public.violations for select to authenticated using (true);
-create policy violations_insert on public.violations for insert to authenticated with check (true);
-create policy violations_update on public.violations for update to authenticated using (true) with check (true);
+create policy violations_insert on public.violations for insert to authenticated with check (public.is_school_staff());
+create policy violations_update on public.violations for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists piket_logs_read on public.piket_logs;
 drop policy if exists piket_logs_write on public.piket_logs;
 drop policy if exists piket_logs_insert on public.piket_logs;
 drop policy if exists piket_logs_update on public.piket_logs;
 create policy piket_logs_read on public.piket_logs for select to authenticated using (true);
-create policy piket_logs_insert on public.piket_logs for insert to authenticated with check (true);
-create policy piket_logs_update on public.piket_logs for update to authenticated using (true) with check (true);
+create policy piket_logs_insert on public.piket_logs for insert to authenticated with check (public.is_school_staff());
+create policy piket_logs_update on public.piket_logs for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 drop policy if exists chat_messages_read on public.chat_messages;
 drop policy if exists chat_messages_write on public.chat_messages;
@@ -223,7 +321,7 @@ drop policy if exists chat_messages_insert on public.chat_messages;
 drop policy if exists chat_messages_update on public.chat_messages;
 create policy chat_messages_read on public.chat_messages for select to authenticated using (true);
 create policy chat_messages_insert on public.chat_messages for insert to authenticated with check (true);
-create policy chat_messages_update on public.chat_messages for update to authenticated using (true) with check (true);
+create policy chat_messages_update on public.chat_messages for update to authenticated using (public.is_school_staff()) with check (public.is_school_staff());
 
 grant usage on schema public to anon, authenticated;
 grant select, insert, update on
@@ -265,6 +363,15 @@ alter table public.scan_history replica identity full;
 alter table public.violations replica identity full;
 alter table public.piket_logs replica identity full;
 alter table public.chat_messages replica identity full;
+
+alter table public.chat_messages add column if not exists member_id uuid;
+alter table public.chat_messages alter column member_id set default auth.uid();
+alter table public.announcements add column if not exists member_id uuid;
+alter table public.announcements alter column member_id set default auth.uid();
+alter table public.materials add column if not exists member_id uuid;
+alter table public.materials alter column member_id set default auth.uid();
+alter table public.permissions add column if not exists member_id uuid;
+alter table public.permissions alter column member_id set default auth.uid();
 
 do $$
 declare
@@ -349,5 +456,32 @@ insert into public.announcements (id, author, author_initial, timestamp_label, c
   ('1', 'YAYAT RUHIYAT, S.Pd.I', 'A', '28 Oct 2026, 07:47', 'Prestasi & Pramuka', 'Selamat kepada Ananda Rahmat Hidayat menjadi salah satu perwakilan dari Kecamatan Pasir Jambu dalam kegiatan JOTA-JOTI tingkat Kabupaten Bandung.', '{"badge":"GERAKAN PRAMUKA • WORLD SCOUT","title":"JOTA-JOTI 2026","subtitle":"Jamboree on the Air – Jamboree on the Internet","highlights":["Radio Amatir","Internet","Persahabatan Dunia","Berbagi Pengalaman"]}'::jsonb),
   ('2', 'HJ. LATIFAH ZAHRA, S.Pd', 'H', '17 Des 2026, 08:15', 'Akademik', 'Diinformasikan kepada seluruh siswa kelas FASE D 8F agar membawa Kartu Pelajar Digital (QR Code) untuk presensi masuk kelas dan kegiatan Sholat Dzuhur berjamaah.', null)
 on conflict (id) do nothing;
+
+drop trigger if exists chat_messages_rate_guard on public.chat_messages;
+create trigger chat_messages_rate_guard
+  before insert on public.chat_messages
+  for each row execute function public.enforce_write_rate();
+
+drop trigger if exists permissions_rate_guard on public.permissions;
+create trigger permissions_rate_guard
+  before insert on public.permissions
+  for each row execute function public.enforce_write_rate();
+
+drop trigger if exists announcements_rate_guard on public.announcements;
+create trigger announcements_rate_guard
+  before insert on public.announcements
+  for each row execute function public.enforce_write_rate();
+
+drop trigger if exists materials_rate_guard on public.materials
+;
+create trigger materials_rate_guard
+  before insert on public.materials
+  for each row execute function public.enforce_write_rate();
+
+insert into public.app_members (auth_user_id, display_name, role)
+select id, coalesce(nullif(trim(raw_user_meta_data->>'name'), ''), 'Administrator'), 'admin'
+from auth.users
+where email = 'admin@anahadir.app'
+on conflict (auth_user_id) do nothing;
 
 commit;
