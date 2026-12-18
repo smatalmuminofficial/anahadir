@@ -745,7 +745,7 @@
                 <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(m.summary)}</p>
                 <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-[11px]">
                   <span class="text-slate-500 font-semibold"><i class="fa-solid fa-chalkboard-user mr-1 text-brand-500"></i> ${escapeHtml(m.teacher)}</span>
-                  <button onclick="showToast('Membuka modul: ${escapeHtml(m.title)}')" class="text-brand-600 font-bold hover:underline">
+                  <button type="button" data-material-title="${escapeHtml(m.title)}" class="js-open-material text-brand-600 font-bold hover:underline">
                     Baca Modul <i class="fa-solid fa-arrow-right ml-0.5"></i>
                   </button>
                 </div>
@@ -822,7 +822,7 @@
               <p class="text-[11px] font-bold text-slate-500 mb-2">Simulasi Scan Cepat Kartu Siswa:</p>
               <div class="flex flex-wrap gap-2">
                 ${appState.students.slice(0, 3).map(st => `
-                  <button onclick="processScannedCode('${st.nis}')" class="px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition">
+                  <button type="button" data-scan-nis="${escapeHtml(st.nis)}" class="js-scan-code px-3 py-1.5 rounded-xl bg-brand-50 hover:bg-brand-100 text-brand-700 text-xs font-bold transition">
                     <i class="fa-solid fa-qrcode mr-1"></i> ${escapeHtml(st.name.split(' ')[0])} (${st.nis})
                   </button>
                 `).join('')}
@@ -1994,6 +1994,7 @@
       const nis = document.getElementById('newStNis').value.trim();
       const gender = document.getElementById('newStGender').value;
       if (!name || !nis) return;
+      if (!/^\d{6,20}$/.test(nis)) { showToast('NIS harus berupa 6-20 digit angka'); return; }
       const parts = name.split(' ');
       const initials = (parts[0][0] + (parts[1] ? parts[1][0] : parts[0][1] || 'S')).toUpperCase();
       const student = {
@@ -2142,6 +2143,15 @@
         setTimeout(() => el.remove(), 300);
       }, 2400);
     }
+
+    document.addEventListener('click', (event) => {
+      const target = event.target;
+      if (!target || typeof target.closest !== 'function') return;
+      const scanButton = target.closest('.js-scan-code');
+      if (scanButton) { processScannedCode(scanButton.dataset.scanNis || ''); return; }
+      const materialButton = target.closest('.js-open-material');
+      if (materialButton) { showToast('Membuka modul: ' + (materialButton.dataset.materialTitle || '')); }
+    });
 
     // =========================================================================
     // 9. SUPABASE AUTO-SYNC ENGINE (OFFLINE QUEUE + REALTIME + BACKGROUND SYNC)

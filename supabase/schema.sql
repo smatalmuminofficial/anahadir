@@ -139,58 +139,91 @@ alter table public.chat_messages enable row level security;
 
 drop policy if exists school_settings_read on public.school_settings;
 drop policy if exists school_settings_write on public.school_settings;
+drop policy if exists school_settings_insert on public.school_settings;
+drop policy if exists school_settings_update on public.school_settings;
 create policy school_settings_read on public.school_settings for select to anon, authenticated using (true);
-create policy school_settings_write on public.school_settings for all to anon, authenticated using (true) with check (true);
+create policy school_settings_insert on public.school_settings for insert to anon, authenticated with check (true);
+create policy school_settings_update on public.school_settings for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists students_read on public.students;
 drop policy if exists students_write on public.students;
+drop policy if exists students_insert on public.students;
+drop policy if exists students_update on public.students;
 create policy students_read on public.students for select to anon, authenticated using (true);
-create policy students_write on public.students for all to anon, authenticated using (true) with check (true);
+create policy students_insert on public.students for insert to anon, authenticated with check (true);
+create policy students_update on public.students for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists staff_read on public.staff;
 drop policy if exists staff_write on public.staff;
+drop policy if exists staff_insert on public.staff;
+drop policy if exists staff_update on public.staff;
 create policy staff_read on public.staff for select to anon, authenticated using (true);
-create policy staff_write on public.staff for all to anon, authenticated using (true) with check (true);
+create policy staff_insert on public.staff for insert to anon, authenticated with check (true);
+create policy staff_update on public.staff for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists announcements_read on public.announcements;
 drop policy if exists announcements_write on public.announcements;
+drop policy if exists announcements_insert on public.announcements;
+drop policy if exists announcements_update on public.announcements;
 create policy announcements_read on public.announcements for select to anon, authenticated using (true);
-create policy announcements_write on public.announcements for all to anon, authenticated using (true) with check (true);
+create policy announcements_insert on public.announcements for insert to anon, authenticated with check (true);
+create policy announcements_update on public.announcements for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists materials_read on public.materials;
 drop policy if exists materials_write on public.materials;
+drop policy if exists materials_insert on public.materials;
+drop policy if exists materials_update on public.materials;
 create policy materials_read on public.materials for select to anon, authenticated using (true);
-create policy materials_write on public.materials for all to anon, authenticated using (true) with check (true);
+create policy materials_insert on public.materials for insert to anon, authenticated with check (true);
+create policy materials_update on public.materials for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists permissions_read on public.permissions;
 drop policy if exists permissions_write on public.permissions;
+drop policy if exists permissions_insert on public.permissions;
+drop policy if exists permissions_update on public.permissions;
 create policy permissions_read on public.permissions for select to anon, authenticated using (true);
-create policy permissions_write on public.permissions for all to anon, authenticated using (true) with check (true);
+create policy permissions_insert on public.permissions for insert to anon, authenticated with check (true);
+create policy permissions_update on public.permissions for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists journals_read on public.journals;
 drop policy if exists journals_write on public.journals;
+drop policy if exists journals_insert on public.journals;
+drop policy if exists journals_update on public.journals;
 create policy journals_read on public.journals for select to anon, authenticated using (true);
-create policy journals_write on public.journals for all to anon, authenticated using (true) with check (true);
+create policy journals_insert on public.journals for insert to anon, authenticated with check (true);
+create policy journals_update on public.journals for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists scan_history_read on public.scan_history;
 drop policy if exists scan_history_write on public.scan_history;
+drop policy if exists scan_history_insert on public.scan_history;
+drop policy if exists scan_history_update on public.scan_history;
 create policy scan_history_read on public.scan_history for select to anon, authenticated using (true);
-create policy scan_history_write on public.scan_history for all to anon, authenticated using (true) with check (true);
+create policy scan_history_insert on public.scan_history for insert to anon, authenticated with check (true);
+create policy scan_history_update on public.scan_history for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists violations_read on public.violations;
 drop policy if exists violations_write on public.violations;
+drop policy if exists violations_insert on public.violations;
+drop policy if exists violations_update on public.violations;
 create policy violations_read on public.violations for select to anon, authenticated using (true);
-create policy violations_write on public.violations for all to anon, authenticated using (true) with check (true);
+create policy violations_insert on public.violations for insert to anon, authenticated with check (true);
+create policy violations_update on public.violations for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists piket_logs_read on public.piket_logs;
 drop policy if exists piket_logs_write on public.piket_logs;
+drop policy if exists piket_logs_insert on public.piket_logs;
+drop policy if exists piket_logs_update on public.piket_logs;
 create policy piket_logs_read on public.piket_logs for select to anon, authenticated using (true);
-create policy piket_logs_write on public.piket_logs for all to anon, authenticated using (true) with check (true);
+create policy piket_logs_insert on public.piket_logs for insert to anon, authenticated with check (true);
+create policy piket_logs_update on public.piket_logs for update to anon, authenticated using (true) with check (true);
 
 drop policy if exists chat_messages_read on public.chat_messages;
 drop policy if exists chat_messages_write on public.chat_messages;
+drop policy if exists chat_messages_insert on public.chat_messages;
+drop policy if exists chat_messages_update on public.chat_messages;
 create policy chat_messages_read on public.chat_messages for select to anon, authenticated using (true);
-create policy chat_messages_write on public.chat_messages for all to anon, authenticated using (true) with check (true);
+create policy chat_messages_insert on public.chat_messages for insert to anon, authenticated with check (true);
+create policy chat_messages_update on public.chat_messages for update to anon, authenticated using (true) with check (true);
 
 grant usage on schema public to anon, authenticated;
 grant select, insert, update on
@@ -206,6 +239,20 @@ grant select, insert, update on
   public.piket_logs,
   public.chat_messages
 to anon, authenticated;
+
+revoke delete, truncate, references, trigger on
+  public.school_settings,
+  public.students,
+  public.staff,
+  public.announcements,
+  public.materials,
+  public.permissions,
+  public.journals,
+  public.scan_history,
+  public.violations,
+  public.piket_logs,
+  public.chat_messages
+from anon, authenticated;
 
 alter table public.school_settings replica identity full;
 alter table public.students replica identity full;

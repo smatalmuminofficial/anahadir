@@ -12,7 +12,7 @@
 
 - Skema lengkap ada di `supabase/schema.sql`: 11 tabel (`school_settings`, `students`, `staff`, `announcements`, `materials`, `permissions`, `journals`, `scan_history`, `violations`, `piket_logs`, `chat_messages`), kebijakan RLS, index, publikasi Realtime, dan data awal.
 - Kolom mengikuti payload `enqueueSync` di `index.html`. Nama kolom snake_case (`class_name`, `date_label`, `scan_time`, `msg_time`, `text`, dan seterusnya). Jangan ganti nama kolom tanpa memperbarui payload di `index.html`.
-- RLS aktif dan kebijakan saat ini memberi akses penuh ke role `anon`. Ini disengaja karena aplikasi belum memakai Supabase Auth. Untuk produksi nyata, tambahkan Auth dan persempit kebijakan per peran.
+- RLS aktif. Role `anon` hanya diberi `SELECT`, `INSERT`, dan `UPDATE`; `DELETE`, `TRUNCATE`, `REFERENCES`, dan `TRIGGER` dicabut. Aplikasi belum memakai Supabase Auth, sehingga siapa pun yang memegang anon key dapat membaca dan menulis data. Untuk produksi nyata, tambahkan Auth dan persempit kebijakan per peran.
 
 ## Environment
 
