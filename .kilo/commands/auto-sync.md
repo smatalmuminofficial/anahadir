@@ -50,8 +50,9 @@ $html = [regex]::Replace($html, '(<meta\s+name="supabase-anon-key"\s+content=")[
 
 ```powershell
 $env:VERCEL_TOKEN = (Get-Content -LiteralPath .env | Where-Object { $_ -match '^\s*VERCEL_TOKEN\s*=' } | ForEach-Object { ($_ -replace '^\s*VERCEL_TOKEN\s*=\s*', '').Trim('"').Trim("'") })
-npx vercel deploy dist --prod --yes
+npx vercel deploy --prod --yes --project anahadir --scope eduportal2
 ```
 
-- `npx vercel deploy dist --prod --yes` harus dijalankan dari root proyek dan mengembalikan URL produksi.
+- Deploy dari root proyek, bukan dari `dist`. `vercel.json` sudah mengatur `outputDirectory: "dist"` dan `buildCommand: ""`; men-deploy `dist` langsung akan memicu build lama dan gagal.
+- Jika CLI belum login, jalankan `npx vercel login` lebih dulu.
 - Laporkan kepada pengguna: URL produksi terbaru, jumlah tabel yang terverifikasi, dan sisa item antrean offline jika ada.

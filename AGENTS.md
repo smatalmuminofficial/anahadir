@@ -28,7 +28,7 @@ Setiap perubahan pada `supabase/schema.sql` atau `index.html` disinkronkan lewat
 1. Verifikasi `.env` lengkap.
 2. Terapkan `supabase/schema.sql` ke proyek Supabase lewat MCP `supabase`.
 3. Salin `index.html` ke `dist/index.html` dan suntikkan `SUPABASE_URL` serta `SUPABASE_ANON_KEY` ke tag `<meta>`.
-4. Deploy `dist` ke Vercel produksi dan laporkan URL-nya.
+4. Deploy dari root proyek ke Vercel produksi (`vercel.json` menyajikan `dist`) dan laporkan URL-nya.
 
 ## Aturan Kerja
 
